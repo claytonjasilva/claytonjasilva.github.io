@@ -1,0 +1,384 @@
+{
+  "tripId": "nordeste-2026-2027-clayton",
+  "version": "2026-11-28",
+  "departure": "2026-12-26",
+  "returnDate": "2027-02-03",
+  "legs": [
+    {
+      "id": "trecho-01",
+      "baselineId": 1,
+      "date": "2026-12-26",
+      "fromCity": "Rio de Janeiro",
+      "fromUF": "RJ",
+      "toCity": "Caratinga",
+      "toUF": "MG",
+      "fromCoord": [
+        -43.172959,
+        -22.906818
+      ],
+      "toCoord": [
+        -42.139704,
+        -19.789745
+      ],
+      "km": 468.787,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 25000
+    },
+    {
+      "id": "trecho-02",
+      "baselineId": 2,
+      "date": "2026-12-27",
+      "fromCity": "Caratinga",
+      "fromUF": "MG",
+      "toCity": "Vitória da Conquista",
+      "toUF": "BA",
+      "fromCoord": [
+        -42.139704,
+        -19.789745
+      ],
+      "toCoord": [
+        -40.83933,
+        -14.862026
+      ],
+      "km": 640.914,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    },
+    {
+      "id": "trecho-03",
+      "baselineId": 3,
+      "date": "2026-12-29",
+      "fromCity": "Vitória da Conquista",
+      "fromUF": "BA",
+      "toCity": "Feira de Santana",
+      "toUF": "BA",
+      "fromCoord": [
+        -40.83933,
+        -14.862026
+      ],
+      "toCoord": [
+        -38.966255,
+        -12.266375
+      ],
+      "km": 401.452,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 25000
+    },
+    {
+      "id": "trecho-04",
+      "baselineId": 4,
+      "date": "2026-12-30",
+      "fromCity": "Feira de Santana",
+      "fromUF": "BA",
+      "toCity": "Petrolina",
+      "toUF": "PE",
+      "fromCoord": [
+        -38.966255,
+        -12.266375
+      ],
+      "toCoord": [
+        -40.501142,
+        -9.389633
+      ],
+      "km": 396.529,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    },
+    {
+      "id": "trecho-05",
+      "baselineId": 5,
+      "date": "2026-12-31",
+      "fromCity": "Petrolina",
+      "fromUF": "PE",
+      "toCity": "Triunfo",
+      "toUF": "PE",
+      "fromCoord": [
+        -40.501142,
+        -9.389633
+      ],
+      "toCoord": [
+        -38.101779,
+        -7.838678
+      ],
+      "km": 382.273,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    },
+    {
+      "id": "trecho-06",
+      "baselineId": 6,
+      "date": "2027-01-04",
+      "fromCity": "Triunfo",
+      "fromUF": "PE",
+      "toCity": "Pipa",
+      "toUF": "RN",
+      "fromCoord": [
+        -38.101779,
+        -7.838678
+      ],
+      "toCoord": [
+        -35.049407,
+        -6.228443
+      ],
+      "km": 501.473,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 55000
+    },
+    {
+      "id": "trecho-07",
+      "baselineId": 7,
+      "date": "2027-01-07",
+      "fromCity": "Pipa",
+      "fromUF": "RN",
+      "toCity": "João Pessoa",
+      "toUF": "PB",
+      "fromCoord": [
+        -35.049407,
+        -6.228443
+      ],
+      "toCoord": [
+        -34.863134,
+        -7.115277
+      ],
+      "km": 145.541,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 55000
+    },
+    {
+      "id": "trecho-08",
+      "baselineId": 8,
+      "date": "2027-01-09",
+      "fromCity": "João Pessoa",
+      "fromUF": "PB",
+      "toCity": "Japaratinga",
+      "toUF": "AL",
+      "fromCoord": [
+        -34.863134,
+        -7.115277
+      ],
+      "toCoord": [
+        -35.263398,
+        -9.08744
+      ],
+      "km": 258.958,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 60000
+    },
+    {
+      "id": "trecho-09",
+      "baselineId": 9,
+      "date": "2027-01-13",
+      "fromCity": "Japaratinga",
+      "fromUF": "AL",
+      "toCity": "Recife",
+      "toUF": "PE",
+      "fromCoord": [
+        -35.263398,
+        -9.08744
+      ],
+      "toCoord": [
+        -34.880789,
+        -8.058104
+      ],
+      "km": 144.17,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    },
+    {
+      "id": "trecho-10",
+      "baselineId": 10,
+      "date": "2027-01-18",
+      "fromCity": "Recife",
+      "fromUF": "PE",
+      "toCity": "São Miguel dos Milagres",
+      "toUF": "AL",
+      "fromCoord": [
+        -34.880789,
+        -8.058104
+      ],
+      "toCoord": [
+        -35.376732,
+        -9.264885
+      ],
+      "km": 203.501,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 65000
+    },
+    {
+      "id": "trecho-11",
+      "baselineId": 11,
+      "date": "2027-01-21",
+      "fromCity": "São Miguel dos Milagres",
+      "fromUF": "AL",
+      "toCity": "Aracaju",
+      "toUF": "SE",
+      "fromCoord": [
+        -35.376732,
+        -9.264885
+      ],
+      "toCoord": [
+        -37.073093,
+        -10.947211
+      ],
+      "km": 368.846,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 35000
+    },
+    {
+      "id": "trecho-12",
+      "baselineId": 12,
+      "date": "2027-01-22",
+      "fromCity": "Aracaju",
+      "fromUF": "SE",
+      "toCity": "Salvador",
+      "toUF": "BA",
+      "fromCoord": [
+        -37.073093,
+        -10.947211
+      ],
+      "toCoord": [
+        -38.501397,
+        -12.971464
+      ],
+      "km": 332.957,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 50000
+    },
+    {
+      "id": "trecho-13",
+      "baselineId": 13,
+      "date": "2027-01-25",
+      "fromCity": "Salvador",
+      "fromUF": "BA",
+      "toCity": "Vitória da Conquista",
+      "toUF": "BA",
+      "fromCoord": [
+        -38.501397,
+        -12.971464
+      ],
+      "toCoord": [
+        -40.83933,
+        -14.862026
+      ],
+      "km": 517.646,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    },
+    {
+      "id": "trecho-14",
+      "baselineId": 14,
+      "date": "2027-01-29",
+      "fromCity": "Vitória da Conquista",
+      "fromUF": "BA",
+      "toCity": "Arraial d’Ajuda",
+      "toUF": "BA",
+      "fromCoord": [
+        -40.83933,
+        -14.862025
+      ],
+      "toCoord": [
+        -39.073307,
+        -16.490804
+      ],
+      "km": 391.956,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 55000
+    },
+    {
+      "id": "trecho-15",
+      "baselineId": 15,
+      "date": "2027-02-01",
+      "fromCity": "Arraial d’Ajuda",
+      "fromUF": "BA",
+      "toCity": "Linhares",
+      "toUF": "ES",
+      "fromCoord": [
+        -39.073307,
+        -16.490804
+      ],
+      "toCoord": [
+        -40.071484,
+        -19.394281
+      ],
+      "km": 455.924,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 28000
+    },
+    {
+      "id": "trecho-16",
+      "baselineId": 16,
+      "date": "2027-02-02",
+      "fromCity": "Linhares",
+      "fromUF": "ES",
+      "toCity": "Campos dos Goytacazes",
+      "toUF": "RJ",
+      "fromCoord": [
+        -40.071484,
+        -19.394281
+      ],
+      "toCoord": [
+        -41.323827,
+        -21.762222
+      ],
+      "km": 366.569,
+      "distanceSource": "linha_base",
+      "family": false,
+      "nightRateCents": 28000
+    },
+    {
+      "id": "trecho-17",
+      "baselineId": 17,
+      "date": "2027-02-03",
+      "fromCity": "Campos dos Goytacazes",
+      "fromUF": "RJ",
+      "toCity": "Rio de Janeiro",
+      "toUF": "RJ",
+      "fromCoord": [
+        -41.323827,
+        -21.762222
+      ],
+      "toCoord": [
+        -43.172959,
+        -22.906818
+      ],
+      "km": 277.333,
+      "distanceSource": "linha_base",
+      "family": true,
+      "nightRateCents": 0
+    }
+  ],
+  "kmBudget": 7000,
+  "localKm": 745.1710000000003,
+  "consumptionKmL": 15,
+  "foodDayCents": 14000,
+  "transitFoodCents": 40000,
+  "barDayCents": 20000,
+  "budgets": {
+    "combustivel": 307000,
+    "hospedagem": 1166000,
+    "alimentacao": 376000,
+    "bares": 800000,
+    "pedagios": 75000,
+    "manutencao": 145000,
+    "outros": 0
+  },
+  "plannedCents": 2869000,
+  "reserveCents": 520000,
+  "roundingCents": 11000,
+  "totalCents": 3400000
+}
