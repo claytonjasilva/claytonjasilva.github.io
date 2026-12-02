@@ -1,0 +1,115 @@
+<!doctype html><!-- Descrição geral: Prática 2 · Identificação de Processos; Data de criação: 02/12/2026; Versão: 1.0; Copyright: Prof. Clayton J A Silva --><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prática 2 · Identificação de Processos</title><style>
+   :root {
+  --bg:#0a0e17; --surface:#111827; --border:#1e2d40; --accent:#00c2ff;
+  --accent2:#7c3aed; --green:#10b981; --text:#e2e8f0; --muted:#64748b;
+  --tag-bg:#0f172a; --font-mono:'IBM Plex Mono',monospace;
+  --font-sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
+.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+
+.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
+.hero .container{position:relative}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
+
+.section{padding:3rem 0;border-top:1px solid var(--border)}
+.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
+.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
+.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
+
+.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
+.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
+.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
+.agenda-wrap td:last-child{color:var(--text)}
+.row-eval{background:rgba(0,194,255,.05)}
+.row-eval td{color:var(--accent)!important;font-weight:600}
+.row-review{background:rgba(124,58,237,.05)}
+.row-holiday{background:rgba(16,185,129,.06)}
+.row-holiday td{color:var(--green)!important;font-weight:600}
+
+.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
+.card h3{font-size:1rem;margin-bottom:.6rem}
+.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.card-link{font-family:var(--font-mono);font-size:.78rem}
+
+.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
+.content-card:hover{background:#161f2e}
+.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
+.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
+.content-card a:hover{color:var(--accent);text-decoration:none}
+.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
+
+.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
+.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
+.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
+.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
+.support-card.disabled,.practice-card.disabled{opacity:.72}
+.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
+.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
+
+.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
+.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
+.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
+.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
+.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.aval-list li{font-size:.84rem;color:var(--muted)}
+.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
+
+.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
+.aval-formula span{color:var(--accent)}
+.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.exercise-card{background:var(--surface);border:1px solid rgba(0,194,255,.35);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,194,255,.08),0 8px 24px rgba(0,194,255,.06)}
+.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
+.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
+.exercise-card h3 a{color:var(--text)}
+.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
+.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
+.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+
+@media(max-width:760px){
+  .container,nav .container{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:.8rem}
+  .hero{padding:3.5rem 0 2.5rem}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .agenda-wrap table{min-width:760px}
+}
+
+.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
+@media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
+  main.lesson{max-width:960px;margin:auto;padding:1rem 2rem 4rem} .lesson h2{margin:2.5rem 0 1rem;color:var(--accent);font-size:1.55rem} .lesson h3{margin:1.8rem 0 .8rem;font-size:1.2rem} .lesson p,.lesson ul,.lesson ol{margin:0 0 1rem} .lesson ul,.lesson ol{padding-left:1.5rem} .lesson figure{margin:1.5rem auto;text-align:center} .lesson img{max-width:100%;height:auto;border-radius:8px;background:white} figcaption{color:#aab8cb;font-size:.85rem} .lesson table{border-collapse:collapse;width:100%;font-size:.9rem} .lesson td,.lesson th{border:1px solid var(--border);padding:.65rem;vertical-align:top} .tablewrap{overflow:auto;margin:1rem 0} .lesson blockquote,.callout{border-left:3px solid var(--accent);background:var(--surface);padding:1rem;margin:1rem 0} .lesson pre{white-space:pre-wrap} .lesson label{display:block;padding:.55rem;cursor:pointer} button,select{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:6px;padding:.6rem;max-width:100%} button{cursor:pointer} .question{padding:1rem;border:1px solid var(--border);border-radius:8px;margin:1rem 0} .feedback{margin-top:.5rem} .good{color:#45d6a0}.bad{color:#ff9b9b} @media(max-width:560px){main.lesson{padding:1rem}.lesson table{min-width:480px}}
+main{max-width:1000px;margin:auto;padding:24px} main p,main ul,main ol{margin:1em 0} main li{margin-left:1.5em} h2,h3,h4{margin:1.6em 0 .6em;color:#7dd3fc;scroll-margin-top:100px} figure{margin:24px auto;text-align:center} figure img{max-width:100%;height:auto;border-radius:8px} figcaption{font-size:.85rem;color:#aab8cc} table{border-collapse:collapse;width:100%;margin:1em 0} td,th{border:1px solid #334155;padding:8px} .tablewrap{overflow:auto} button,select,input{font:inherit;padding:8px;border-radius:6px} button{cursor:pointer;background:#0e7490;color:white;border:0;margin:8px 4px} select,input{background:#182337;color:white;border:1px solid #64748b} .panel{padding:18px;border:1px solid #334155;border-radius:10px;margin:20px 0} .feedback{color:#a7f3d0} label{display:block;margin:8px 0} @media(max-width:600px){main{padding:14px} nav .container{padding:8px}}</style></head><body><nav><div class="container"><a href="../gestao_processos.html">Gestão de Processos</a><a href="cap2.html">Capítulo 2</a><a href="pratica1.html">Prática 1</a></div></nav><main><h1>Prática 2 · Arquitetura de processos</h1><p>Laboratório • 60–90 minutos • Caso fictício: Nexa TI</p><div class="panel"><h2>Contexto</h2><p>A Nexa TI vende suporte técnico e implantação de software. Ambos exigem registro, execução e aceite. Apenas suporte exige diagnóstico; apenas implantação exige configuração e treinamento. RH atende clientes internos. A direção monitora metas. O faturamento ocorre mensalmente, usando registros de serviços aceitos. A empresa possui procedimentos definidos e treinamento institucional, mas não realiza gestão estatística dos processos.</p><p>Objetivo: identificar processos, construir uma matriz, justificar separações e priorizar iniciativas.</p></div><h2>Etapa 1 — Designação e diretrizes</h2><div id="questions"></div><h2>Etapa 2 — Matriz caso × função</h2><p>Marque X apenas quando a função se aplica ao tipo de caso, conforme o contexto.</p><div class="tablewrap"><table id="matrix"></table></div><h2>Etapa 3 — Avaliação IDV</h2><p>Use a escala de 1 a 5 (5 = maior importância, maior disfunção ou maior viabilidade). Para este exercício, a direção definiu pesos I=40%, D=35%, V=25%. Calcule a pontuação ponderada de cada processo, com duas casas decimais. A fórmula é uma convenção didática, não uma exigência do BPM.</p><div class="tablewrap"><table id="idv"></table></div><label>Qual processo deve receber prioridade segundo a pontuação? <select id="priority"><option value="">Selecione</option><option>Suporte</option><option>Implantação</option><option>Faturamento</option></select></label><h2>Etapa 4 — Síntese</h2><p>Descreva os processos identificados, seus limites, o objeto de fluxo e as relações consumidor-produtor. Justifique uma separação e proponha uma iniciativa para o processo prioritário.</p><textarea id="synthesis" rows="7" style="width:100%;font:inherit" placeholder="Registre sua proposta..."></textarea><p>Esta síntese é qualitativa e deve ser discutida com o professor; não integra a nota automática.</p><button id="check">Corrigir e calcular nota</button><button onclick="window.print()">Imprimir atividade</button><p id="score" role="status"></p><details><summary>Referência para discussão da síntese</summary><p>Uma arquitetura possível contém atendimento de suporte, implantação, faturamento, gestão de RH e monitoramento de metas. Registros de serviços aceitos alimentam faturamento. A periodicidade mensal justifica a separação do faturamento (diretriz 4). Para suporte, investigar causas de atrasos e medir tempo de resolução.</p></details><script>const questions=[["Qual propriedade distingue os casos?", ["Cor do formulário", "Tipo de serviço", "Nome do atendente"], 1, "Os serviços têm tratamentos diferentes."], ["Qual fase produz a lista inicial?", ["Designação", "Avaliação", "Automação"], 0, "Designação identifica os processos."], ["Qual fase estabelece prioridades?", ["Modelagem detalhada", "Avaliação", "Execução"], 1, "Avaliação considera IDV."], ["Atender chamados de clientes é, neste caso:", ["Gerencial", "Suporte", "Primário"], 2, "É a entrega contratada ao cliente."], ["Gerenciar RH é:", ["Suporte", "Primário", "Evento"], 0, "Apoia a operação."], ["Monitorar metas corporativas é:", ["Primário", "Gerencial", "Objeto de fluxo"], 1, "É uma função de gestão."], ["Chamado e catálogo de serviços são objetos distintos. Qual diretriz?", ["1", "5", "8"], 0, "Diretriz 1: objetos de fluxo distintos."], ["Chamados individuais e consolidação em lote:", ["6", "2", "7"], 1, "Diretriz 2: quantidade de instâncias."], ["Negociação do contrato e execução do serviço:", ["3", "8", "5"], 0, "Diretriz 3: estado transacional."], ["Atendimento por chamado e faturamento mensal:", ["1", "4", "6"], 1, "Diretriz 4: gatilhos temporais diferentes."], ["Regulamentações diferentes por país:", ["5", "2", "3"], 0, "Diretriz 5: separação lógica no espaço."], ["Regras obrigatórias distintas por tipo de cliente:", ["4", "6", "1"], 1, "Diretriz 6: outra dimensão relevante."], ["Modelo de referência separa duas funções:", ["8", "7", "2"], 1, "Diretriz 7: referência."], ["Um tipo de caso exige muitas funções adicionais:", ["8", "3", "4"], 0, "Diretriz 8: assimetria funcional."], ["Processos definidos e treinamento institucional, sem gestão estatística:", ["Nível 1", "Nível 3", "Nível 5"], 1, "Nível 3: definido, no cenário didático."], ["Saída de atendimento utilizada no faturamento:", ["Relação consumidor-produtor", "Hierarquia obrigatória", "Nenhuma relação"], 0, "Uma saída torna-se entrada de outro processo."]];const rows=[['Registrar',1,1,0],['Diagnosticar',1,0,0],['Configurar',0,1,0],['Executar',1,1,0],['Treinar',0,1,0],['Obter aceite',1,1,0],['Gerenciar RH',0,0,1]];const idv=[['Suporte',5,5,4],['Implantação',5,3,3],['Faturamento',3,4,5]];
+// Renderiza as questões e a matriz de acordo com os dados do caso.
+function render(){document.querySelector('#questions').innerHTML=questions.map((q,i)=>`<div class="panel"><strong>${i+1}. ${q[0]}</strong>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<p class="feedback" id="f${i}"></p></div>`).join('');document.querySelector('#matrix').innerHTML='<tr><th>Função</th><th>Suporte</th><th>Implantação</th><th>Cliente interno</th></tr>'+rows.map((r,i)=>`<tr><th>${r[0]}</th>${r.slice(1).map((v,j)=>`<td><input type="checkbox" aria-label="${r[0]} caso ${j+1}" id="m${i}_${j}"><span id="mf${i}_${j}"></span></td>`).join('')}</tr>`).join('');document.querySelector('#idv').innerHTML='<tr><th>Processo</th><th>I</th><th>D</th><th>V</th><th>Pontuação</th></tr>'+idv.map((r,i)=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><input id="v${i}" type="text" inputmode="decimal" size="5" aria-label="Pontuação ${r[0]}"><span id="vf${i}"></span></td></tr>`).join('');}
+// Corrige cada resposta e informa o motivo, sem penalizar a síntese aberta.
+function grade(){let a=0,b=0,c=0;questions.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);let ok=v&&Number(v.value)===q[2];if(ok)a++;document.querySelector('#f'+i).textContent=(ok?'Correto. ':'Rever: '+q[1][q[2]]+'. ')+q[3];});rows.forEach((r,i)=>r.slice(1).forEach((v,j)=>{let ok=document.getElementById(`m${i}_${j}`).checked===Boolean(v);if(ok)b++;document.getElementById(`mf${i}_${j}`).textContent=ok?' ✓':v?' — marcar X':' — desmarcar';}));idv.forEach((r,i)=>{let expected=r[1]*.4+r[2]*.35+r[3]*.25;let raw=document.getElementById('v'+i).value.trim();let ok=raw!==''&&Math.abs(Number(raw.replace(',','.'))-expected)<.005;if(ok)c++;document.getElementById('vf'+i).textContent=ok?' ✓':' → '+expected.toFixed(2).replace('.',',');});if(document.querySelector('#priority').value==='Suporte')c++;let score=Math.round(50*a/questions.length+30*b/(rows.length*3)+20*c/4);document.querySelector('#score').textContent=`Nota: ${score}/100 — Conceitos ${a}/${questions.length}; matriz ${b}/${rows.length*3}; IDV ${c}/4. Prioridade esperada: Suporte.`+(score>=80?' Parabéns!':' Revise os comentários e tente novamente.');}render();document.querySelector('#check').addEventListener('click',grade);</script></main></body></html>

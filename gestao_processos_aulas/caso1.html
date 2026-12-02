@@ -1,0 +1,155 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TechSolutions — Desenvolvimento de software</title><style>
+   :root {
+  --bg:#0a0e17; --surface:#111827; --border:#1e2d40; --accent:#00c2ff;
+  --accent2:#7c3aed; --green:#10b981; --text:#e2e8f0; --muted:#64748b;
+  --tag-bg:#0f172a; --font-mono:'IBM Plex Mono',monospace;
+  --font-sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
+.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+
+.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
+.hero .container{position:relative}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
+
+.section{padding:3rem 0;border-top:1px solid var(--border)}
+.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
+.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
+.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
+
+.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
+.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
+.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
+.agenda-wrap td:last-child{color:var(--text)}
+.row-eval{background:rgba(0,194,255,.05)}
+.row-eval td{color:var(--accent)!important;font-weight:600}
+.row-review{background:rgba(124,58,237,.05)}
+.row-holiday{background:rgba(16,185,129,.06)}
+.row-holiday td{color:var(--green)!important;font-weight:600}
+
+.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
+.card h3{font-size:1rem;margin-bottom:.6rem}
+.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.card-link{font-family:var(--font-mono);font-size:.78rem}
+
+.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
+.content-card:hover{background:#161f2e}
+.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
+.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
+.content-card a:hover{color:var(--accent);text-decoration:none}
+.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
+
+.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
+.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
+.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
+.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
+.support-card.disabled,.practice-card.disabled{opacity:.72}
+.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
+.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
+
+.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
+.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
+.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
+.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
+.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.aval-list li{font-size:.84rem;color:var(--muted)}
+.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
+
+.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
+.aval-formula span{color:var(--accent)}
+.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.exercise-card{background:var(--surface);border:1px solid rgba(0,194,255,.35);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,194,255,.08),0 8px 24px rgba(0,194,255,.06)}
+.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
+.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
+.exercise-card h3 a{color:var(--text)}
+.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
+.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
+.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+
+@media(max-width:760px){
+  .container,nav .container{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:.8rem}
+  .hero{padding:3.5rem 0 2.5rem}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .agenda-wrap table{min-width:760px}
+}
+
+.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
+@media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
+  
+.case-body{max-width:850px;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}.case-body p,.case-body li{margin:.65rem 0}.case-body h1,.case-body h2,.case-body h3,.case-body h4{margin:1.5rem 0 .6rem}.case-body ul,.case-body ol{padding-left:1.5rem}.case-body table{border-collapse:collapse;width:100%;font-size:.9rem}.case-body td,.case-body th{border:1px solid var(--border);padding:.6rem;text-align:left}.table-scroll{overflow-x:auto}.case-body hr{border:0;border-top:1px solid var(--border);margin:1.5rem 0}.case-body .card{max-width:none;margin:1rem 0}.case-body textarea{width:100%;min-height:100px;background:var(--surface);color:var(--text);border:1px solid var(--border)}</style></head><body><main class="case-body"><a href="../gestao_processos.html#casos">← Disciplina</a><div class="card"><h2>Orientação complementar</h2><p>Capítulos: 1, 2, 3 e 5.</p><p>Identificar estrutura, processos, recursos e desvios; modelar o AS-IS.</p><p>Registre as hipóteses e diferencie evidências do caso de propostas de melhoria.</p></div><h1>Estudo de Caso 1</h1>
+<p><strong>Gestão de Processos</strong><br/>
+<em>Prof. Clayton J A Silva</em></p>
+<p>A TechSolutions é uma empresa de TI de médio porte que se destacou no mercado latino-americano por sua habilidade em desenvolver soluções de software sob medida para clientes corporativos. Fundada em 2010, a empresa tem como missão fornecer soluções tecnológicas que capacitem seus clientes a atingir seus objetivos de negócios de maneira eficiente e sustentável. Com uma visão ambiciosa de se tornar a líder no mercado de TI na América Latina, a TechSolutions tem como principais objetivos organizacionais a entrega contínua de soluções inovadoras, o aumento da eficiência operacional e a expansão da sua presença de mercado. No entanto, o crescimento acelerado e a complexidade crescente dos projetos têm revelado lacunas na gestão dos processos internos da empresa, o que levou a direção a adotar uma abordagem estruturada de Business Process Management (BPM) para melhorar a eficiência e a coordenação das atividades.</p>
+<p>A estrutura organizacional da TechSolutions é composta por várias unidades funcionais que desempenham papéis cruciais para a realização da sua missão. O Desenvolvimento de Software é o núcleo técnico da empresa, responsável pela criação das soluções tecnológicas que atendem às necessidades dos clientes. Este departamento trabalha em estreita colaboração com o Gerenciamento de Projetos, que coordena os recursos e prazos de cada projeto. As áreas de Vendas e Marketing e Suporte ao Cliente garantem, respectivamente, a captação de novos clientes e a manutenção da satisfação dos clientes existentes. O Recursos Humanos sustenta a empresa, gerenciando a captação, formação e desenvolvimento dos colaboradores.</p>
+<p>Entre os processos críticos para a entrega dos serviços da TechSolutions estão o Processo de Desenvolvimento de Software Sob Medida e o Processo de Gerenciamento de Projetos de TI. Ambos são essenciais para a geração de valor para os clientes e até o momento não foram formalmente modelados. A empresa decidiu então utilizar a ferramenta Bizagi para modelar esses processos em BPMN, visando otimizar a alocação de recursos e melhorar a eficiência operacional.</p>
+<p>O Processo de Desenvolvimento de Software Sob Medida inicia-se com a <strong>Análise de Requisitos</strong>. Essa tarefa é realizada por um Analista de Sistemas que, em conjunto com o cliente e o Gerente de Projetos, detalha as necessidades do cliente, traduzindo-as em requisitos técnicos. A alocação de recursos nessa fase envolve principalmente o tempo do analista, que pode variar de uma semana a um mês, dependendo da complexidade do projeto. Os custos estão associados ao salário do analista e à utilização de ferramentas de captura de requisitos. Um desvio comum de fluxo ocorre quando os requisitos não são claros ou completos, levando à necessidade de revisões e novas reuniões com o cliente, o que pode aumentar o tempo de ciclo e os custos iniciais.</p>
+<p>Após a análise, o processo avança para a <strong>Definição do Escopo do Projeto</strong>, liderada pelo Gerente de Projetos com o apoio do Desenvolvimento de Software. Nesta etapa, são definidos os limites do projeto, as entregas esperadas e os recursos necessários, como equipe técnica, software e infraestrutura. A alocação de recursos inclui a definição dos desenvolvedores que irão trabalhar no projeto, o tempo de trabalho estimado para cada fase e o orçamento alocado. O tempo de ciclo desta atividade é geralmente de uma a duas semanas. Desvios podem ocorrer caso o escopo precise ser renegociado com o cliente, o que leva a revisões no cronograma e nos recursos.</p>
+<p>A seguir, entra-se na fase de <strong>Desenvolvimento do Software</strong>, onde os Desenvolvedores começam a criar o produto conforme as especificações definidas. Este é o coração do processo, onde a maior parte dos recursos humanos e tecnológicos é empregada. Cada desenvolvedor recebe uma parte do sistema para programar, com um tempo de ciclo que pode variar de um a três meses, dependendo da complexidade do software. O custo principal desta fase é o salário da equipe de desenvolvimento, além das licenças de software e dos servidores necessários para o ambiente de desenvolvimento. Durante esta fase, é comum haver desvios de fluxo, como a necessidade de revisões de código ou ajustes nos requisitos, que podem aumentar o tempo de desenvolvimento e os custos associados.</p>
+<p>Após o desenvolvimento, o software passa para a fase de <strong>Testes</strong>, onde a Equipe de Qualidade realiza uma série de testes unitários, integrados e de aceitação. O objetivo é garantir que o software funcione conforme o esperado antes de ser entregue ao cliente. O tempo de ciclo desta fase pode variar de duas semanas a um mês. Os custos incluem os salários dos testadores e a utilização de ferramentas automatizadas de testes. Se forem encontrados bugs ou falhas significativas, o fluxo retorna à fase de desenvolvimento para correção, o que pode impactar negativamente o cronograma e o orçamento.</p>
+<p>Finalmente, ocorre a <strong>Entrega e Implementação</strong>, onde o software é entregue ao cliente e instalado em seu ambiente de produção. Esta fase envolve o Gerente de Projetos, os Desenvolvedores e, às vezes, o Suporte ao Cliente para assegurar que a implementação ocorra sem problemas. O tempo de ciclo para a entrega e implementação é geralmente curto, de uma semana, mas pode se estender se surgirem problemas durante a instalação. Os custos estão relacionados aos recursos humanos envolvidos e, em alguns casos, à necessidade de infraestrutura adicional. Se a implementação falhar ou o cliente não estiver satisfeito, o processo pode retornar à fase de desenvolvimento ou testes, criando um desvio de fluxo significativo.</p>
+<p>O resultado esperado para o cliente ao final do Processo de Desenvolvimento de Software Sob Medida é a entrega de um software que atenda perfeitamente às suas necessidades, com funcionalidades específicas implementadas conforme os requisitos iniciais. Além disso, o cliente se beneficia de um produto testado e validado, pronto para ser utilizado em sua operação diária, minimizando o tempo de integração e aumentando a eficiência operacional. Com a implementação de um software sob medida, o cliente pode esperar uma melhora significativa em seus processos internos, maior precisão nas operações e a capacidade de responder rapidamente às mudanças do mercado.</p>
+<p>Em paralelo, o <strong>Processo de Gerenciamento de Projetos de TI</strong> é responsável por garantir que os projetos sejam entregues dentro do prazo e orçamento estabelecidos. Este processo começa com o <strong>Planejamento do Projeto</strong>, onde o Gerente de Projetos cria um plano detalhado, incluindo cronogramas, recursos necessários e marcos importantes. A alocação de recursos nesta fase envolve a equipe de planejamento e a utilização de softwares de gestão de projetos, com um tempo de ciclo de uma a duas semanas. Desvios ocorrem se houver alterações no escopo ou nas necessidades do cliente, exigindo revisões no planejamento.</p>
+<p>A próxima fase é a <strong>Coordenação e Execução</strong>, onde o Gerente de Projetos distribui as tarefas para as equipes e monitora o progresso. Esta fase é contínua ao longo do ciclo de vida do projeto e envolve a coordenação diária com os desenvolvedores, testadores e outras unidades funcionais. O tempo de ciclo é variável, dependendo da duração total do projeto. Os custos são principalmente relacionados ao tempo do gerente e à utilização de ferramentas de comunicação e gestão. Desvios comuns incluem atrasos na entrega de tarefas ou a necessidade de replanejamento devido a problemas imprevistos.</p>
+<p>O <strong>Monitoramento e Controle</strong> é uma atividade crítica, onde o Gerente de Projetos revisa o progresso regularmente, ajustando o plano conforme necessário para manter o projeto no caminho certo. Esta fase inclui a gestão de riscos, onde são identificados potenciais problemas que podem afetar o projeto e desenvolvidas estratégias para mitigá-los. O tempo de ciclo é contínuo, mas o foco é mais intenso em momentos-chave do projeto, como nas revisões de marcos importantes. Os custos incluem o tempo do gerente e, ocasionalmente, a necessidade de recursos adicionais para mitigar riscos. Desvios podem ocorrer se os riscos se materializarem, exigindo ações corretivas e possivelmente aumentando o orçamento e o tempo de entrega.</p>
+<p>Finalmente, a fase de <strong>Encerramento do Projeto</strong> inclui a entrega final ao cliente, a formalização da documentação e a avaliação das lições aprendidas. O Gerente de Projetos lidera esta fase, que geralmente dura de uma a duas semanas. Os custos estão relacionados à documentação final e à revisão pós-projeto. Desvios nesta fase são raros, mas podem ocorrer se o cliente solicitar mudanças finais ou ajustes após a entrega.</p>
+<p>Para o cliente, os resultados do Processo de Gerenciamento de Projetos de TI são cruciais. Com um projeto bem gerido, o cliente pode esperar uma entrega dentro dos prazos e do orçamento estabelecidos, o que significa menos surpresas e maior previsibilidade no planejamento de suas operações. Além disso, a gestão eficaz dos riscos e a comunicação constante garantem que o cliente esteja sempre informado sobre o progresso do projeto, permitindo ajustes rápidos e minimizando impactos negativos. O cliente também se beneficia de uma entrega final que é acompanhada por uma documentação completa, facilitando a manutenção futura e a escalabilidade do software conforme necessário.</p>
+<p>A implementação do BPM e a modelagem desses processos com a ferramenta Bizagi em BPMN são esperadas para trazer resultados significativos para a TechSolutions e seus clientes. Primeiramente, a modelagem permitirá uma visualização clara e detalhada de cada etapa dos processos, desde as entradas iniciais até os resultados finais, o que proporcionará uma base sólida para a otimização contínua. Espera-se uma redução nos tempos de ciclo de desenvolvimento e gerenciamento de projetos, diminuindo o tempo total necessário para entregar soluções aos clientes. Além disso, a modelagem permitirá identificar e eliminar gargalos e redundâncias, o que resultará em uma melhor alocação de recursos e, consequentemente, em uma redução de custos operacionais.</p>
+<p>Outro resultado esperado é a melhoria na qualidade das entregas, uma vez que a modelagem ajudará a minimizar os desvios de fluxo, reduzindo a necessidade de retrabalho e correções de última hora. Com processos mais eficientes e bem modelados, a TechSolutions poderá aumentar a previsibilidade dos prazos de entrega, o que fortalecerá a confiança dos clientes na empresa e melhorará a sua reputação no mercado.</p>
+<p>Além disso, a capacidade de monitorar indicadores de desempenho, como custo e tempo, será aprimorada, permitindo à TechSolutions tomar decisões mais informadas e baseadas em dados reais. Isso também contribuirá para uma gestão de riscos mais eficaz, com respostas mais rápidas e adequadas a quaisquer problemas que possam surgir durante o ciclo de vida dos projetos.</p>
+<p>Em resumo, a implementação do BPM e a modelagem dos processos são vistas como passos essenciais para a TechSolutions atingir seus objetivos estratégicos de crescimento e excelência operacional. Com esses avanços, a empresa estará melhor posicionada para enfrentar os desafios do mercado e continuar a entregar valor significativo para seus clientes.</p>
+<hr/>
+<h2>ANÁLISE</h2>
+<ol>
+<li>INFORMAÇÕES SOBRE A ORGANIZAÇÃO</li>
+</ol>
+<p>NOME</p>
+<hr/>
+<p>MISSÃO</p>
+<hr/>
+<p>VISÃO E OBJETIVOS:</p>
+<hr/>
+<ol start="2">
+<li>ESTRUTURA ORGANIZACIONAL</li>
+</ol>
+<hr/>
+<ol start="3">
+<li>PRODUTOS/SERVIÇOS</li>
+</ol>
+<hr/>
+<ol start="4">
+<li>PROCESSO E SEUS ELEMENTOS</li>
+</ol>
+<hr/>
+<p><a href="guia_casos.html">Guia de discussão e avaliação</a></p></main></body></html>

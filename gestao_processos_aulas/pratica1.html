@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Descrição geral: Prática 1 · Reconhecendo processos de negócio; Data de criação: 02/12/2026; Versão: 1.0; Copyright: Prof. Clayton J A Silva -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prática 1 · Reconhecendo processos de negócio</title><style>
+   :root {
+  --bg:#0a0e17; --surface:#111827; --border:#1e2d40; --accent:#00c2ff;
+  --accent2:#7c3aed; --green:#10b981; --text:#e2e8f0; --muted:#64748b;
+  --tag-bg:#0f172a; --font-mono:'IBM Plex Mono',monospace;
+  --font-sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
+.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+
+.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
+.hero .container{position:relative}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
+
+.section{padding:3rem 0;border-top:1px solid var(--border)}
+.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
+.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
+.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
+
+.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
+.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
+.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
+.agenda-wrap td:last-child{color:var(--text)}
+.row-eval{background:rgba(0,194,255,.05)}
+.row-eval td{color:var(--accent)!important;font-weight:600}
+.row-review{background:rgba(124,58,237,.05)}
+.row-holiday{background:rgba(16,185,129,.06)}
+.row-holiday td{color:var(--green)!important;font-weight:600}
+
+.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
+.card h3{font-size:1rem;margin-bottom:.6rem}
+.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.card-link{font-family:var(--font-mono);font-size:.78rem}
+
+.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
+.content-card:hover{background:#161f2e}
+.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
+.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
+.content-card a:hover{color:var(--accent);text-decoration:none}
+.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
+
+.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
+.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
+.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
+.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
+.support-card.disabled,.practice-card.disabled{opacity:.72}
+.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
+.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
+
+.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
+.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
+.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
+.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
+.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.aval-list li{font-size:.84rem;color:var(--muted)}
+.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
+
+.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
+.aval-formula span{color:var(--accent)}
+.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.exercise-card{background:var(--surface);border:1px solid rgba(0,194,255,.35);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,194,255,.08),0 8px 24px rgba(0,194,255,.06)}
+.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
+.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
+.exercise-card h3 a{color:var(--text)}
+.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
+.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
+.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+
+@media(max-width:760px){
+  .container,nav .container{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:.8rem}
+  .hero{padding:3.5rem 0 2.5rem}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .agenda-wrap table{min-width:760px}
+}
+
+.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
+@media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
+  main.lesson{max-width:960px;margin:auto;padding:1rem 2rem 4rem} .lesson h2{margin:2.5rem 0 1rem;color:var(--accent);font-size:1.55rem} .lesson h3{margin:1.8rem 0 .8rem;font-size:1.2rem} .lesson p,.lesson ul,.lesson ol{margin:0 0 1rem} .lesson ul,.lesson ol{padding-left:1.5rem} .lesson figure{margin:1.5rem auto;text-align:center} .lesson img{max-width:100%;height:auto;border-radius:8px;background:white} figcaption{color:#aab8cb;font-size:.85rem} .lesson table{border-collapse:collapse;width:100%;font-size:.9rem} .lesson td,.lesson th{border:1px solid var(--border);padding:.65rem;vertical-align:top} .tablewrap{overflow:auto;margin:1rem 0} .lesson blockquote,.callout{border-left:3px solid var(--accent);background:var(--surface);padding:1rem;margin:1rem 0} .lesson pre{white-space:pre-wrap} .lesson label{display:block;padding:.55rem;cursor:pointer} button,select{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:6px;padding:.6rem;max-width:100%} button{cursor:pointer} .question{padding:1rem;border:1px solid var(--border);border-radius:8px;margin:1rem 0} .feedback{margin-top:.5rem} .good{color:#45d6a0}.bad{color:#ff9b9b} @media(max-width:560px){main.lesson{padding:1rem}.lesson table{min-width:480px}}</style></head><body><nav><div class="container"><a class="nav-brand" href="../gestao_processos.html">← Gestão de Processos</a><a href="cap1.html">Consultar capítulo 1</a></div></nav><header class="hero"><div class="container"><h1>Prática 1 · Reconhecendo processos de negócio</h1><p class="hero-sub">Prof. Clayton J A Silva · Gestão de Processos</p></div></header><main class="lesson"><div class="callout"><strong>Estudo de caso fictício · HelpTI</strong><p>Uma empresa presta suporte técnico a clientes. O usuário registra um chamado; a central classifica e encaminha conforme regras de prioridade. O analista diagnostica e resolve ou escala o problema. O usuário recebe a resposta e confirma a resolução. Chamados não resolvidos retornam à análise. A empresa dispõe de analistas, sistema de chamados e políticas de prazo. Há atrasos, encaminhamentos incorretos e retrabalho.</p><p>Responda às 20 questões (5 pontos cada). Ao corrigir, veja a justificativa de cada item. Duração sugerida: 40–60 minutos.</p></div><form id="quiz"><fieldset class="question"><legend>01. Qual é a entrada principal do processo de atendimento?</legend><label><input type="radio" name="q0" value="0"> Chamado registrado pelo usuário</label><label><input type="radio" name="q0" value="1"> Chamado resolvido</label><label><input type="radio" name="q0" value="2"> Relatório mensal</label><div class="feedback" id="f0" aria-live="polite"></div></fieldset><fieldset class="question"><legend>02. Qual é a saída desejada?</legend><label><input type="radio" name="q1" value="0"> Fila de espera</label><label><input type="radio" name="q1" value="1"> Serviço restabelecido e usuário informado</label><label><input type="radio" name="q1" value="2"> Licença do sistema</label><div class="feedback" id="f1" aria-live="polite"></div></fieldset><fieldset class="question"><legend>03. Qual é um recurso?</legend><label><input type="radio" name="q2" value="0"> Analista e sistema de chamados</label><label><input type="radio" name="q2" value="1"> Prazo máximo de atendimento</label><label><input type="radio" name="q2" value="2"> Chamado recebido</label><div class="feedback" id="f2" aria-live="polite"></div></fieldset><fieldset class="question"><legend>04. Qual é um controle?</legend><label><input type="radio" name="q3" value="0"> Computador do analista</label><label><input type="radio" name="q3" value="1"> Política de prioridade e prazo</label><label><input type="radio" name="q3" value="2"> Usuário atendido</label><div class="feedback" id="f3" aria-live="polite"></div></fieldset><fieldset class="question"><legend>05. Qual é o cliente direto?</legend><label><input type="radio" name="q4" value="0"> Usuário que solicita suporte</label><label><input type="radio" name="q4" value="1"> Fornecedor de energia</label><label><input type="radio" name="q4" value="2"> Sistema de chamados</label><div class="feedback" id="f4" aria-live="polite"></div></fieldset><fieldset class="question"><legend>06. Em uma empresa de suporte técnico, atender chamados de clientes é um processo:</legend><label><input type="radio" name="q5" value="0"> Gerencial</label><label><input type="radio" name="q5" value="1"> De suporte</label><label><input type="radio" name="q5" value="2"> Primário</label><div class="feedback" id="f5" aria-live="polite"></div></fieldset><fieldset class="question"><legend>07. Recrutar analistas para essa empresa é um processo:</legend><label><input type="radio" name="q6" value="0"> De suporte</label><label><input type="radio" name="q6" value="1"> Primário</label><label><input type="radio" name="q6" value="2"> Gerencial</label><div class="feedback" id="f6" aria-live="polite"></div></fieldset><fieldset class="question"><legend>08. Definir metas e monitorar o desempenho global é um processo:</legend><label><input type="radio" name="q7" value="0"> Primário</label><label><input type="radio" name="q7" value="1"> Gerencial</label><label><input type="radio" name="q7" value="2"> De suporte</label><div class="feedback" id="f7" aria-live="polite"></div></fieldset><fieldset class="question"><legend>09. Atender centenas de chamados semelhantes é:</legend><label><input type="radio" name="q8" value="0"> Projeto único</label><label><input type="radio" name="q8" value="1"> Operação repetitiva</label><label><input type="radio" name="q8" value="2"> Evento sem duração</label><div class="feedback" id="f8" aria-live="polite"></div></fieldset><fieldset class="question"><legend>10. Implantar pela primeira vez um novo sistema de chamados é:</legend><label><input type="radio" name="q9" value="0"> Projeto</label><label><input type="radio" name="q9" value="1"> Operação repetitiva</label><label><input type="radio" name="q9" value="2"> Evento</label><div class="feedback" id="f9" aria-live="polite"></div></fieldset><fieldset class="question"><legend>11. Qual é um evento?</legend><label><input type="radio" name="q10" value="0"> Analisar chamado</label><label><input type="radio" name="q10" value="1"> Chamado recebido</label><label><input type="radio" name="q10" value="2"> Reparar equipamento</label><div class="feedback" id="f10" aria-live="polite"></div></fieldset><fieldset class="question"><legend>12. Qual é um ponto de decisão?</legend><label><input type="radio" name="q11" value="0"> Registrar chamado</label><label><input type="radio" name="q11" value="1"> Chamado recebido</label><label><input type="radio" name="q11" value="2"> Problema resolvido?</label><div class="feedback" id="f11" aria-live="polite"></div></fieldset><fieldset class="question"><legend>13. Qual ação corresponde à descoberta?</legend><label><input type="radio" name="q12" value="0"> Documentar como o atendimento funciona hoje</label><label><input type="radio" name="q12" value="1"> Implantar novo software</label><label><input type="radio" name="q12" value="2"> Definir a estratégia empresarial</label><div class="feedback" id="f12" aria-live="polite"></div></fieldset><fieldset class="question"><legend>14. Qual ação corresponde à análise?</legend><label><input type="radio" name="q13" value="0"> Treinar equipe</label><label><input type="radio" name="q13" value="1"> Investigar causas das esperas</label><label><input type="radio" name="q13" value="2"> Publicar o novo fluxo</label><div class="feedback" id="f13" aria-live="polite"></div></fieldset><fieldset class="question"><legend>15. Qual é o principal resultado do redesenho?</legend><label><input type="radio" name="q14" value="0"> Modelo AS-IS</label><label><input type="radio" name="q14" value="1"> Lista de funcionários</label><label><input type="radio" name="q14" value="2"> Modelo TO-BE</label><div class="feedback" id="f14" aria-live="polite"></div></fieldset><fieldset class="question"><legend>16. Qual ação corresponde à implementação?</legend><label><input type="radio" name="q15" value="0"> Treinar equipe e configurar o sistema</label><label><input type="radio" name="q15" value="1"> Somente desenhar o fluxo atual</label><label><input type="radio" name="q15" value="2"> Somente listar processos</label><div class="feedback" id="f15" aria-live="polite"></div></fieldset><fieldset class="question"><legend>17. Qual indicador mede tempo?</legend><label><input type="radio" name="q16" value="0"> Custo por chamado</label><label><input type="radio" name="q16" value="1"> Tempo médio até resolução</label><label><input type="radio" name="q16" value="2"> Chamados concluídos por dia</label><div class="feedback" id="f16" aria-live="polite"></div></fieldset><fieldset class="question"><legend>18. Qual indicador mede qualidade?</legend><label><input type="radio" name="q17" value="0"> Percentual sem retrabalho</label><label><input type="radio" name="q17" value="1"> Custo mensal</label><label><input type="radio" name="q17" value="2"> Horas de trabalho</label><div class="feedback" id="f17" aria-live="polite"></div></fieldset><fieldset class="question"><legend>19. Qual tarefa é melhor candidata à automação inicial?</legend><label><input type="radio" name="q18" value="0"> Diagnóstico de falha inédita</label><label><input type="radio" name="q18" value="1"> Decisão estratégica sem regras</label><label><input type="radio" name="q18" value="2"> Encaminhar chamados por categoria com regras estáveis</label><div class="feedback" id="f18" aria-live="polite"></div></fieldset><fieldset class="question"><legend>20. Quem responde pelo desempenho ponta a ponta?</legend><label><input type="radio" name="q19" value="0"> Dono do processo</label><label><input type="radio" name="q19" value="1"> Somente o programador</label><label><input type="radio" name="q19" value="2"> Somente o cliente</label><div class="feedback" id="f19" aria-live="polite"></div></fieldset><button type="submit">Corrigir respostas</button> <button type="reset">Reiniciar</button><div id="result" class="callout" role="status">Pontuação ainda não calculada.</div></form><h2>Desafio de aplicação (discussão em grupo)</h2><p>Escolha um processo da sua instituição. Registre início, fim, entradas, saídas, clientes, recursos, controles e áreas envolvidas. Proponha um indicador e uma melhoria, justificando se a automação é adequada.</p><textarea id="notes" rows="8" style="width:100%;background:var(--surface);color:var(--text);padding:1rem" placeholder="Registre sua análise aqui"></textarea><p>Atividade aberta, não incluída na pontuação automática. Copie suas anotações antes de fechar a página.</p><button id="save" type="button">Salvar análise em TXT</button><script>const answers=[[0, "O chamado inicia o trabalho; a resolução é uma saída."], [1, "O resultado entrega valor ao usuário."], [0, "Pessoas e sistemas viabilizam a execução."], [1, "A política orienta a execução."], [0, "O usuário recebe o resultado."], [2, "É a atividade finalística dessa empresa."], [0, "Proporciona recursos humanos aos demais processos."], [1, "Medição e direção do negócio são funções gerenciais."], [1, "Há várias instâncias de uma operação recorrente."], [0, "É um esforço temporário com resultado específico."], [1, "O recebimento é um acontecimento; analisar e reparar são atividades."], [2, "A resposta determina o caminho seguinte."], [0, "A descoberta produz o modelo AS-IS."], [1, "A análise identifica problemas e causas."], [2, "O TO-BE representa o estado futuro proposto."], [0, "Implementar envolve mudanças organizacionais e tecnológicas."], [1, "O tempo de ciclo mede a duração do atendimento."], [0, "Retrabalho indica falhas na entrega."], [2, "Frequência e previsibilidade favorecem automação."], [0, "O dono do processo responde pelo resultado global."]];const form=document.getElementById('quiz');form.addEventListener('submit',e=>{e.preventDefault();let score=0,missing=0;answers.forEach(([a,why],i)=>{const v=form.querySelector('input[name=q'+i+']:checked');const f=document.getElementById('f'+i);if(!v)missing++;const ok=v&&Number(v.value)===a;if(ok)score+=5;f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'Correto. ':v?'Incorreto. ':'Não respondida. ')+why;});document.getElementById('result').textContent='Pontuação: '+score+'/100 · '+missing+' sem resposta. '+(score>=80?'Parabéns! Excelente desempenho!':'Revise os comentários e tente novamente.');});form.addEventListener('reset',()=>{document.querySelectorAll('.feedback').forEach(f=>f.textContent='');document.getElementById('result').textContent='Pontuação ainda não calculada.';});document.getElementById('save').onclick=()=>{const u=URL.createObjectURL(new Blob([document.getElementById('notes').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='analise_pratica1.txt';a.click();URL.revokeObjectURL(u);};</script></main><footer><div class="container">© 2026 · Prof. Clayton J A Silva</div></footer></body></html>

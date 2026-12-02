@@ -1,0 +1,211 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guia de discussão</title><style>
+   :root {
+  --bg:#0a0e17; --surface:#111827; --border:#1e2d40; --accent:#00c2ff;
+  --accent2:#7c3aed; --green:#10b981; --text:#e2e8f0; --muted:#64748b;
+  --tag-bg:#0f172a; --font-mono:'IBM Plex Mono',monospace;
+  --font-sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
+.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+
+.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
+.hero .container{position:relative}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
+
+.section{padding:3rem 0;border-top:1px solid var(--border)}
+.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
+.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
+.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
+
+.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
+.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
+.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
+.agenda-wrap td:last-child{color:var(--text)}
+.row-eval{background:rgba(0,194,255,.05)}
+.row-eval td{color:var(--accent)!important;font-weight:600}
+.row-review{background:rgba(124,58,237,.05)}
+.row-holiday{background:rgba(16,185,129,.06)}
+.row-holiday td{color:var(--green)!important;font-weight:600}
+
+.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
+.card h3{font-size:1rem;margin-bottom:.6rem}
+.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.card-link{font-family:var(--font-mono);font-size:.78rem}
+
+.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
+.content-card:hover{background:#161f2e}
+.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
+.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
+.content-card a:hover{color:var(--accent);text-decoration:none}
+.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
+
+.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
+.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
+.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
+.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
+.support-card.disabled,.practice-card.disabled{opacity:.72}
+.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
+.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
+
+.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
+.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
+.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
+.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
+.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.aval-list li{font-size:.84rem;color:var(--muted)}
+.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
+
+.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
+.aval-formula span{color:var(--accent)}
+.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.exercise-card{background:var(--surface);border:1px solid rgba(0,194,255,.35);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,194,255,.08),0 8px 24px rgba(0,194,255,.06)}
+.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
+.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
+.exercise-card h3 a{color:var(--text)}
+.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
+.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
+.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+
+@media(max-width:760px){
+  .container,nav .container{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:.8rem}
+  .hero{padding:3.5rem 0 2.5rem}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .agenda-wrap table{min-width:760px}
+}
+
+.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
+@media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
+  
+.case-body{max-width:850px;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}.case-body p,.case-body li{margin:.65rem 0}.case-body h1,.case-body h2,.case-body h3,.case-body h4{margin:1.5rem 0 .6rem}.case-body ul,.case-body ol{padding-left:1.5rem}.case-body table{border-collapse:collapse;width:100%;font-size:.9rem}.case-body td,.case-body th{border:1px solid var(--border);padding:.6rem;text-align:left}.table-scroll{overflow-x:auto}.case-body hr{border:0;border-top:1px solid var(--border);margin:1.5rem 0}.case-body .card{max-width:none;margin:1rem 0}.case-body textarea{width:100%;min-height:100px;background:var(--surface);color:var(--text);border:1px solid var(--border)}</style></head><body><main class="case-body"><a href="../gestao_processos.html#casos">← Disciplina</a><p>Orientações adaptadas do guia original do caso 2. Aplicar os itens pertinentes a cada caso; duração e entregas sujeitas à confirmação do professor.</p><h1>Guia de discussão dos estudos de caso</h1>
+<h2>Discussão do Estudo de Caso</h2>
+<p><strong>Data</strong>: a definir
+<strong>Local</strong>: a definir</p>
+<h3>Objetivos</h3>
+<ol>
+<li>Identificar e analisar os atributos da organização sob estudo que influenciam a implantação de gestão de processos de negócios;</li>
+<li>Estabelecer um visão geral sobre os processos;</li>
+<li>Identificar processos;</li>
+<li>Modelar processos</li>
+</ol>
+<h3>Grupos</h3>
+<p>Conforme acertado em sala de aula, os alunos constituirão grupos, em que fiquem definidos os seguintes papeis:</p>
+<ul>
+<li>Facilitador: conduzir a discussão dentro do grupo e assegurar que todos participem.</li>
+<li>Analista de Processo: responsáveis por mapear e identificar os processos dentro do estudo de caso.</li>
+<li>Relator: responsável por preparar o grupo para a apresentação final.</li>
+</ul>
+<h3>Guia de Discussão</h3>
+<ol>
+<li>Identificar e analisar os atributos da organização sob estudo que influenciam a implantação de gestão de processos de negócios, respondendo a:</li>
+</ol>
+<ul>
+<li>Qual é o tipo de estrutura (funcional ou orientada por processos) da organização;</li>
+<li>Quais as funções de negócio identificadas;</li>
+<li>Qual é a conexão da implantação de BPM com os objetivos estratégicos;</li>
+<li>Qual é a conexão da cadeia de valor de Porter com a organização.</li>
+</ul>
+<ol start="2">
+<li>Visão geral sobre os processos, respondendo a:</li>
+</ol>
+<ul>
+<li>Quais são os tipos de processos (primários, de suporte, gerenciamento);</li>
+<li>Quais são os elementos dos processos;</li>
+<li>Quais são os estágios dos processos, segundo o ciclo de vida de BPM;</li>
+<li>Quais são os papeis necessários para implantar um modelo de gestão BPM.</li>
+</ul>
+<ol start="3">
+<li>Identificação de processos, respondendo a:</li>
+</ol>
+<ul>
+<li>Avaliar os processos, segundo o critério de importância, disfunção e viabilidade;</li>
+<li>Identificar e classificar os tipos de caso;</li>
+<li>Identificar as funções típicas, usando como referência a APQC.</li>
+<li>Apresentar uma arquitetura de processos.</li>
+</ul>
+<ol start="4">
+<li>Modelagem de processo, respondendo a:</li>
+</ol>
+<ul>
+<li>Modelar pelo menos um dos processos, utilizando BPMN, na ferramenta Bizagi.</li>
+</ul>
+<h3>Dinâmica da apresentação e submissão</h3>
+<ol>
+<li>Tempo para discussão: cada grupo terá 40 min para exposição;</li>
+<li>Modelo de apresentação: exposição oral - utilizar ppt e Bizagi como ferramentas de suporte;</li>
+<li>Artefatos de entrega: Informações do processo 'populadas' na planilha proposta; e modelo no Bizagi.</li>
+</ol>
+<h3>Critérios de avaliação</h3>
+<ol>
+<li>Entendimento do Caso:</li>
+</ol>
+<ul>
+<li>O grupo conseguiu identificar adequadamente a organização e os processos envolvidos?</li>
+<li>Compreendeu as interações entre diferentes áreas da empresa?</li>
+</ul>
+<ol start="2">
+<li>Análise Crítica:</li>
+</ol>
+<ul>
+<li>O grupo foi capaz de identificar os problemas no caso?</li>
+<li>Analisou adequadamente os pontos de falha ou os gargalos nos processos?</li>
+</ul>
+<ol start="3">
+<li>Trabalho em Equipe:</li>
+</ol>
+<ul>
+<li>Todos os membros do grupo participaram ativamente da apresentação?</li>
+<li>Houve colaboração interna entre os integrantes na construção das ideias e soluções?</li>
+</ul>
+<ol start="4">
+<li>Clareza e Organização:</li>
+</ol>
+<ul>
+<li>A apresentação foi clara e bem estruturada?</li>
+<li>Os alunos usaram recursos visuais e exemplos práticos para apoiar suas conclusões?</li>
+</ul>
+<ol start="5">
+<li>Resposta às Perguntas:</li>
+</ol>
+<ul>
+<li>O grupo respondeu adequadamente às perguntas e críticas da turma ou do professor?</li>
+<li>Demonstrou capacidade de pensar criticamente em cima do feedback recebido?</li>
+</ul>
+<ol start="6">
+<li>Artefatos</li>
+</ol>
+<ul>
+<li>O grupo entregou todos os artefatos solicitados?</li>
+</ul>
+</main></body></html>
