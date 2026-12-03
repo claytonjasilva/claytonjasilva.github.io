@@ -2,12 +2,10 @@ name: Azure Static Web Apps CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build_and_deploy_job:
@@ -19,19 +17,83 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Prepare static site for Azure Free
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import shutil
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import quote
+
+          # Leave space below the Azure Free quota for future updates.
+          target_bytes = 230 * 1024**2
+          pages_origin = "https://claytonjasilva.github.io"
+          output = Path("_azure_publish")
+          large_asset_types = {".pdf", ".ppt", ".pptx", ".mp4", ".webm", ".mov", ".zip"}
+          excluded_dirs = (".github/", "viagem/backups/", "viagem/temp/")
+
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8")
+          files = {}
+          for name in tracked.split("\0"):
+              if not name or name.startswith(excluded_dirs):
+                  continue
+              path = Path(name)
+              if path.is_file():
+                  files[path] = path.stat().st_size
+
+          if Path("index.html") not in files:
+              raise SystemExit("Missing tracked index.html at the repository root.")
+
+          # Keep smaller downloads on Azure and redirect large files at their old URLs.
+          total_bytes = sum(files.values())
+          candidates = sorted(
+              (path for path in files if path.suffix.lower() in large_asset_types),
+              key=lambda path: (-files[path], path.as_posix()),
+          )
+          redirects = {}
+          for path in candidates:
+              if total_bytes <= target_bytes:
+                  break
+              url_path = "/" + path.as_posix()
+              redirects[path] = {
+                  "route": url_path,
+                  "redirect": pages_origin + quote(url_path, safe="/"),
+                  "statusCode": 302,
+              }
+              total_bytes -= files[path]
+
+          source_config = Path("staticwebapp.config.json")
+          config = json.loads(source_config.read_text(encoding="utf-8")) if source_config in files else {}
+          config["routes"] = [*redirects.values(), *config.get("routes", [])]
+          config_text = json.dumps(config, ensure_ascii=False, separators=(",", ":"))
+          config_size = len(config_text.encode("utf-8"))
+          if config_size > 20 * 1024:
+              raise SystemExit("Generated Azure routing config exceeds 20 KiB.")
+          if total_bytes + config_size > 250 * 1024**2:
+              raise SystemExit("The Azure package still exceeds 250 MiB after offloading downloads.")
+
+          output.mkdir()
+          for path in files.keys() - redirects.keys():
+              destination = output / path
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(path, destination)
+          (output / source_config).write_text(config_text, encoding="utf-8")
+          print(f"Azure package: {(total_bytes + config_size) / 1024**2:.1f} MiB")
+          print(f"Downloads redirected to GitHub Pages: {len(redirects)}")
+          PY
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_DESERT_0EC6CBC10 }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }} # Used for Github integrations (i.e. PR comments)
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
-          ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
-          # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: "/" # App source code path
-          api_location: "" # Api source code path - optional
-          output_location: "." # Built app content directory - optional
-          ###### End of Repository/Build Configurations ######
+          app_location: "_azure_publish"
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
