@@ -1,0 +1,54 @@
+PROJETO DE PRODUTO — VERSÃO 2.1
+Revisão: 06/12/2026. Prof. Clayton J A Silva.
+
+Referência principal: Back, Nelson; Ogliari, André; Dias, Acires; Silva, Jonny Carlos da.
+Projeto integrado de produtos: planejamento, concepção e modelagem. Volume I.
+1. ed. Barueri, SP: Manole, 2007, conforme o PDF fornecido.
+
+COMO ABRIR
+Extraia o conteúdo do ZIP na raiz do repositório:
+C:\Users\ASUS\OneDrive\Arquivo_pessoal\GitHub\claytonjasilva.github.io
+
+A página projeto_produto.html fica na raiz do repositório.
+Os capítulos cap1.html a cap14.html e as práticas pratica1.html a pratica14.html
+ficam na subpasta projeto-produto-aulas.
+
+Abra projeto_produto.html para iniciar. Preserve a estrutura de pastas.
+A página principal aponta para projeto-produto-aulas/capN.html e praticaN.html.
+Os capítulos e práticas retornam para ../projeto_produto.html.
+Os links entre capítulos e práticas na mesma pasta usam apenas o nome do arquivo.
+Não renomeie os arquivos isoladamente. As fontes on-line são opcionais; há fontes locais de fallback.
+
+AJUSTE DA VERSÃO 2.1
+- Organização na raiz do repositório e na subpasta projeto-produto-aulas.
+- Links da página principal, retorno e navegação entre aulas ajustados.
+
+O QUE FOI REVISADO NA VERSÃO 2.0
+- Referência principal, objetivos e integração dos 14 capítulos.
+- Leitura dirigida por seções e páginas impressas do livro principal.
+- Desenvolvimento integrado, PRODIP, engenharia simultânea e entregas de fase.
+- Métodos de criatividade, síntese funcional, seleção e sensibilidade.
+- Especificações, modelagem, parâmetros e atributos integrados do produto.
+- Ficha de integração nas 14 práticas e orientações de solução correspondentes.
+- Página principal, bibliografia, mapa de integração e etapas do projeto.
+
+COMO UTILIZAR AS PRÁTICAS
+Os casos são fictícios e podem ser resolvidos separadamente. Os recortes locais
+não constituem histórico de uma única configuração aprovada. Para um projeto
+integrador, reconcilie versões e requisitos. A ficha de integração pertence ao
+último item, sem alterar o total de 100 pontos.
+As respostas não são enviadas a servidor nem salvas automaticamente.
+Use Exportar respostas ou Imprimir / salvar em PDF antes de fechar a página.
+A solução orientadora está em blocos expansíveis para discussão.
+
+O LIVRO E O CURSO
+Os 14 capítulos da disciplina não equivalem às oito fases do PRODIP nem aos
+13 capítulos do livro. Especificações orientam a concepção; a ordem temática
+introduz conceitos e depois aprofunda e revisa os requisitos.
+As páginas citadas são as impressas. Página impressa 1 = página 29 do PDF.
+O livro não está incluído neste pacote. As fontes específicas complementam
+os temas não desenvolvidos integralmente na referência principal.
+
+VERSÃO ANTERIOR
+A versão 1.14 permanece no pacote anterior projeto_produto_completo_14_capitulos.zip.
+Esta revisão é distribuída separadamente para permitir sua comparação.
