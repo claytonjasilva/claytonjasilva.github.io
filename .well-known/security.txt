@@ -1,0 +1,4 @@
+Contact: https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://www.professorclaytonsilva.com.br/.well-known/security.txt

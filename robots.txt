@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /viagem/
+Disallow: /games/project_arena/dev/
+Sitemap: https://www.professorclaytonsilva.com.br/sitemap.xml
