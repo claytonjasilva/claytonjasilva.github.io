@@ -22,6 +22,11 @@ h1{font-size:1.6rem;font-weight:600}
 .cartao span{color:var(--muted);font-size:.85rem}
 .cartao a{margin-top:.6rem;font-family:var(--mono);font-size:.85rem}
 .vazio{color:var(--muted)}
+.eng{margin-top:.5rem;border-top:1px solid var(--border);padding-top:.7rem;display:flex;flex-direction:column;gap:.35rem}
+.eng .rot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.eng .rot b{color:var(--text);font-weight:600}
+.barra{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--accent)}
 .aviso{margin-top:2.5rem;padding:1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:.88rem}
 </style>
 </head>
@@ -31,7 +36,7 @@ h1{font-size:1.6rem;font-weight:600}
   <h1 id="ola">Carregando…</h1>
   <p class="sub" id="ident"></p>
   <div class="grade" id="turmas"></div>
-  <p class="aviso">Em breve: o seu índice de engajamento e o mural de cada disciplina.</p>
+  <p class="aviso">O índice de engajamento (0 a 100) considera os conteúdos que você abriu, o tempo de estudo ativo e a regularidade semanal. Só conta o tempo com a página aberta e em uso. Em breve: o mural de cada disciplina.</p>
 </main>
 <script>
 (async () => {
@@ -40,9 +45,20 @@ h1{font-size:1.6rem;font-weight:600}
   const a = await r.json();
   document.getElementById('ola').textContent = `Olá, ${a.nome.split(' ')[0]}!`;
   document.getElementById('ident').textContent = `${a.instituicao} · matrícula ${a.matricula}`;
+  let eng = [];
+  try { const e = await fetch('/api/aluno/engajamento', { cache: 'no-store' }); if (e.ok) eng = (await e.json()).turmas; } catch (_) {}
+  const achar = t => eng.find(x => x.disciplina === t.disciplina && x.semestre === t.semestre && x.turma === t.turma);
+  const blocoEng = x => !x ? '' : `
+    <div class="eng">
+      <div class="rot"><span>Engajamento</span><b>${Number(x.indice).toFixed(1)}</b></div>
+      <div class="barra"><i style="width:${Math.min(100, x.indice)}%"></i></div>
+      <div class="rot"><span>Conteúdos abertos</span><b>${x.conteudos_acessados}/${x.conteudos_liberados}</b></div>
+      <div class="rot"><span>Estudo nos últimos 7 dias</span><b>${x.minutos_7dias} min</b></div>
+    </div>`;
   const g = document.getElementById('turmas');
   g.innerHTML = a.turmas.length ? a.turmas.map(t => `
     <div class="cartao"><h2>${t.disciplina}</h2><span>${t.turma} · ${t.semestre}</span>
+    ${blocoEng(achar(t))}
     ${t.pagina ? `<a href="${t.pagina}">Abrir material →</a>` : ''}</div>`).join('')
     : '<p class="vazio">Você ainda não está matriculado em nenhuma turma ativa.</p>';
   const s = document.getElementById('sair'); s.hidden = false;
