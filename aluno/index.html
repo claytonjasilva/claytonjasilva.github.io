@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha área — Prof. Clayton J A Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.9rem}
+header a{color:var(--muted)}
+#sair{background:none;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:.35rem .8rem;cursor:pointer;font-family:var(--mono)}
+main{max-width:900px;margin:0 auto;padding:2.5rem 2rem}
+h1{font-size:1.6rem;font-weight:600}
+.sub{color:var(--muted);margin:.3rem 0 2rem;font-family:var(--mono);font-size:.85rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.cartao{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.cartao h2{font-size:1.05rem;font-weight:600}
+.cartao span{color:var(--muted);font-size:.85rem}
+.cartao a{margin-top:.6rem;font-family:var(--mono);font-size:.85rem}
+.vazio{color:var(--muted)}
+.aviso{margin-top:2.5rem;padding:1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header><a href="/">← Prof. Clayton J A Silva</a><button id="sair" hidden>Sair</button></header>
+<main>
+  <h1 id="ola">Carregando…</h1>
+  <p class="sub" id="ident"></p>
+  <div class="grade" id="turmas"></div>
+  <p class="aviso">Em breve: o seu índice de engajamento e o mural de cada disciplina.</p>
+</main>
+<script>
+(async () => {
+  const r = await fetch('/api/aluno/me', { cache: 'no-store' });
+  if (r.status === 401) { location.href = '/aluno/entrar.html'; return; }
+  const a = await r.json();
+  document.getElementById('ola').textContent = `Olá, ${a.nome.split(' ')[0]}!`;
+  document.getElementById('ident').textContent = `${a.instituicao} · matrícula ${a.matricula}`;
+  const g = document.getElementById('turmas');
+  g.innerHTML = a.turmas.length ? a.turmas.map(t => `
+    <div class="cartao"><h2>${t.disciplina}</h2><span>${t.turma} · ${t.semestre}</span>
+    ${t.pagina ? `<a href="${t.pagina}">Abrir material →</a>` : ''}</div>`).join('')
+    : '<p class="vazio">Você ainda não está matriculado em nenhuma turma ativa.</p>';
+  const s = document.getElementById('sair'); s.hidden = false;
+  s.onclick = async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/aluno/entrar.html'; };
+})();
+</script>
+</body>
+</html>
