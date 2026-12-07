@@ -1,0 +1,189 @@
+// Login dos alunos: matrícula + instituição + senha (prova de conceito, fase F3).
+const { app } = require('@azure/functions');
+const crypto = require('crypto');
+const { sql, getPool } = require('../db');
+
+const SESSAO_HORAS = 8;
+const MAX_FALHAS = 5;
+const BLOQUEIO_MIN = 15;
+
+// ---------- utilitários ----------
+function resposta(status, corpo, extras = {}) {
+  return {
+    status,
+    jsonBody: corpo,
+    headers: { 'Cache-Control': 'no-store', ...(extras.headers || {}) },
+    cookies: extras.cookies,
+  };
+}
+
+function hashSenha(senha) {
+  const sal = crypto.randomBytes(16);
+  const h = crypto.scryptSync(senha, sal, 64, { N: 16384, r: 8, p: 1 });
+  return `scrypt$16384$${sal.toString('base64')}$${h.toString('base64')}`;
+}
+
+function confereSenha(senha, armazenado) {
+  if (!armazenado || !armazenado.startsWith('scrypt$')) return false;
+  const [, n, salB64, hB64] = armazenado.split('$');
+  const esperado = Buffer.from(hB64, 'base64');
+  const h = crypto.scryptSync(senha, Buffer.from(salB64, 'base64'), esperado.length, { N: Number(n), r: 8, p: 1 });
+  return crypto.timingSafeEqual(h, esperado);
+}
+
+const sha256 = (t) => crypto.createHash('sha256').update(t).digest('hex');
+
+function lerCookie(request, nome) {
+  const c = request.headers.get('cookie') || '';
+  const m = c.split(';').map((s) => s.trim()).find((s) => s.startsWith(nome + '='));
+  return m ? decodeURIComponent(m.slice(nome.length + 1)) : null;
+}
+
+async function criarSessao(pool, alunoId) {
+  const token = crypto.randomBytes(32).toString('base64url');
+  await pool.request()
+    .input('h', sql.Char(64), sha256(token))
+    .input('a', sql.Int, alunoId)
+    .input('horas', sql.Int, SESSAO_HORAS)
+    .query('INSERT INTO dbo.sessao (token_hash, aluno_id, expira_em) VALUES (@h, @a, DATEADD(HOUR, @horas, SYSUTCDATETIME()))');
+  return {
+    name: 'sessao', value: token, path: '/', httpOnly: true, secure: true,
+    sameSite: 'Lax', maxAge: SESSAO_HORAS * 3600,
+  };
+}
+
+async function alunoDaSessao(request) {
+  const token = lerCookie(request, 'sessao');
+  if (!token) return null;
+  const pool = await getPool();
+  const r = await pool.request()
+    .input('h', sql.Char(64), sha256(token))
+    .query(`SELECT a.id, a.nome, a.matricula, i.sigla AS instituicao
+            FROM dbo.sessao s JOIN dbo.aluno a ON a.id = s.aluno_id
+            JOIN dbo.instituicao i ON i.id = a.instituicao_id
+            WHERE s.token_hash = @h AND s.expira_em > SYSUTCDATETIME() AND a.status = 'ativo'`);
+  return r.recordset[0] || null;
+}
+
+async function buscarAluno(pool, instituicao, matricula) {
+  const r = await pool.request()
+    .input('i', sql.VarChar(20), String(instituicao || '').trim())
+    .input('m', sql.VarChar(30), String(matricula || '').trim())
+    .query(`SELECT a.* FROM dbo.aluno a JOIN dbo.instituicao i ON i.id = a.instituicao_id
+            WHERE i.sigla = @i AND a.matricula = @m`);
+  return r.recordset[0] || null;
+}
+
+const erroInterno = (context, err) => {
+  context.error(err);
+  return resposta(500, { erro: 'Serviço indisponível no momento. Tente novamente em instantes.' });
+};
+
+// ---------- GET /api/instituicoes ----------
+app.http('instituicoes', {
+  methods: ['GET'], authLevel: 'anonymous', route: 'instituicoes',
+  handler: async (request, context) => {
+    try {
+      const pool = await getPool();
+      const r = await pool.request().query('SELECT sigla, nome FROM dbo.instituicao ORDER BY nome');
+      return resposta(200, r.recordset);
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// ---------- POST /api/auth/primeiro-acesso ----------
+// Na prova de conceito, o aluno confirma a identidade com o e-mail que consta na lista da turma.
+app.http('primeiroAcesso', {
+  methods: ['POST'], authLevel: 'anonymous', route: 'auth/primeiro-acesso',
+  handler: async (request, context) => {
+    try {
+      const b = await request.json().catch(() => ({}));
+      const senha = String(b.senha || '');
+      if (senha.length < 10) return resposta(400, { erro: 'A senha deve ter pelo menos 10 caracteres.' });
+      const pool = await getPool();
+      const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
+      const emailOk = aluno && aluno.email &&
+        aluno.email.trim().toLowerCase() === String(b.email || '').trim().toLowerCase();
+      if (!aluno || !emailOk || aluno.status !== 'pendente') {
+        return resposta(400, { erro: 'Não encontramos um primeiro acesso pendente com esses dados. Confira a instituição, a matrícula e o e-mail informado ao professor.' });
+      }
+      await pool.request()
+        .input('id', sql.Int, aluno.id)
+        .input('h', sql.VarChar(255), hashSenha(senha))
+        .query(`UPDATE dbo.aluno SET senha_hash = @h, senha_definida_em = SYSUTCDATETIME(),
+                status = 'ativo', tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @id`);
+      const cookie = await criarSessao(pool, aluno.id);
+      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie] });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// ---------- POST /api/auth/login ----------
+app.http('login', {
+  methods: ['POST'], authLevel: 'anonymous', route: 'auth/login',
+  handler: async (request, context) => {
+    try {
+      const b = await request.json().catch(() => ({}));
+      const pool = await getPool();
+      const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
+      const generico = { erro: 'Instituição, matrícula ou senha incorretas.' };
+      if (!aluno) return resposta(401, generico);
+      if (aluno.status === 'pendente') {
+        return resposta(409, { erro: 'Este é o seu primeiro acesso: use a aba "Primeiro acesso" para criar a sua senha.' });
+      }
+      if (aluno.bloqueado_ate && new Date(aluno.bloqueado_ate) > new Date()) {
+        return resposta(429, { erro: `Muitas tentativas. Tente de novo em até ${BLOQUEIO_MIN} minutos.` });
+      }
+      if (aluno.status !== 'ativo' || !confereSenha(String(b.senha || ''), aluno.senha_hash)) {
+        const falhas = aluno.tentativas_falhas + 1;
+        await pool.request()
+          .input('id', sql.Int, aluno.id).input('f', sql.TinyInt, falhas >= MAX_FALHAS ? 0 : falhas)
+          .input('bloq', sql.Bit, falhas >= MAX_FALHAS ? 1 : 0).input('min', sql.Int, BLOQUEIO_MIN)
+          .query(`UPDATE dbo.aluno SET tentativas_falhas = @f,
+                  bloqueado_ate = CASE WHEN @bloq = 1 THEN DATEADD(MINUTE, @min, SYSUTCDATETIME()) ELSE bloqueado_ate END
+                  WHERE id = @id`);
+        return resposta(401, generico);
+      }
+      await pool.request().input('id', sql.Int, aluno.id)
+        .query('UPDATE dbo.aluno SET tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @id');
+      const cookie = await criarSessao(pool, aluno.id);
+      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie] });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// ---------- POST /api/auth/logout ----------
+app.http('logout', {
+  methods: ['POST'], authLevel: 'anonymous', route: 'auth/logout',
+  handler: async (request, context) => {
+    try {
+      const token = lerCookie(request, 'sessao');
+      if (token) {
+        const pool = await getPool();
+        await pool.request().input('h', sql.Char(64), sha256(token))
+          .query('DELETE FROM dbo.sessao WHERE token_hash = @h');
+      }
+      return resposta(200, { ok: true }, {
+        cookies: [{ name: 'sessao', value: '', path: '/', httpOnly: true, secure: true, sameSite: 'Lax', maxAge: 0 }],
+      });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// ---------- GET /api/aluno/me ----------
+app.http('alunoMe', {
+  methods: ['GET'], authLevel: 'anonymous', route: 'aluno/me',
+  handler: async (request, context) => {
+    try {
+      const aluno = await alunoDaSessao(request);
+      if (!aluno) return resposta(401, { erro: 'Sessão expirada. Entre novamente.' });
+      const pool = await getPool();
+      const t = await pool.request().input('a', sql.Int, aluno.id)
+        .query(`SELECT d.nome AS disciplina, d.pagina, t.nome AS turma, t.semestre
+                FROM dbo.matricula_turma mt JOIN dbo.turma t ON t.id = mt.turma_id
+                JOIN dbo.disciplina d ON d.id = t.disciplina_id
+                WHERE mt.aluno_id = @a AND t.ativa = 1 ORDER BY d.nome`);
+      return resposta(200, { ...aluno, turmas: t.recordset });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
