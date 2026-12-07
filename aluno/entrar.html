@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do aluno — Prof. Clayton J A Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--accent2:#7c3aed;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;font-family:var(--mono);font-size:.9rem}
+header a{color:var(--muted)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem}
+h1{font-size:1.4rem;font-weight:600;margin-bottom:.3rem}
+.sub{color:var(--muted);font-size:.92rem;margin-bottom:1.5rem}
+.abas{display:flex;gap:.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.aba{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:.85rem;padding:.6rem .2rem;cursor:pointer;border-bottom:2px solid transparent}
+.aba.ativa{color:var(--accent);border-bottom-color:var(--accent)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:1rem 0 .35rem}
+input,select{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:var(--sans)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.dica{font-size:.78rem;color:var(--muted);margin-top:.35rem}
+button.principal{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:#03121b;font-weight:600;font-size:1rem;cursor:pointer}
+button.principal:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:1rem;font-size:.9rem;min-height:1.2rem}
+.msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
+form[hidden]{display:none}
+footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
+</style>
+</head>
+<body>
+<header><a href="/">← Prof. Clayton J A Silva</a></header>
+<main>
+  <div class="card">
+    <h1>Área do aluno</h1>
+    <p class="sub">Entre com a sua instituição, matrícula e senha.</p>
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-aba="entrar" role="tab" aria-selected="true">Entrar</button>
+      <button class="aba" data-aba="primeiro" role="tab" aria-selected="false">Primeiro acesso</button>
+    </div>
+
+    <form id="f-entrar" novalidate>
+      <label for="e-inst">Instituição</label>
+      <select id="e-inst" name="instituicao" required></select>
+      <label for="e-mat">Matrícula</label>
+      <input id="e-mat" name="matricula" autocomplete="username" required>
+      <label for="e-senha">Senha</label>
+      <input id="e-senha" name="senha" type="password" autocomplete="current-password" required>
+      <button class="principal" type="submit">Entrar</button>
+      <p class="msg" role="status"></p>
+    </form>
+
+    <form id="f-primeiro" novalidate hidden>
+      <label for="p-inst">Instituição</label>
+      <select id="p-inst" name="instituicao" required></select>
+      <label for="p-mat">Matrícula</label>
+      <input id="p-mat" name="matricula" autocomplete="username" required>
+      <label for="p-email">E-mail informado ao professor</label>
+      <input id="p-email" name="email" type="email" autocomplete="email" required>
+      <label for="p-senha">Crie uma senha</label>
+      <input id="p-senha" name="senha" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="dica">Mínimo de 10 caracteres.</p>
+      <label for="p-senha2">Repita a senha</label>
+      <input id="p-senha2" type="password" autocomplete="new-password" required>
+      <button class="principal" type="submit">Criar senha e entrar</button>
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+</main>
+<footer>Seus dados de acesso são usados apenas para o acompanhamento das disciplinas.</footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.aba').forEach(x => { x.classList.toggle('ativa', x === b); x.setAttribute('aria-selected', x === b); });
+  $('#f-entrar').hidden = b.dataset.aba !== 'entrar';
+  $('#f-primeiro').hidden = b.dataset.aba !== 'primeiro';
+}));
+
+async function carregarInstituicoes() {
+  try {
+    const r = await fetch('/api/instituicoes');
+    const lista = await r.json();
+    const opts = '<option value="">Selecione…</option>' +
+      lista.map(i => `<option value="${i.sigla}">${i.nome}</option>`).join('');
+    $('#e-inst').innerHTML = opts; $('#p-inst').innerHTML = opts;
+  } catch { $('#e-inst').innerHTML = $('#p-inst').innerHTML = '<option value="">Indisponível</option>'; }
+}
+
+async function enviar(form, url, dados) {
+  const msg = $('.msg', form), btn = $('button', form);
+  msg.className = 'msg'; msg.textContent = ''; btn.disabled = true;
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { msg.className = 'msg ok'; msg.textContent = 'Tudo certo! Abrindo a sua área…'; location.href = '/aluno/'; }
+    else { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível entrar.'; }
+  } catch { msg.className = 'msg erro'; msg.textContent = 'Falha de conexão. Tente novamente.'; }
+  finally { btn.disabled = false; }
+}
+
+$('#f-entrar').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  enviar(f, '/api/auth/login', { instituicao: f.instituicao.value, matricula: f.matricula.value, senha: f.senha.value });
+});
+$('#f-primeiro').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, msg = $('.msg', f);
+  if (f.senha.value.length < 10) { msg.className = 'msg erro'; msg.textContent = 'A senha deve ter pelo menos 10 caracteres.'; return; }
+  if (f.senha.value !== $('#p-senha2').value) { msg.className = 'msg erro'; msg.textContent = 'As senhas não conferem.'; return; }
+  enviar(f, '/api/auth/primeiro-acesso', { instituicao: f.instituicao.value, matricula: f.matricula.value, email: f.email.value, senha: f.senha.value });
+});
+carregarInstituicoes();
+</script>
+</body>
+</html>
