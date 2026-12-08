@@ -75,6 +75,8 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
 </main>
 <footer>Seus dados de acesso são usados apenas para o acompanhamento das disciplinas.</footer>
 <script>
+// Cópia antiga (GitHub Pages) não tem servidor: leva ao endereço oficial.
+if (location.hostname.endsWith('github.io')) location.replace('https://www.professorclaytonsilva.com.br' + location.pathname + location.search + location.hash);
 const $ = (s, el = document) => el.querySelector(s);
 // Página de volta depois do login (só caminhos internos do próprio site)
 const volta = (() => {
