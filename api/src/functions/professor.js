@@ -340,3 +340,71 @@ rota('profAlertaRevisar', ['POST'], 'prof/alertas/revisar', async (request) => {
             INSERT INTO dbo.alerta_engajamento (aluno_id, tipo, detalhe, revisado) VALUES (@a, @tp, @c, 1);`);
   return resposta(200, { ok: true });
 });
+
+// ---------- Disciplinas e conteúdos (o que conta para o engajamento) ----------
+// GET /api/prof/disciplinas — disciplinas com a quantidade de conteúdos cadastrados
+rota('profDisciplinas', ['GET'], 'prof/disciplinas', async () => {
+  const pool = await getPool();
+  const r = await pool.request().query(`
+SELECT d.id, d.codigo, d.nome, d.pagina, COUNT(c.id) AS conteudos, ISNULL(SUM(c.tempo_estimado_min), 0) AS minutos
+FROM dbo.disciplina d LEFT JOIN dbo.conteudo c ON c.disciplina_id = d.id
+GROUP BY d.id, d.codigo, d.nome, d.pagina ORDER BY d.nome`);
+  return resposta(200, { disciplinas: r.recordset });
+});
+
+// POST /api/prof/disciplinas/salvar  { codigo, nome, pagina } — cria ou atualiza pelo código
+rota('profDisciplinaSalvar', ['POST'], 'prof/disciplinas/salvar', async (request) => {
+  const b = await request.json().catch(() => ({}));
+  const codigo = String(b.codigo || '').trim().toUpperCase();
+  const nome = String(b.nome || '').trim();
+  const pagina = String(b.pagina || '').trim();
+  if (!/^[A-Z0-9_-]{2,30}$/.test(codigo)) return resposta(400, { erro: 'Código de 2 a 30 caracteres (letras, números, - ou _).' });
+  if (!nome || nome.length > 150) return resposta(400, { erro: 'Informe o nome da disciplina (até 150 caracteres).' });
+  if (pagina && !/^\/[^\s]{1,199}$/.test(pagina)) return resposta(400, { erro: 'A página deve começar com / (ex.: /gaal.html).' });
+  const pool = await getPool();
+  const r = await pool.request().input('c', sql.VarChar(30), codigo).input('n', sql.NVarChar(150), nome)
+    .input('p', sql.VarChar(200), pagina || null).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+DECLARE @id INT;
+SELECT @id = id FROM dbo.disciplina WITH (UPDLOCK, HOLDLOCK) WHERE codigo = @c;
+IF @id IS NULL BEGIN INSERT INTO dbo.disciplina (codigo, nome, pagina) VALUES (@c, @n, @p); SET @id = SCOPE_IDENTITY(); SELECT @id AS id, 1 AS nova; END
+ELSE BEGIN UPDATE dbo.disciplina SET nome = @n, pagina = @p WHERE id = @id; SELECT @id AS id, 0 AS nova; END
+COMMIT;`);
+  return resposta(200, r.recordset[0]);
+});
+
+// POST /api/prof/disciplinas/{id}/conteudos  { linhas: "caminho;título;minutos" } — cria ou atualiza pelo caminho
+rota('profConteudos', ['POST'], 'prof/disciplinas/{id}/conteudos', async (request) => {
+  const id = Number(request.params.id);
+  const b = await request.json().catch(() => ({}));
+  const linhas = String(b.linhas || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!linhas.length) return resposta(400, { erro: 'Cole ao menos uma linha.' });
+  if (linhas.length > 200) return resposta(400, { erro: 'No máximo 200 linhas por vez.' });
+  const pool = await getPool();
+  const d = await pool.request().input('d', sql.Int, id).query('SELECT id FROM dbo.disciplina WHERE id = @d');
+  if (!d.recordset[0]) return resposta(404, { erro: 'Disciplina não encontrada.' });
+  const res = { novos: 0, atualizados: 0, erros: [] };
+  for (const [n, linha] of linhas.entries()) {
+    const sep = linha.includes('\t') ? '\t' : ';';
+    const [caminhoBruto = '', titulo = '', minutosTxt = ''] = linha.split(sep).map((c) => c.trim());
+    const caminho = caminhoBruto.replace(/^https?:\/\/[^/]+/i, '');
+    const minutos = minutosTxt ? Number(minutosTxt) : 30;
+    if (n === 0 && /caminho/i.test(caminho)) continue;              // cabeçalho
+    if (!/^\/[^\s?#]{1,299}$/.test(caminho)) { res.erros.push(`Linha ${n + 1}: caminho inválido (comece com /).`); continue; }
+    if (!titulo || titulo.length > 200) { res.erros.push(`Linha ${n + 1}: título vazio ou longo demais.`); continue; }
+    if (!(minutos >= 5 && minutos <= 300)) { res.erros.push(`Linha ${n + 1}: tempo estimado entre 5 e 300 minutos.`); continue; }
+    const r = await pool.request().input('d', sql.Int, id).input('c', sql.VarChar(300), caminho)
+      .input('t', sql.NVarChar(200), titulo).input('m', sql.SmallInt, minutos).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+DECLARE @outra INT, @existe INT;
+SELECT @existe = id, @outra = IIF(disciplina_id <> @d, 1, 0) FROM dbo.conteudo WITH (UPDLOCK, HOLDLOCK) WHERE caminho = @c;
+IF @existe IS NULL BEGIN INSERT INTO dbo.conteudo (disciplina_id, caminho, titulo, tempo_estimado_min) VALUES (@d, @c, @t, @m); SELECT 'novo' AS r; END
+ELSE IF @outra = 1 SELECT 'outra' AS r;
+ELSE BEGIN UPDATE dbo.conteudo SET titulo = @t, tempo_estimado_min = @m WHERE id = @existe; SELECT 'atualizado' AS r; END
+COMMIT;`);
+    const x = r.recordset[0].r;
+    if (x === 'novo') res.novos++; else if (x === 'atualizado') res.atualizados++;
+    else res.erros.push(`Linha ${n + 1}: ${caminho} já pertence a outra disciplina.`);
+  }
+  return resposta(200, res);
+});
