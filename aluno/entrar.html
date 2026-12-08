@@ -28,6 +28,8 @@ button.principal:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:1rem;font-size:.9rem;min-height:1.2rem}
 .msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
 form[hidden]{display:none}
+.aviso-trava{background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.35);color:var(--text);border-radius:8px;padding:.7rem .9rem;font-size:.85rem;margin:-.4rem 0 1.2rem}
+.aviso-trava[hidden]{display:none}
 footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
 </style>
 </head>
@@ -37,6 +39,7 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
   <div class="card">
     <h1>Área do aluno</h1>
     <p class="sub">Entre com a sua instituição, matrícula e senha.</p>
+    <p class="aviso-trava" id="aviso-trava" hidden>O material das disciplinas é exclusivo para alunos cadastrados. Entre para continuar.</p>
     <div class="abas" role="tablist">
       <button class="aba ativa" data-aba="entrar" role="tab" aria-selected="true">Entrar</button>
       <button class="aba" data-aba="primeiro" role="tab" aria-selected="false">Primeiro acesso</button>
@@ -73,6 +76,25 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
 <footer>Seus dados de acesso são usados apenas para o acompanhamento das disciplinas.</footer>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
+// Página de volta depois do login (só caminhos internos do próprio site)
+const volta = (() => {
+  const v = new URLSearchParams(location.search).get('volta') || '';
+  return v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v : '';
+})();
+if (volta) $('#aviso-trava').hidden = false;
+const espera = ms => new Promise(r => setTimeout(r, ms));
+// O banco gratuito "dorme" quando fica sem uso; a 1ª chamada pode falhar enquanto ele acorda.
+async function chamar(url, opcoes, aoEsperar) {
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, opcoes);
+      if (r.status < 500) return r;
+    } catch (_) {}
+    if (aoEsperar) aoEsperar();
+    await espera(5000);
+  }
+  return fetch(url, opcoes);
+}
 document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.aba').forEach(x => { x.classList.toggle('ativa', x === b); x.setAttribute('aria-selected', x === b); });
   $('#f-entrar').hidden = b.dataset.aba !== 'entrar';
@@ -81,7 +103,8 @@ document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () =>
 
 async function carregarInstituicoes() {
   try {
-    const r = await fetch('/api/instituicoes');
+    $('#e-inst').innerHTML = $('#p-inst').innerHTML = '<option value="">Carregando…</option>';
+    const r = await chamar('/api/instituicoes', {}, () => { $('#e-inst').innerHTML = $('#p-inst').innerHTML = '<option value="">Conectando ao servidor…</option>'; });
     const lista = await r.json();
     const opts = '<option value="">Selecione…</option>' +
       lista.map(i => `<option value="${i.sigla}">${i.nome}</option>`).join('');
@@ -93,9 +116,10 @@ async function enviar(form, url, dados) {
   const msg = $('.msg', form), btn = $('button', form);
   msg.className = 'msg'; msg.textContent = ''; btn.disabled = true;
   try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+    const r = await chamar(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) },
+      () => { msg.className = 'msg'; msg.textContent = 'Conectando ao servidor… aguarde alguns segundos.'; });
     const j = await r.json().catch(() => ({}));
-    if (r.ok) { msg.className = 'msg ok'; msg.textContent = 'Tudo certo! Abrindo a sua área…'; location.href = '/aluno/'; }
+    if (r.ok) { msg.className = 'msg ok'; msg.textContent = 'Tudo certo! Abrindo a sua área…'; location.href = volta || '/aluno/'; }
     else { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível entrar.'; }
   } catch { msg.className = 'msg erro'; msg.textContent = 'Falha de conexão. Tente novamente.'; }
   finally { btn.disabled = false; }

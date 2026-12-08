@@ -1,0 +1,4 @@
+{
+  "trava_disciplinas_producao": true,
+  "_comentario": "true = trava ligada no site oficial; false = desligada. No ambiente de teste (pull request) a trava fica sempre ligada."
+}

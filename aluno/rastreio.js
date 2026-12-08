@@ -1,7 +1,7 @@
 // Registro de tempo ativo do aluno nas páginas de conteúdo.
 // Uso na página: <script src="/aluno/rastreio.js" defer></script>
 // Só envia sinal se: a aba está visível E houve interação (rolagem, tecla, clique,
-// toque ou movimento do mouse) no último minuto. Visitante sem login: para no 1º sinal.
+// toque ou movimento do mouse) no último minuto. Visitante sem login: nada é enviado.
 (function () {
   'use strict';
   var INTERVALO_MS = 15000;
@@ -17,6 +17,7 @@
 
   function enviar() {
     if (!ativo) return;
+    if (!/(?:^|;\s*)aluno=1(?:;|$)/.test(document.cookie)) return;   // visitante: nada é enviado
     if (document.visibilityState !== 'visible') return;
     if (Date.now() - ultimaInteracao > JANELA_INTERACAO_MS) return;
     fetch('/api/atividade', {

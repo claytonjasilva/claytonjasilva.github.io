@@ -39,6 +39,13 @@ function lerCookie(request, nome) {
   return m ? decodeURIComponent(m.slice(nome.length + 1)) : null;
 }
 
+// Marcador visível ao navegador (sem segredo): só diz "há sessão" para a trava de navegação
+// das páginas de disciplina decidir sem consultar a API. A autorização real é o cookie 'sessao'.
+const marcador = (ativo) => ({
+  name: 'aluno', value: ativo ? '1' : '', path: '/', httpOnly: false, secure: true,
+  sameSite: 'Lax', maxAge: ativo ? SESSAO_HORAS * 3600 : 0,
+});
+
 async function criarSessao(pool, alunoId) {
   const token = crypto.randomBytes(32).toString('base64url');
   await pool.request()
@@ -113,7 +120,7 @@ app.http('primeiroAcesso', {
         .query(`UPDATE dbo.aluno SET senha_hash = @h, senha_definida_em = SYSUTCDATETIME(),
                 status = 'ativo', tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @id`);
       const cookie = await criarSessao(pool, aluno.id);
-      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie] });
+      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie, marcador(true)] });
     } catch (err) { return erroInterno(context, err); }
   },
 });
@@ -147,7 +154,7 @@ app.http('login', {
       await pool.request().input('id', sql.Int, aluno.id)
         .query('UPDATE dbo.aluno SET tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @id');
       const cookie = await criarSessao(pool, aluno.id);
-      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie] });
+      return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie, marcador(true)] });
     } catch (err) { return erroInterno(context, err); }
   },
 });
@@ -164,7 +171,7 @@ app.http('logout', {
           .query('DELETE FROM dbo.sessao WHERE token_hash = @h');
       }
       return resposta(200, { ok: true }, {
-        cookies: [{ name: 'sessao', value: '', path: '/', httpOnly: true, secure: true, sameSite: 'Lax', maxAge: 0 }],
+        cookies: [{ name: 'sessao', value: '', path: '/', httpOnly: true, secure: true, sameSite: 'Lax', maxAge: 0 }, marcador(false)],
       });
     } catch (err) { return erroInterno(context, err); }
   },
