@@ -19,9 +19,13 @@ jobs:
           lfs: false
       - name: Prepare static site for Azure Free
         shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
           import json
+          import os
+          import re
           import shutil
           import subprocess
           from pathlib import Path
@@ -74,14 +78,34 @@ jobs:
           if total_bytes + config_size > 250 * 1024**2:
               raise SystemExit("The Azure package still exceeds 250 MiB after offloading downloads.")
 
+          # Área do aluno: páginas de disciplina recebem o registro de tempo ativo e,
+          # se ligada, a trava de navegação (sempre ligada no ambiente de teste do PR).
+          publicas = ("index.html", "aluno/", "games/", "calendario-", "roteiro-nordeste/")
+          cfg_path = Path("aluno/config.json")
+          cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+          trava = os.environ.get("EVENTO") == "pull_request" or bool(cfg.get("trava_disciplinas_producao"))
+          insercao = ('<script src="/aluno/trava.js"></script>' if trava else "") + \
+                     '<script src="/aluno/rastreio.js" defer></script>'
+          abre_head = re.compile(r"<head[^>]*>", re.IGNORECASE)
+          marcadas = 0
+
           output.mkdir()
           for path in files.keys() - redirects.keys():
               destination = output / path
               destination.parent.mkdir(parents=True, exist_ok=True)
+              nome = path.as_posix()
+              if path.suffix.lower() == ".html" and not nome.startswith(publicas):
+                  texto = path.read_text(encoding="utf-8", errors="surrogateescape")
+                  novo, n = abre_head.subn(lambda m: m.group(0) + insercao, texto, count=1)
+                  if n:
+                      destination.write_text(novo, encoding="utf-8", errors="surrogateescape")
+                      marcadas += 1
+                      continue
               shutil.copyfile(path, destination)
           (output / source_config).write_text(config_text, encoding="utf-8")
           print(f"Azure package: {(total_bytes + config_size) / 1024**2:.1f} MiB")
           print(f"Downloads redirected to GitHub Pages: {len(redirects)}")
+          print(f"Páginas de disciplina marcadas: {marcadas} (trava de navegação: {'ligada' if trava else 'desligada'})")
           PY
       - name: Build And Deploy
         id: builddeploy
