@@ -218,3 +218,125 @@ rota('profAcaoAluno', ['POST'], 'prof/alunos/{id}/acao', async (request) => {
   await pool.request().input('a', sql.Int, id).query(q);
   return resposta(200, { ok: true });
 });
+
+// ---------- Alertas (fase F4) ----------
+// Calculados na hora, a partir do registro de tempo ativo; nada é gravado nem penaliza o aluno.
+// Acompanhamento: sem primeiro acesso; sem estudo há 7 dias; queda forte de uma semana para outra.
+// Para revisar (padrões incomuns nos últimos 14 dias): teto diário atingido; estudo de madrugada;
+// mais de 90 min seguidos num capítulo sem nenhuma pausa; vários capítulos no teto no mesmo dia;
+// muitos capítulos "abertos" no mesmo dia com menos de 2 min cada (cobertura inflada).
+// "Revisado" grava uma linha em dbo.alerta_engajamento (revisado = 1) e esconde aquela ocorrência.
+const SQL_ALERTAS = `
+DECLARE @dia DATE = CAST(DATEADD(HOUR, -3, SYSUTCDATETIME()) AS DATE);
+DECLARE @ini DATE, @disc INT;
+SELECT @ini = inicio, @disc = disciplina_id FROM dbo.turma WHERE id = @t;
+
+WITH al AS (
+  SELECT a.id, a.nome, a.matricula, a.status
+  FROM dbo.matricula_turma mt JOIN dbo.aluno a ON a.id = mt.aluno_id
+  WHERE mt.turma_id = @t AND a.status <> 'inativo'
+),
+atv AS (            -- atividade na disciplina da turma
+  SELECT ad.*, c.tempo_estimado_min
+  FROM dbo.atividade_diaria ad JOIN dbo.conteudo c ON c.id = ad.conteudo_id
+  JOIN al ON al.id = ad.aluno_id
+  WHERE c.disciplina_id = @disc AND (@ini IS NULL OR ad.dia >= @ini)
+),
+resumo AS (
+  SELECT al.id,
+         MAX(atv.dia) AS ultimo_dia,
+         SUM(IIF(atv.dia > DATEADD(DAY, -7, @dia), atv.segundos_ativos, 0)) AS s7,
+         SUM(IIF(atv.dia <= DATEADD(DAY, -7, @dia) AND atv.dia > DATEADD(DAY, -14, @dia), atv.segundos_ativos, 0)) AS s14
+  FROM al LEFT JOIN atv ON atv.aluno_id = al.id
+  GROUP BY al.id
+),
+total_dia AS (      -- teto diário vale para o aluno em todas as disciplinas
+  SELECT ad.aluno_id, ad.dia, SUM(ad.segundos_ativos) AS s
+  FROM dbo.atividade_diaria ad JOIN al ON al.id = ad.aluno_id
+  WHERE ad.dia > DATEADD(DAY, -14, @dia)
+  GROUP BY ad.aluno_id, ad.dia
+),
+recente AS (SELECT * FROM atv WHERE dia > DATEADD(DAY, -14, @dia)),
+achados AS (
+  SELECT al.id AS aluno_id, 'sem_primeiro_acesso' AS tipo, 'acompanhamento' AS nivel,
+         N'Ainda não criou a senha (primeiro acesso pendente).' AS detalhe, 'pendente' AS chave
+  FROM al WHERE al.status = 'pendente'
+  UNION ALL
+  SELECT al.id, 'sem_estudo_7d', 'acompanhamento',
+         IIF(r.ultimo_dia IS NULL, N'Nenhum estudo registrado nesta disciplina.',
+             CONCAT(N'Último estudo em ', CONVERT(VARCHAR(10), r.ultimo_dia, 103), '.')),
+         CONCAT('ultimo:', ISNULL(CONVERT(VARCHAR(10), r.ultimo_dia, 23), 'nunca'))
+  FROM al JOIN resumo r ON r.id = al.id
+  WHERE al.status = 'ativo' AND (@ini IS NULL OR @ini <= DATEADD(DAY, -7, @dia))
+    AND (r.ultimo_dia IS NULL OR r.ultimo_dia <= DATEADD(DAY, -7, @dia))
+  UNION ALL
+  SELECT al.id, 'queda', 'acompanhamento',
+         CONCAT(N'Estudou ', r.s7 / 60, N' min nos últimos 7 dias, contra ', r.s14 / 60, N' min na semana anterior.'),
+         CONCAT('semana:', CONVERT(VARCHAR(10), @dia, 23))
+  FROM al JOIN resumo r ON r.id = al.id
+  WHERE r.s14 >= 3600 AND r.s7 < r.s14 * 0.3 AND r.ultimo_dia > DATEADD(DAY, -7, @dia)
+  UNION ALL
+  SELECT x.aluno_id, 'teto_diario', 'revisar',
+         CONCAT(N'Atingiu o teto de 3 h por dia em ', x.n, N' dia(s); o último em ', CONVERT(VARCHAR(10), x.ult, 103), '.'),
+         CONCAT('teto:', CONVERT(VARCHAR(10), x.ult, 23))
+  FROM (SELECT aluno_id, COUNT(*) AS n, MAX(dia) AS ult FROM total_dia WHERE s >= 10500 GROUP BY aluno_id) x
+  UNION ALL
+  SELECT x.aluno_id, 'madrugada', 'revisar',
+         CONCAT(N'Estudo registrado entre 1 h e 5 h em ', x.n, N' dia(s); o último em ', CONVERT(VARCHAR(10), x.ult, 103), '.'),
+         CONCAT('madrugada:', CONVERT(VARCHAR(10), x.ult, 23))
+  FROM (SELECT aluno_id, COUNT(DISTINCT dia) AS n, MAX(dia) AS ult FROM recente
+        WHERE DATEPART(HOUR, DATEADD(HOUR, -3, ultimo_sinal)) BETWEEN 1 AND 4
+           OR DATEPART(HOUR, DATEADD(HOUR, -3, primeiro_sinal)) BETWEEN 1 AND 4
+        GROUP BY aluno_id) x
+  UNION ALL
+  SELECT x.aluno_id, 'sem_pausa', 'revisar',
+         CONCAT(x.n, N' registro(s) com mais de 90 min seguidos no mesmo capítulo sem nenhuma pausa; o último em ',
+                CONVERT(VARCHAR(10), x.ult, 103), '.'),
+         CONCAT('sem_pausa:', CONVERT(VARCHAR(10), x.ult, 23))
+  FROM (SELECT aluno_id, COUNT(*) AS n, MAX(dia) AS ult FROM recente
+        WHERE DATEDIFF(MINUTE, primeiro_sinal, ultimo_sinal) >= 90
+          AND sinais * 15 >= 0.9 * DATEDIFF(SECOND, primeiro_sinal, ultimo_sinal)
+        GROUP BY aluno_id) x
+  UNION ALL
+  SELECT x.aluno_id, 'capitulos_no_teto', 'revisar',
+         CONCAT(x.maxn, N' capítulos chegaram ao teto de tempo no mesmo dia (', CONVERT(VARCHAR(10), x.ult, 103), ').'),
+         CONCAT('capitulos:', CONVERT(VARCHAR(10), x.ult, 23))
+  FROM (SELECT aluno_id, MAX(n) AS maxn, MAX(dia) AS ult FROM (
+          SELECT aluno_id, dia, COUNT(*) AS n FROM recente
+          WHERE segundos_ativos >= tempo_estimado_min * 90 GROUP BY aluno_id, dia HAVING COUNT(*) >= 4) d
+        GROUP BY aluno_id) x
+  UNION ALL
+  SELECT x.aluno_id, 'capitulos_rapidos', 'revisar',
+         CONCAT(x.maxn, N' capítulos abertos no mesmo dia com menos de 2 min cada (', CONVERT(VARCHAR(10), x.ult, 103), ').'),
+         CONCAT('rapidos:', CONVERT(VARCHAR(10), x.ult, 23))
+  FROM (SELECT aluno_id, MAX(n) AS maxn, MAX(dia) AS ult FROM (
+          SELECT aluno_id, dia, COUNT(*) AS n FROM recente
+          WHERE segundos_ativos < 120 GROUP BY aluno_id, dia HAVING COUNT(*) >= 5) d
+        GROUP BY aluno_id) x
+)
+SELECT ac.aluno_id, al.nome, al.matricula, ac.tipo, ac.nivel, ac.detalhe, ac.chave
+FROM achados ac JOIN al ON al.id = ac.aluno_id
+WHERE NOT EXISTS (SELECT 1 FROM dbo.alerta_engajamento r
+                  WHERE r.aluno_id = ac.aluno_id AND r.tipo = ac.tipo AND r.detalhe = ac.chave AND r.revisado = 1)
+ORDER BY IIF(ac.nivel = 'revisar', 0, 1), al.nome, ac.tipo;`;
+
+// GET /api/prof/turmas/{id}/alertas
+rota('profAlertas', ['GET'], 'prof/turmas/{id}/alertas', async (request) => {
+  const pool = await getPool();
+  const r = await pool.request().input('t', sql.Int, Number(request.params.id)).query(SQL_ALERTAS);
+  return resposta(200, { alertas: r.recordset });
+});
+
+// POST /api/prof/alertas/revisar  { aluno_id, tipo, chave } — esconde aquela ocorrência
+rota('profAlertaRevisar', ['POST'], 'prof/alertas/revisar', async (request) => {
+  const b = await request.json().catch(() => ({}));
+  const tipos = ['sem_primeiro_acesso', 'sem_estudo_7d', 'queda', 'teto_diario', 'madrugada', 'sem_pausa', 'capitulos_no_teto', 'capitulos_rapidos'];
+  const chave = String(b.chave || '').slice(0, 60);
+  if (!tipos.includes(b.tipo) || !chave || !Number(b.aluno_id)) return resposta(400, { erro: 'Alerta inválido.' });
+  const pool = await getPool();
+  await pool.request().input('a', sql.Int, Number(b.aluno_id)).input('tp', sql.VarChar(40), b.tipo)
+    .input('c', sql.NVarChar(400), chave)
+    .query(`IF NOT EXISTS (SELECT 1 FROM dbo.alerta_engajamento WHERE aluno_id = @a AND tipo = @tp AND detalhe = @c AND revisado = 1)
+            INSERT INTO dbo.alerta_engajamento (aluno_id, tipo, detalhe, revisado) VALUES (@a, @tp, @c, 1);`);
+  return resposta(200, { ok: true });
+});
