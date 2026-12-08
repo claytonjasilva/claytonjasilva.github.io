@@ -111,6 +111,7 @@ SELECT m.id, m.assunto, m.texto, m.status, m.criado_em, d.nome AS disciplina,
          ORDER BY r.criado_em FOR JSON PATH) AS respostas
 FROM dbo.mensagem m LEFT JOIN dbo.disciplina d ON d.id = m.disciplina_id
 WHERE m.origem = 'aluno' AND m.aluno_id = @a AND m.status <> 'arquivada'
+  AND ISNULL(m.assunto, '') <> N'Redefinição de senha'
 ORDER BY m.criado_em DESC`);
       return resposta(200, { mensagens: r.recordset.map((m) => ({ ...m, respostas: m.respostas ? JSON.parse(m.respostas) : [] })) });
     } catch (err) { return erro500(context, err); }
@@ -134,7 +135,7 @@ rotaProf('profMensagens', ['GET'], 'prof/mensagens', async (request) => {
   const cond = filtro === 'novas' ? "m.status = 'nova'" : filtro === 'todas' ? '1 = 1' : "m.status <> 'arquivada'";
   const pool = await getPool();
   const r = await pool.request().query(`
-SELECT TOP 200 m.id, m.origem, m.nome, m.email, m.assunto, m.texto, m.status, m.criado_em,
+SELECT TOP 200 m.id, m.origem, m.aluno_id, m.nome, m.email, m.assunto, m.texto, m.status, m.criado_em,
        a.nome AS aluno, a.matricula, i.sigla AS instituicao, d.nome AS disciplina,
        (SELECT r.texto, r.criado_em FROM dbo.mensagem r
          WHERE r.origem = 'professor' AND r.assunto = CONCAT('resposta:', m.id)
@@ -152,10 +153,10 @@ ORDER BY IIF(m.status = 'nova', 0, 1), m.criado_em DESC`);
   });
 });
 
-// POST /api/prof/mensagens/{id}/status  { status: "nova" | "lida" | "arquivada" }
+// POST /api/prof/mensagens/{id}/status  { status: "nova" | "lida" | "respondida" | "arquivada" }
 rotaProf('profMensagemStatus', ['POST'], 'prof/mensagens/{id}/status', async (request) => {
   const b = await request.json().catch(() => ({}));
-  if (!['nova', 'lida', 'arquivada'].includes(b.status)) return resposta(400, { erro: 'Situação inválida.' });
+  if (!['nova', 'lida', 'respondida', 'arquivada'].includes(b.status)) return resposta(400, { erro: 'Situação inválida.' });
   const pool = await getPool();
   await pool.request().input('id', sql.Int, Number(request.params.id)).input('s', sql.VarChar(12), b.status)
     .query(`UPDATE dbo.mensagem SET status = @s WHERE id = @id AND origem IN ('visitante', 'aluno')`);

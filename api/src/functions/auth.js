@@ -159,6 +159,39 @@ app.http('login', {
   },
 });
 
+// ---------- POST /api/auth/esqueci ----------
+// O aluno pede nova senha; o pedido aparece no painel do professor, que libera com "Redefinir senha".
+// A resposta é sempre a mesma, para não revelar quais matrículas existem.
+const ASSUNTO_SENHA = 'Redefinição de senha';
+app.http('esqueciSenha', {
+  methods: ['POST'], authLevel: 'anonymous', route: 'auth/esqueci',
+  handler: async (request, context) => {
+    const ok = resposta(200, { ok: true, mensagem: 'Pedido registrado. Se os dados conferirem com a lista da turma, o professor recebe o pedido. Quando ele liberar, use a aba "Primeiro acesso" com o mesmo e-mail para criar a nova senha.' });
+    try {
+      const b = await request.json().catch(() => ({}));
+      if (b.site) return ok;                                    // campo invisível: robô
+      const email = String(b.email || '').trim().toLowerCase();
+      if (!b.instituicao || !b.matricula || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return resposta(400, { erro: 'Informe a instituição, a matrícula e o e-mail informado ao professor.' });
+      }
+      const pool = await getPool();
+      const lim = await pool.request().input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
+SELECT COUNT(*) AS n FROM dbo.mensagem
+WHERE origem = 'aluno' AND assunto = @s AND criado_em > DATEADD(HOUR, -1, SYSUTCDATETIME())`);
+      if (lim.recordset[0].n >= 20) return resposta(429, { erro: 'Muitos pedidos em pouco tempo. Tente novamente mais tarde.' });
+      const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
+      const confere = aluno && aluno.email && aluno.email.trim().toLowerCase() === email && aluno.status === 'ativo';
+      if (!confere) return ok;
+      await pool.request().input('a', sql.Int, aluno.id).input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
+IF NOT EXISTS (SELECT 1 FROM dbo.mensagem WHERE origem = 'aluno' AND aluno_id = @a AND assunto = @s
+               AND status IN ('nova', 'lida') AND criado_em > DATEADD(DAY, -1, SYSUTCDATETIME()))
+  INSERT INTO dbo.mensagem (origem, aluno_id, assunto, texto)
+  VALUES ('aluno', @a, @s, N'Pedido feito na página de login; instituição, matrícula e e-mail conferem com a lista da turma.');`);
+      return ok;
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
 // ---------- POST /api/auth/logout ----------
 app.http('logout', {
   methods: ['POST'], authLevel: 'anonymous', route: 'auth/logout',
