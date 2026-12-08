@@ -27,6 +27,18 @@ h1{font-size:1.6rem;font-weight:600}
 .eng .rot b{color:var(--text);font-weight:600}
 .barra{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
 .barra i{display:block;height:100%;background:var(--accent)}
+.falar{margin-top:2.5rem}
+.falar h2{font-size:1.15rem;font-weight:600;margin-bottom:.8rem}
+.falar form{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.falar select,.falar textarea{width:100%;padding:.6rem .7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:var(--sans);font-size:.95rem}
+.falar textarea{min-height:110px;resize:vertical}
+.falar button{align-self:flex-start;background:var(--accent);border:none;color:#03121b;font-weight:600;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer}
+.falar .st{font-size:.85rem;min-height:1.1rem;color:var(--muted)}
+.msgs{display:flex;flex-direction:column;gap:.7rem;margin-top:1rem}
+.msgx{border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;font-size:.9rem}
+.msgx .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
+.msgx .resp{margin-top:.6rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:rgba(0,194,255,.06);border-radius:4px}
+.msgx p{white-space:pre-wrap}
 .aviso{margin-top:2.5rem;padding:1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:.88rem}
 </style>
 </head>
@@ -36,7 +48,17 @@ h1{font-size:1.6rem;font-weight:600}
   <h1 id="ola">Carregando…</h1>
   <p class="sub" id="ident"></p>
   <div class="grade" id="turmas"></div>
-  <p class="aviso">O índice de engajamento (0 a 100) considera os conteúdos que você abriu, o tempo de estudo ativo e a regularidade semanal. Só conta o tempo com a página aberta e em uso. Em breve: o mural de cada disciplina.</p>
+  <section class="falar" id="falar" hidden>
+    <h2>Fale com o professor</h2>
+    <form id="f-msg">
+      <select id="m-disc" aria-label="Disciplina"></select>
+      <textarea id="m-texto" maxlength="4000" placeholder="Escreva sua dúvida ou mensagem. Só o professor lê." aria-label="Mensagem"></textarea>
+      <button type="submit">Enviar ao professor</button>
+      <p class="st" id="m-st" role="status"></p>
+    </form>
+    <div class="msgs" id="minhas"></div>
+  </section>
+  <p class="aviso">O índice de engajamento (0 a 100) considera os conteúdos que você abriu, o tempo de estudo ativo e a regularidade semanal. Só conta o tempo com a página aberta e em uso. As mensagens que você envia ao professor ficam visíveis só para ele.</p>
 </main>
 <script>
 (async () => {
@@ -67,6 +89,31 @@ h1{font-size:1.6rem;font-weight:600}
     ${blocoEng(achar(t))}
     ${t.pagina ? `<a href="${t.pagina}">Abrir material →</a>` : ''}</div>`).join('')
     : '<p class="vazio">Você ainda não está matriculado em nenhuma turma ativa.</p>';
+  const discs = [...new Map(a.turmas.filter(t => t.disciplina_id).map(t => [t.disciplina_id, t.disciplina])).entries()];
+  if (discs.length) {
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const quando = v => new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+    document.getElementById('falar').hidden = false;
+    document.getElementById('m-disc').innerHTML = discs.map(([id, nome]) => `<option value="${id}">${esc(nome)}</option>`).join('');
+    const carregar = async () => {
+      const r = await fetch('/api/aluno/mensagens', { cache: 'no-store' }); if (!r.ok) return;
+      const { mensagens } = await r.json();
+      document.getElementById('minhas').innerHTML = mensagens.map(m => `
+        <div class="msgx"><div class="meta">${esc(m.disciplina)} · ${quando(m.criado_em)} · ${m.respostas.length ? 'respondida' : 'aguardando resposta'}</div>
+        <p>${esc(m.texto)}</p>${m.respostas.map(x => `<div class="resp"><div class="meta">Professor · ${quando(x.criado_em)}</div><p>${esc(x.texto)}</p></div>`).join('')}</div>`).join('');
+    };
+    document.getElementById('f-msg').addEventListener('submit', async e => {
+      e.preventDefault();
+      const st = document.getElementById('m-st'), tx = document.getElementById('m-texto');
+      st.textContent = 'Enviando…';
+      const r = await fetch('/api/aluno/mensagens', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ disciplina_id: Number(document.getElementById('m-disc').value), texto: tx.value }) });
+      const j = await r.json().catch(() => ({}));
+      st.textContent = r.ok ? 'Mensagem enviada ao professor.' : (j.erro || 'Não foi possível enviar.');
+      if (r.ok) { tx.value = ''; carregar(); }
+    });
+    carregar();
+  }
   const s = document.getElementById('sair'); s.hidden = false;
   s.onclick = async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/aluno/entrar.html'; };
 })();
