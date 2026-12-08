@@ -54,6 +54,7 @@ app.http('atividade', {
       const caminho = normalizarCaminho(corpo.caminho);
       if (!caminho) return resposta(400, { erro: 'Caminho inválido.' });
 
+      if (!lerCookie(request, 'sessao')) return resposta(401, { erro: 'Sem sessão.' });  // não acorda o banco
       const pool = await getPool();
       const alunoId = await alunoIdDaSessao(pool, request);
       if (!alunoId) return resposta(401, { erro: 'Sessão expirada.' });
@@ -120,6 +121,7 @@ app.http('engajamento', {
   route: 'aluno/engajamento',
   handler: async (request, context) => {
     try {
+      if (!lerCookie(request, 'sessao')) return resposta(401, { erro: 'Sem sessão.' });  // não acorda o banco
       const pool = await getPool();
       const alunoId = await alunoIdDaSessao(pool, request);
       if (!alunoId) return resposta(401, { erro: 'Sessão expirada.' });
