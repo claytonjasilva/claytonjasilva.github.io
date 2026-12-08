@@ -38,6 +38,14 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
 .acoes{display:flex;gap:.4rem;flex-wrap:wrap}
 .linha{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
 .dica{color:var(--muted);font-size:.8rem;margin-top:.4rem}
+.msgx{border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.8rem;background:var(--surface)}
+.msgx.nova{border-color:rgba(0,194,255,.6)}
+.msgx .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
+.msgx p{white-space:pre-wrap;font-size:.92rem}
+.msgx .resp{margin-top:.6rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:rgba(0,194,255,.06);border-radius:4px}
+.msgx textarea{min-height:80px;margin-top:.6rem}
+.filtros{display:flex;gap:.4rem;margin-bottom:.8rem}
+.filtros button.on{border-color:var(--accent);color:var(--accent)}
 [hidden]{display:none!important}
 .rolar{overflow-x:auto}
 </style>
@@ -55,6 +63,11 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
   </section>
 
   <section id="painel" hidden>
+    <h2 style="margin-top:0">Mensagens <span class="tag" id="n-novas"></span></h2>
+    <div class="filtros"><button data-filtro="abertas" class="on">Abertas</button><button data-filtro="novas">Novas</button><button data-filtro="todas">Todas</button></div>
+    <div id="mensagens"></div>
+
+    <h2>Turmas</h2>
     <div class="card rolar">
       <table>
         <thead><tr><th>Disciplina</th><th>Instituição</th><th>Semestre</th><th>Turma</th><th class="num">Alunos</th><th class="num">Ativos</th><th class="num">Pendentes</th><th class="num">Índice médio</th><th></th></tr></thead>
@@ -122,8 +135,47 @@ async function iniciar() {
     return;
   }
   $('#painel').hidden = false;
-  await Promise.all([carregarOpcoes(), carregarTurmas()]);
+  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens()]);
 }
+
+let filtroMsg = 'abertas';
+async function carregarMensagens() {
+  const r = await chamar(`/api/prof/mensagens?filtro=${filtroMsg}`);
+  if (!r.ok) { $('#mensagens').innerHTML = '<p class="dica">Não foi possível carregar as mensagens.</p>'; return; }
+  const { novas, mensagens } = await r.json();
+  $('#n-novas').textContent = novas ? `${novas} nova(s)` : 'nenhuma nova';
+  $('#mensagens').innerHTML = mensagens.map(m => {
+    const de = m.origem === 'aluno'
+      ? `Aluno · ${esc(m.aluno)} (${esc(m.instituicao)} ${esc(m.matricula)}) · ${esc(m.disciplina)}`
+      : `Visitante · ${esc(m.nome)} · <a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: ' + (m.assunto || 'sua mensagem'))}">${esc(m.email)}</a>`;
+    return `<div class="msgx ${m.status === 'nova' ? 'nova' : ''}">
+      <div class="meta">${de} · ${data(m.criado_em)} · <span class="tag ${m.status === 'nova' ? 'pendente' : ''}">${esc(m.status)}</span></div>
+      ${m.assunto ? `<p><b>${esc(m.assunto)}</b></p>` : ''}<p>${esc(m.texto)}</p>
+      ${m.respostas.map(x => `<div class="resp"><div class="meta">Sua resposta · ${data(x.criado_em)}</div><p>${esc(x.texto)}</p></div>`).join('')}
+      ${m.origem === 'aluno' ? `<textarea data-resp="${m.id}" placeholder="Responder ao aluno (ele vê na área do aluno)"></textarea>` : ''}
+      <div class="linha">
+        ${m.origem === 'aluno' ? `<button class="principal" data-enviar="${m.id}">Responder</button>` : ''}
+        ${m.status === 'nova' ? `<button data-st="lida" data-id="${m.id}">Marcar como lida</button>` : ''}
+        ${m.status !== 'arquivada' ? `<button data-st="arquivada" data-id="${m.id}">Arquivar</button>` : `<button data-st="lida" data-id="${m.id}">Desarquivar</button>`}
+      </div></div>`;
+  }).join('') || '<p class="dica">Nenhuma mensagem neste filtro.</p>';
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => {
+    b.disabled = true; await postar(`/api/prof/mensagens/${b.dataset.id}/status`, { status: b.dataset.st }); carregarMensagens();
+  });
+  document.querySelectorAll('[data-enviar]').forEach(b => b.onclick = async () => {
+    const tx = document.querySelector(`[data-resp="${b.dataset.enviar}"]`);
+    if (!tx.value.trim()) { tx.focus(); return; }
+    b.disabled = true;
+    const r = await postar(`/api/prof/mensagens/${b.dataset.enviar}/responder`, { texto: tx.value });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.erro || 'Não foi possível responder.'); b.disabled = false; return; }
+    carregarMensagens();
+  });
+}
+document.querySelectorAll('[data-filtro]').forEach(b => b.onclick = () => {
+  filtroMsg = b.dataset.filtro;
+  document.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('on', x === b));
+  carregarMensagens();
+});
 
 async function carregarOpcoes() {
   const r = await chamar('/api/prof/opcoes'); if (!r.ok) return;
