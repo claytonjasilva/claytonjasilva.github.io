@@ -40,8 +40,14 @@ h1{font-size:1.6rem;font-weight:600}
 </main>
 <script>
 (async () => {
-  const r = await fetch('/api/aluno/me', { cache: 'no-store' });
-  if (r.status === 401) { location.href = '/aluno/entrar.html'; return; }
+  let r;
+  for (let i = 0; i < 5; i++) {            // o banco gratuito pode levar alguns segundos para acordar
+    try { r = await fetch('/api/aluno/me', { cache: 'no-store' }); if (r.status < 500) break; } catch (_) {}
+    document.getElementById('ola').textContent = 'Conectando ao servidor…';
+    await new Promise(ok => setTimeout(ok, 5000));
+  }
+  if (!r || r.status === 401) { document.cookie = 'aluno=; Max-Age=0; path=/; Secure'; location.href = '/aluno/entrar.html'; return; }
+  if (!r.ok) { document.getElementById('ola').textContent = 'Serviço indisponível. Tente novamente em instantes.'; return; }
   const a = await r.json();
   document.getElementById('ola').textContent = `Olá, ${a.nome.split(' ')[0]}!`;
   document.getElementById('ident').textContent = `${a.instituicao} · matrícula ${a.matricula}`;
