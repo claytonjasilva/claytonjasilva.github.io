@@ -88,24 +88,33 @@ jobs:
                      '<script src="/aluno/rastreio.js" defer></script>'
           abre_head = re.compile(r"<head[^>]*>", re.IGNORECASE)
           marcadas = 0
+          links_corrigidos = 0
 
           output.mkdir()
           for path in files.keys() - redirects.keys():
               destination = output / path
               destination.parent.mkdir(parents=True, exist_ok=True)
               nome = path.as_posix()
-              if path.suffix.lower() == ".html" and not nome.startswith(publicas):
+              if path.suffix.lower() == ".html":
                   texto = path.read_text(encoding="utf-8", errors="surrogateescape")
-                  novo, n = abre_head.subn(lambda m: m.group(0) + insercao, texto, count=1)
-                  if n:
+                  # Links antigos com o endereço completo do GitHub Pages passam a apontar para o
+                  # próprio site, para o aluno não sair do domínio oficial sem perceber. Os arquivos
+                  # grandes continuam acessíveis: o Azure os redireciona ao GitHub Pages.
+                  novo, n1 = re.subn(r"https?://claytonjasilva\.github\.io(?=/)", "", texto, flags=re.I)
+                  novo, n2 = re.subn(r"https?://claytonjasilva\.github\.io(?![\w./-])", "/", novo, flags=re.I)
+                  links_corrigidos += n1 + n2
+                  if not nome.startswith(publicas):
+                      novo, n = abre_head.subn(lambda m: m.group(0) + insercao, novo, count=1)
+                      marcadas += n
+                  if novo != texto:
                       destination.write_text(novo, encoding="utf-8", errors="surrogateescape")
-                      marcadas += 1
                       continue
               shutil.copyfile(path, destination)
           (output / source_config).write_text(config_text, encoding="utf-8")
           print(f"Azure package: {(total_bytes + config_size) / 1024**2:.1f} MiB")
           print(f"Downloads redirected to GitHub Pages: {len(redirects)}")
           print(f"Páginas de disciplina marcadas: {marcadas} (trava de navegação: {'ligada' if trava else 'desligada'})")
+          print(f"Links para claytonjasilva.github.io trocados pelo site oficial: {links_corrigidos}")
           PY
       - name: Build And Deploy
         id: builddeploy
