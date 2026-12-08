@@ -186,7 +186,7 @@ app.http('alunoMe', {
       if (!aluno) return resposta(401, { erro: 'Sessão expirada. Entre novamente.' });
       const pool = await getPool();
       const t = await pool.request().input('a', sql.Int, aluno.id)
-        .query(`SELECT d.nome AS disciplina, d.pagina, t.nome AS turma, t.semestre
+        .query(`SELECT d.id AS disciplina_id, d.nome AS disciplina, d.pagina, t.nome AS turma, t.semestre
                 FROM dbo.matricula_turma mt JOIN dbo.turma t ON t.id = mt.turma_id
                 JOIN dbo.disciplina d ON d.id = t.disciplina_id
                 WHERE mt.aluno_id = @a AND t.ativa = 1 ORDER BY d.nome`);
