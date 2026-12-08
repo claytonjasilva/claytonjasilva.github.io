@@ -14,13 +14,18 @@ function principal(request) {
   try { return JSON.parse(Buffer.from(h, 'base64').toString('utf8')); } catch (_) { return null; }
 }
 
+const lista = (v) => String(v || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+
+// O Static Web Apps às vezes informa no userDetails um nome curto em vez do e-mail;
+// por isso o professor também é reconhecido pelo identificador fixo da conta (PROFESSOR_IDS).
 function emailProfessor(request) {
   const p = principal(request);
-  if (!p || p.identityProvider !== 'aad' || !p.userDetails) return null;
-  const email = String(p.userDetails).trim().toLowerCase();
-  const lista = String(process.env.PROFESSOR_EMAILS || '')
-    .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
-  return lista.includes(email) ? email : null;
+  if (!p || p.identityProvider !== 'aad') return null;
+  const email = String(p.userDetails || '').trim().toLowerCase();
+  const id = String(p.userId || '').trim().toLowerCase();
+  if (email && lista(process.env.PROFESSOR_EMAILS).includes(email)) return email;
+  if (id && lista(process.env.PROFESSOR_IDS).includes(id)) return email || id;
+  return null;
 }
 
 // Envolve cada rota: confere o professor antes de tocar no banco.
@@ -44,7 +49,7 @@ app.http('profMe', {
   handler: async (request) => {
     const p = principal(request);
     const email = emailProfessor(request);
-    return resposta(200, { logado: !!p, usuario: p ? p.userDetails : null, professor: !!email });
+    return resposta(200, { logado: !!p, usuario: p ? p.userDetails : null, id: p ? p.userId : null, professor: !!email });
   },
 });
 
