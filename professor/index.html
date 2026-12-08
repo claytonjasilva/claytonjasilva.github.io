@@ -93,6 +93,32 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
       <p class="msg" role="status"></p>
     </form>
 
+    <h2>Disciplinas e conteúdos</h2>
+    <div class="card rolar">
+      <table>
+        <thead><tr><th>Código</th><th>Disciplina</th><th>Página</th><th class="num">Conteúdos</th><th class="num">Minutos estimados</th></tr></thead>
+        <tbody id="disciplinas"></tbody>
+      </table>
+    </div>
+    <form id="f-disc" class="card" style="margin-top:1rem">
+      <div class="grade">
+        <div><label for="dc-cod">Código</label><input id="dc-cod" name="codigo" placeholder="GAAL" required></div>
+        <div style="grid-column:span 2"><label for="dc-nome">Nome</label><input id="dc-nome" name="nome" placeholder="Geometria Analítica e Álgebra Linear" required></div>
+        <div><label for="dc-pag">Página</label><input id="dc-pag" name="pagina" placeholder="/gaal.html"></div>
+      </div>
+      <p class="dica">Código já existente atualiza o nome e a página.</p>
+      <div class="linha"><button class="principal" type="submit">Salvar disciplina</button></div>
+      <p class="msg" role="status"></p>
+    </form>
+    <div class="card" style="margin-top:1rem">
+      <label for="ct-disc">Conteúdos que contam para o engajamento</label>
+      <select id="ct-disc"></select>
+      <textarea id="ct-linhas" style="margin-top:.6rem" placeholder="/gaal/cap1.html;Capítulo 1 — Introdução;30&#10;/gaal/cap2.html;Capítulo 2 — Vetores;30"></textarea>
+      <p class="dica">Uma linha por conteúdo: caminho; título; tempo estimado em minutos (opcional, padrão 30). O teto diário por conteúdo é 1,5 × esse tempo. Caminho já cadastrado tem título e tempo atualizados.</p>
+      <div class="linha"><button class="principal" id="ct-importar">Cadastrar conteúdos</button></div>
+      <p class="msg" id="ct-msg" role="status"></p>
+    </div>
+
     <section id="detalhe" hidden>
       <h2 id="d-titulo"></h2>
       <div class="card">
@@ -143,7 +169,7 @@ async function iniciar() {
     return;
   }
   $('#painel').hidden = false;
-  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens()]);
+  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens(), carregarDisciplinas()]);
 }
 
 let filtroMsg = 'abertas';
@@ -297,6 +323,41 @@ $('#d-importar').onclick = async () => {
       (j.erros.length ? `\n${j.erros.join('\n')}` : '');
     if (!j.erros.length) $('#d-linhas').value = '';
     await Promise.all([carregarAlunos(), carregarTurmas()]);
+  } finally { btn.disabled = false; }
+};
+
+async function carregarDisciplinas() {
+  const r = await chamar('/api/prof/disciplinas'); if (!r.ok) return;
+  const { disciplinas } = await r.json();
+  $('#disciplinas').innerHTML = disciplinas.map(d => `<tr><td>${esc(d.codigo)}</td><td>${esc(d.nome)}</td>
+    <td>${d.pagina ? `<a href="${esc(d.pagina)}">${esc(d.pagina)}</a>` : '—'}</td><td class="num">${d.conteudos}</td><td class="num">${d.minutos}</td></tr>`).join('');
+  const atual = $('#ct-disc').value;
+  $('#ct-disc').innerHTML = disciplinas.map(d => `<option value="${d.id}">${esc(d.nome)} (${esc(d.codigo)})</option>`).join('');
+  if (atual) $('#ct-disc').value = atual;
+}
+
+$('#f-disc').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('.msg', f);
+  msg.className = 'msg'; msg.textContent = '';
+  const r = await postar('/api/prof/disciplinas/salvar', Object.fromEntries(new FormData(f)));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+  msg.className = 'msg ok'; msg.textContent = j.nova ? 'Disciplina criada.' : 'Disciplina atualizada.'; f.reset();
+  await Promise.all([carregarDisciplinas(), carregarOpcoes()]);
+});
+
+$('#ct-importar').onclick = async () => {
+  const msg = $('#ct-msg'), btn = $('#ct-importar');
+  msg.className = 'msg'; msg.textContent = 'Cadastrando…'; btn.disabled = true;
+  try {
+    const r = await postar(`/api/prof/disciplinas/${$('#ct-disc').value}/conteudos`, { linhas: $('#ct-linhas').value });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível cadastrar.'; return; }
+    msg.className = j.erros.length ? 'msg erro' : 'msg ok';
+    msg.textContent = `${j.novos} conteúdo(s) novo(s), ${j.atualizados} atualizado(s).` + (j.erros.length ? `\n${j.erros.join('\n')}` : '');
+    if (!j.erros.length) $('#ct-linhas').value = '';
+    await carregarDisciplinas();
   } finally { btn.disabled = false; }
 };
 
