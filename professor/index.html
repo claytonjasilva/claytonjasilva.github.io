@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do professor — Prof. Clayton J A Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--aviso:#fbbf24;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.85rem;gap:1rem}
+header a{color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:2rem}
+h1{font-size:1.5rem;font-weight:600;margin-bottom:.3rem}
+h2{font-size:1.1rem;font-weight:600;margin:2rem 0 .8rem}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--border);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right}
+tr.sel td{background:rgba(0,194,255,.07)}
+button,.btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.4rem .75rem;cursor:pointer;font-family:var(--sans);font-size:.85rem}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.principal{background:var(--accent);border-color:var(--accent);color:#03121b;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+input,select,textarea{width:100%;padding:.55rem .65rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;font-family:var(--sans)}
+textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
+.msg{margin-top:.8rem;font-size:.88rem;min-height:1.1rem;white-space:pre-line}
+.msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
+.tag{font-family:var(--mono);font-size:.72rem;padding:.12rem .45rem;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.tag.ativo{color:var(--ok);border-color:rgba(52,211,153,.4)} .tag.pendente{color:var(--aviso);border-color:rgba(251,191,36,.4)} .tag.inativo{color:var(--erro);border-color:rgba(248,113,113,.4)}
+.acoes{display:flex;gap:.4rem;flex-wrap:wrap}
+.linha{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.dica{color:var(--muted);font-size:.8rem;margin-top:.4rem}
+[hidden]{display:none!important}
+.rolar{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><a href="/">← Prof. Clayton J A Silva</a><span id="quem"></span></header>
+<main>
+  <h1>Painel do professor</h1>
+  <p class="sub" id="estado">Carregando…</p>
+
+  <section id="entrar" class="card" hidden>
+    <p style="margin-bottom:1rem">Acesso restrito ao professor, com a conta Microsoft já usada no Azure.</p>
+    <a class="btn principal" style="display:inline-block;background:var(--accent);color:#03121b;font-weight:600" href="/.auth/login/aad?post_login_redirect_uri=/professor/">Entrar com conta Microsoft</a>
+    <p class="msg erro" id="sem-acesso"></p>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="card rolar">
+      <table>
+        <thead><tr><th>Disciplina</th><th>Instituição</th><th>Semestre</th><th>Turma</th><th class="num">Alunos</th><th class="num">Ativos</th><th class="num">Pendentes</th><th class="num">Índice médio</th><th></th></tr></thead>
+        <tbody id="turmas"></tbody>
+      </table>
+    </div>
+
+    <h2>Nova turma</h2>
+    <form id="f-turma" class="card">
+      <div class="grade">
+        <div><label for="t-disc">Disciplina</label><select id="t-disc" name="disciplina_id" required></select></div>
+        <div><label for="t-inst">Instituição</label><select id="t-inst" name="instituicao_id" required></select></div>
+        <div><label for="t-sem">Semestre</label><input id="t-sem" name="semestre" placeholder="2027.1" required></div>
+        <div><label for="t-nome">Nome da turma</label><input id="t-nome" name="nome" placeholder="Turma A — noite" required></div>
+        <div><label for="t-ini">Início</label><input id="t-ini" name="inicio" type="date"></div>
+        <div><label for="t-fim">Fim</label><input id="t-fim" name="fim" type="date"></div>
+        <div><label for="t-bonus">Bônus máximo (pontos)</label><input id="t-bonus" name="bonus_maximo" type="number" min="0" max="10" step="0.1" placeholder="0"></div>
+      </div>
+      <div class="linha"><button class="principal" type="submit">Criar turma</button></div>
+      <p class="msg" role="status"></p>
+    </form>
+
+    <section id="detalhe" hidden>
+      <h2 id="d-titulo"></h2>
+      <div class="card">
+        <label for="d-linhas">Importar alunos — cole uma linha por aluno: matrícula; nome; e-mail</label>
+        <textarea id="d-linhas" placeholder="202701234;Maria da Silva;maria@exemplo.com&#10;202705678;João Souza;joao@exemplo.com"></textarea>
+        <p class="dica">Aceita ponto e vírgula, vírgula ou colunas copiadas da planilha. Aluno já cadastrado tem nome e e-mail atualizados. Cada aluno cria a própria senha em “Primeiro acesso”, conferindo o e-mail desta lista.</p>
+        <div class="linha"><button class="principal" id="d-importar">Importar</button><a class="btn" id="d-csv" href="#">Baixar planilha (CSV)</a></div>
+        <p class="msg" id="d-msg" role="status"></p>
+      </div>
+      <div class="card rolar" style="margin-top:1rem">
+        <table>
+          <thead><tr><th>Matrícula</th><th>Nome</th><th>E-mail</th><th>Situação</th><th class="num">Índice</th><th class="num">Min. 7 dias</th><th class="num">Min. total</th><th class="num">Conteúdos</th><th>Último acesso</th><th></th></tr></thead>
+          <tbody id="alunos"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const espera = ms => new Promise(r => setTimeout(r, ms));
+// O banco gratuito "dorme" quando fica sem uso; a 1ª chamada pode falhar enquanto ele acorda.
+async function chamar(url, opcoes = {}) {
+  for (let i = 0; i < 5; i++) {
+    try { const r = await fetch(url, { cache: 'no-store', ...opcoes }); if (r.status < 500) return r; } catch (_) {}
+    $('#estado').textContent = 'Conectando ao servidor…';
+    await espera(5000);
+  }
+  return fetch(url, { cache: 'no-store', ...opcoes });
+}
+const postar = (url, dados) => chamar(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+const data = v => v ? new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+let turmaAtual = null;
+
+async function iniciar() {
+  const me = await (await fetch('/api/prof/me', { cache: 'no-store' })).json().catch(() => ({}));
+  if (me.logado) $('#quem').innerHTML = `${esc(me.usuario)} · <a href="/.auth/logout?post_logout_redirect_uri=/">Sair</a>`;
+  if (!me.professor) {
+    $('#estado').textContent = '';
+    $('#entrar').hidden = false;
+    if (me.logado) $('#sem-acesso').textContent = `A conta ${me.usuario} não tem acesso a este painel. Use “Sair” e entre com a conta do professor.`;
+    return;
+  }
+  $('#painel').hidden = false;
+  await Promise.all([carregarOpcoes(), carregarTurmas()]);
+}
+
+async function carregarOpcoes() {
+  const r = await chamar('/api/prof/opcoes'); if (!r.ok) return;
+  const o = await r.json();
+  $('#t-disc').innerHTML = o.disciplinas.map(d => `<option value="${d.id}">${esc(d.nome)}</option>`).join('');
+  $('#t-inst').innerHTML = o.instituicoes.map(i => `<option value="${i.id}">${esc(i.nome)}</option>`).join('');
+}
+
+async function carregarTurmas() {
+  const r = await chamar('/api/prof/turmas');
+  if (!r.ok) { $('#estado').textContent = 'Serviço indisponível. Tente novamente em instantes.'; return; }
+  const { turmas } = await r.json();
+  $('#estado').textContent = `${turmas.length} turma(s) cadastrada(s).`;
+  $('#turmas').innerHTML = turmas.map(t => `
+    <tr data-id="${t.id}" class="${turmaAtual && turmaAtual.id === t.id ? 'sel' : ''}">
+      <td>${esc(t.disciplina)}</td><td>${esc(t.instituicao)}</td><td>${esc(t.semestre)}</td><td>${esc(t.nome)}${t.ativa ? '' : ' <span class="tag">encerrada</span>'}</td>
+      <td class="num">${t.alunos}</td><td class="num">${t.ativos ?? 0}</td><td class="num">${t.pendentes ?? 0}</td>
+      <td class="num">${t.indice_medio == null ? '—' : Number(t.indice_medio).toFixed(1)}</td>
+      <td><button data-ver="${t.id}">Ver alunos</button></td></tr>`).join('') ||
+    '<tr><td colspan="9" style="color:var(--muted)">Nenhuma turma ainda. Crie a primeira abaixo.</td></tr>';
+  document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => abrirTurma(turmas.find(t => t.id === Number(b.dataset.ver))));
+}
+
+async function abrirTurma(t) {
+  turmaAtual = t;
+  document.querySelectorAll('#turmas tr').forEach(tr => tr.classList.toggle('sel', Number(tr.dataset.id) === t.id));
+  $('#detalhe').hidden = false;
+  $('#d-titulo').textContent = `${t.disciplina} · ${t.instituicao} · ${t.semestre} · ${t.nome}`;
+  $('#d-csv').href = `/api/prof/turmas/${t.id}/csv`;
+  $('#d-msg').textContent = '';
+  await carregarAlunos();
+  $('#detalhe').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function carregarAlunos() {
+  const r = await chamar(`/api/prof/turmas/${turmaAtual.id}/alunos`);
+  if (!r.ok) { $('#alunos').innerHTML = '<tr><td colspan="10">Não foi possível carregar.</td></tr>'; return; }
+  const { alunos } = await r.json();
+  $('#alunos').innerHTML = alunos.map(a => `
+    <tr><td>${esc(a.matricula)}</td><td>${esc(a.nome)}</td><td>${esc(a.email)}</td>
+      <td><span class="tag ${esc(a.status)}">${esc(a.status)}</span>${a.bloqueado ? ' <span class="tag inativo">bloqueado</span>' : ''}${a.alertas ? ` <span class="tag pendente">${a.alertas} alerta(s)</span>` : ''}</td>
+      <td class="num">${Number(a.indice).toFixed(1)}</td><td class="num">${a.minutos_7dias}</td><td class="num">${a.minutos_total}</td>
+      <td class="num">${a.conteudos_acessados}</td><td>${data(a.ultimo_acesso)}</td>
+      <td><div class="acoes">
+        ${a.status === 'inativo' ? `<button data-acao="reativar" data-id="${a.id}">Reativar</button>` : `<button data-acao="inativar" data-id="${a.id}">Inativar</button>`}
+        ${a.status === 'ativo' || a.bloqueado ? `<button data-acao="redefinir" data-id="${a.id}" data-nome="${esc(a.nome)}">Redefinir senha</button>` : ''}
+      </div></td></tr>`).join('') ||
+    '<tr><td colspan="10" style="color:var(--muted)">Nenhum aluno nesta turma. Importe a lista acima.</td></tr>';
+  document.querySelectorAll('[data-acao]').forEach(b => b.onclick = () => agir(b));
+}
+
+async function agir(b) {
+  const textos = {
+    inativar: 'Inativar este aluno? Ele deixa de entrar no site, mas o histórico de engajamento fica guardado.',
+    redefinir: `Redefinir a senha de ${b.dataset.nome || 'este aluno'}? Ele volta ao “Primeiro acesso” e cria uma nova senha conferindo o e-mail da lista.`,
+  };
+  if (textos[b.dataset.acao] && !confirm(textos[b.dataset.acao])) return;
+  b.disabled = true;
+  const r = await postar(`/api/prof/alunos/${b.dataset.id}/acao`, { acao: b.dataset.acao });
+  if (!r.ok) { alert('Não foi possível concluir a ação.'); b.disabled = false; return; }
+  await Promise.all([carregarAlunos(), carregarTurmas()]);
+}
+
+$('#d-importar').onclick = async () => {
+  const msg = $('#d-msg'), btn = $('#d-importar');
+  msg.className = 'msg'; msg.textContent = 'Importando…'; btn.disabled = true;
+  try {
+    const r = await postar(`/api/prof/turmas/${turmaAtual.id}/importar`, { linhas: $('#d-linhas').value });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível importar.'; return; }
+    msg.className = j.erros.length ? 'msg erro' : 'msg ok';
+    msg.textContent = `${j.novos} aluno(s) novo(s), ${j.atualizados} atualizado(s), ${j.matriculados} matriculado(s) nesta turma.` +
+      (j.erros.length ? `\n${j.erros.join('\n')}` : '');
+    if (!j.erros.length) $('#d-linhas').value = '';
+    await Promise.all([carregarAlunos(), carregarTurmas()]);
+  } finally { btn.disabled = false; }
+};
+
+$('#f-turma').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('.msg', f), dados = Object.fromEntries(new FormData(f));
+  msg.className = 'msg'; msg.textContent = '';
+  const r = await postar('/api/prof/turmas/nova', dados);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível criar a turma.'; return; }
+  msg.className = 'msg ok'; msg.textContent = 'Turma criada.'; f.reset();
+  await carregarTurmas();
+});
+
+iniciar();
+</script>
+</body>
+</html>
