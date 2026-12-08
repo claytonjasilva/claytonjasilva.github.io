@@ -1,0 +1,4 @@
+{
+  "trava_disciplinas_producao": false,
+  "_comentario": "Troque para true quando as turmas estiverem cadastradas. No ambiente de teste (pull request) a trava fica sempre ligada."
+}
