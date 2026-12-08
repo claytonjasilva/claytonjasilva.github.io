@@ -354,6 +354,7 @@
         <li><a href="#apoio">apoio</a></li>
         <li><a href="#contato">contato</a></li>
         <li><a href="/aluno/">área do aluno</a></li>
+        <li id="nav-sair" style="display:none"><a href="/aluno/entrar.html">sair</a></li>
       </ul>
     </div>
   </nav>
@@ -669,6 +670,21 @@
       <p><a href="/professor/" rel="nofollow">área do professor</a></p>
     </div>
   </footer>
+
+  <script>
+  // Aluno logado (marcador do login): mostra "sair" no menu.
+  (() => {
+    if (!/(?:^|;\s*)aluno=1/.test(document.cookie)) return;
+    const li = document.getElementById('nav-sair');
+    li.style.display = '';
+    li.querySelector('a').addEventListener('click', async e => {
+      e.preventDefault();
+      try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (_) {}
+      document.cookie = 'aluno=; Max-Age=0; path=/; Secure';
+      location.href = '/';
+    });
+  })();
+  </script>
 
 </body>
 </html>

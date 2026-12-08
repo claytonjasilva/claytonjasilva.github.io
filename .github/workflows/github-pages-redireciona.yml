@@ -1,0 +1,72 @@
+name: GitHub Pages (cópia que redireciona ao site oficial)
+
+# O GitHub Pages continua no ar porque guarda os arquivos grandes (vídeos, PDFs, etc.)
+# que o site oficial no Azure redireciona para cá. As páginas HTML desta cópia, porém,
+# levam o visitante para a mesma página em www.professorclaytonsilva.com.br, onde
+# funcionam o login, a área do aluno e a trava das disciplinas.
+# Requer: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Gerar o site como o GitHub Pages já fazia (Jekyll)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Redirecionar as páginas HTML para o domínio oficial
+        shell: bash
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          oficial = "https://www.professorclaytonsilva.com.br"
+          script = ('<script>if(location.hostname==="claytonjasilva.github.io")'
+                    f'location.replace("{oficial}"+location.pathname+location.search+location.hash)</script>')
+          abre_head = re.compile(r"<head[^>]*>", re.IGNORECASE)
+          site = Path("_site")
+          # Só as páginas .html que existem no repositório (e, portanto, também no site oficial).
+          nomes = subprocess.check_output(["git", "ls-files", "-z", "*.html"]).decode("utf-8").split("\0")
+          feitas = 0
+          for nome in filter(None, nomes):
+              destino = site / nome
+              if not destino.is_file():
+                  continue
+              texto = destino.read_text(encoding="utf-8", errors="surrogateescape")
+              novo, n = abre_head.subn(lambda m: m.group(0) + script, texto, count=1)
+              if n:
+                  destino.write_text(novo, encoding="utf-8", errors="surrogateescape")
+                  feitas += 1
+          print(f"Páginas que redirecionam ao site oficial: {feitas}")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

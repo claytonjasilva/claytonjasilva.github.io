@@ -62,6 +62,10 @@ h1{font-size:1.6rem;font-weight:600}
 </main>
 <script>
 (async () => {
+  // Cópia antiga (GitHub Pages) não tem servidor: leva ao endereço oficial.
+  if (location.hostname.endsWith('github.io')) { location.replace('https://www.professorclaytonsilva.com.br' + location.pathname + location.search + location.hash); return; }
+  const s = document.getElementById('sair'); s.hidden = false;
+  s.onclick = async () => { try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (_) {} document.cookie = 'aluno=; Max-Age=0; path=/; Secure'; location.href = '/aluno/entrar.html'; };
   let r;
   for (let i = 0; i < 5; i++) {            // o banco gratuito pode levar alguns segundos para acordar
     try { r = await fetch('/api/aluno/me', { cache: 'no-store' }); if (r.status < 500) break; } catch (_) {}
@@ -69,7 +73,8 @@ h1{font-size:1.6rem;font-weight:600}
     await new Promise(ok => setTimeout(ok, 5000));
   }
   if (!r || r.status === 401) { document.cookie = 'aluno=; Max-Age=0; path=/; Secure'; location.href = '/aluno/entrar.html'; return; }
-  if (!r.ok) { document.getElementById('ola').textContent = 'Serviço indisponível. Tente novamente em instantes.'; return; }
+  if (!r.ok) { document.getElementById('ola').textContent = 'Serviço indisponível. Tente novamente em instantes.';
+    document.getElementById('ident').innerHTML = 'Se persistir, confira se o endereço é <a href="https://www.professorclaytonsilva.com.br/aluno/">www.professorclaytonsilva.com.br/aluno/</a>.'; return; }
   const a = await r.json();
   document.getElementById('ola').textContent = `Olá, ${a.nome.split(' ')[0]}!`;
   document.getElementById('ident').textContent = `${a.instituicao} · matrícula ${a.matricula}`;
@@ -114,8 +119,6 @@ h1{font-size:1.6rem;font-weight:600}
     });
     carregar();
   }
-  const s = document.getElementById('sair'); s.hidden = false;
-  s.onclick = async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/aluno/entrar.html'; };
 })();
 </script>
 </body>
