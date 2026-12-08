@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — Prof. Clayton J A Silva</title>
+<meta name="description" content="Envie sugestões, correções ou dúvidas sobre os materiais publicados pelo Prof. Clayton J A Silva.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;font-family:var(--mono);font-size:.9rem}
+header a{color:var(--muted)}
+main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:2.5rem 1rem}
+.card{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem}
+h1{font-size:1.4rem;font-weight:600;margin-bottom:.3rem}
+.sub{color:var(--muted);font-size:.92rem;margin-bottom:1.2rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:1rem 0 .35rem}
+input,textarea{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:var(--sans)}
+textarea{min-height:160px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:#03121b;font-weight:600;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:1rem;font-size:.9rem;min-height:1.2rem}
+.msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
+.dica{font-size:.8rem;color:var(--muted);margin-top:1.2rem;line-height:1.5}
+</style>
+</head>
+<body>
+<header><a href="/">← Prof. Clayton J A Silva</a></header>
+<main>
+  <form class="card" id="f" novalidate>
+    <h1>Sugestões e contato</h1>
+    <p class="sub">Sugestões, correções ou dúvidas sobre os materiais publicados. A resposta segue para o e-mail informado.</p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" autocomplete="name" maxlength="150" required>
+    <label for="email">E-mail para resposta</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="assunto">Assunto (opcional)</label>
+    <input id="assunto" name="assunto" maxlength="200">
+    <label for="texto">Mensagem</label>
+    <textarea id="texto" name="texto" maxlength="4000" required></textarea>
+    <div class="isca" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">Enviar mensagem</button>
+    <p class="msg" role="status"></p>
+    <p class="dica">Seus dados são usados apenas para responder a esta mensagem. Alunos cadastrados podem falar com o professor pela <a href="/aluno/">área do aluno</a>.</p>
+  </form>
+</main>
+<script>
+const inicio = Date.now();
+const f = document.getElementById('f'), msg = f.querySelector('.msg'), btn = f.querySelector('button');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f)); d.t = Date.now() - inicio;
+  msg.className = 'msg'; msg.textContent = 'Enviando…'; btn.disabled = true;
+  try {
+    let r;
+    for (let i = 0; i < 4; i++) {          // o banco gratuito pode levar alguns segundos para acordar
+      try { r = await fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (r.status < 500) break; } catch (_) {}
+      msg.textContent = 'Conectando ao servidor… aguarde alguns segundos.'; await espera(5000);
+    }
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { msg.className = 'msg ok'; msg.textContent = 'Mensagem enviada. Obrigado!'; f.reset(); }
+    else { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível enviar. Tente novamente.'; }
+  } catch (_) { msg.className = 'msg erro'; msg.textContent = 'Falha de conexão. Tente novamente.'; }
+  finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
