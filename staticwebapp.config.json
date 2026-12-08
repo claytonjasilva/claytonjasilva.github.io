@@ -20,6 +20,29 @@
       "headers": {
         "Cache-Control": "no-store"
       }
+    },
+    {
+      "route": "/api/prof/me"
+    },
+    {
+      "route": "/api/prof/*",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/professor/*",
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "route": "/.auth/login/github",
+      "statusCode": 404
+    },
+    {
+      "route": "/.auth/login/twitter",
+      "statusCode": 404
     }
   ],
   "platform": {
