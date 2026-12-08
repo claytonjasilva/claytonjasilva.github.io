@@ -26,6 +26,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Tratar as notas em Markdown como texto literal (só nesta geração)
+        shell: bash
+        run: |
+          # Algumas notas têm trechos como "{{" que o Jekyll confunde com template (Liquid).
+          # Só na cópia temporária do build, o conteúdo de cada .md vira texto literal.
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          nomes = subprocess.check_output(["git", "ls-files", "-z", "*.md", "*.markdown"]).decode("utf-8").split("\0")
+          feitos = 0
+          for nome in filter(None, nomes):
+              p = Path(nome)
+              if not p.is_file():
+                  continue
+              texto = p.read_text(encoding="utf-8", errors="surrogateescape")
+              if "endraw" in texto:
+                  continue
+              cabecalho, corpo = "", texto
+              if texto.startswith("---"):
+                  fim = texto.find("\n---", 3)
+                  if fim != -1:
+                      quebra = texto.find("\n", fim + 4)
+                      corte = len(texto) if quebra == -1 else quebra + 1
+                      cabecalho, corpo = texto[:corte], texto[corte:]
+              p.write_text(cabecalho + "{% raw %}\n" + corpo + "\n{% endraw %}\n", encoding="utf-8", errors="surrogateescape")
+              feitos += 1
+          print(f"Notas em Markdown tratadas como texto literal: {feitos}")
+          PY
       - name: Gerar o site como o GitHub Pages já fazia (Jekyll)
         uses: actions/jekyll-build-pages@v1
         with:
