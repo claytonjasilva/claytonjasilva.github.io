@@ -91,7 +91,7 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
           app_location: "_azure_publish"
-          api_location: ""
+          api_location: "api"
           output_location: ""
           skip_app_build: true
 
