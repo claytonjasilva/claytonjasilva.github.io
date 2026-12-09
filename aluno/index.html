@@ -39,6 +39,15 @@ h1{font-size:1.6rem;font-weight:600}
 .msgx .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
 .msgx .resp{margin-top:.6rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:rgba(0,194,255,.06);border-radius:4px}
 .msgx p{white-space:pre-wrap}
+.forms{margin-top:.5rem;border-top:1px solid var(--border);padding-top:.7rem;display:flex;flex-direction:column;gap:.35rem;font-size:.85rem}
+.forms .tit{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.forms a.f{margin:0;font-family:var(--sans);font-size:.88rem;display:flex;justify-content:space-between;gap:.5rem}
+.forms a.f small{color:var(--muted);font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.forms a.f.aberto small{color:#fbbf24}
+.notas .rot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.notas .rot b{color:var(--text);font-weight:600}
+.notas .final b{color:var(--accent);font-size:.95rem}
+.notas .of{color:var(--muted);font-size:.75rem;line-height:1.4;margin-top:.2rem}
 .aviso{margin-top:2.5rem;padding:1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:.88rem}
 </style>
 </head>
@@ -58,7 +67,7 @@ h1{font-size:1.6rem;font-weight:600}
     </form>
     <div class="msgs" id="minhas"></div>
   </section>
-  <p class="aviso">O índice de engajamento (0 a 100) considera os conteúdos que você abriu, o tempo de estudo ativo e a regularidade semanal. Só conta o tempo com a página aberta e em uso. As mensagens que você envia ao professor ficam visíveis só para ele.</p>
+  <p class="aviso">O índice de engajamento (0 a 100) considera os capítulos estudados (ao menos 30% do tempo estimado de cada um), o tempo de estudo ativo e a regularidade semanal. A avaliação continuada soma índice e formulários (70%) ao teste em sala (30%). Só conta o tempo com a página aberta e em uso. As mensagens que você envia ao professor ficam visíveis só para ele.</p>
 </main>
 <script>
 (async () => {
@@ -80,18 +89,37 @@ h1{font-size:1.6rem;font-weight:600}
   document.getElementById('ident').textContent = `${a.instituicao} · matrícula ${a.matricula}`;
   let eng = [];
   try { const e = await fetch('/api/aluno/engajamento', { cache: 'no-store' }); if (e.ok) eng = (await e.json()).turmas; } catch (_) {}
+  let fdados = { formularios: [], notas: [] };
+  try { const e = await fetch('/api/aluno/formularios', { cache: 'no-store' }); if (e.ok) fdados = await e.json(); } catch (_) {}
   const achar = t => eng.find(x => x.disciplina === t.disciplina && x.semestre === t.semestre && x.turma === t.turma);
+  const num = (v, c = 1) => v == null ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+  const blocoForms = x => {
+    if (!x) return '';
+    const fs = fdados.formularios.filter(f => f.turma_id === x.turma_id);
+    const n = fdados.notas.find(k => k.turma_id === x.turma_id);
+    const lista = fs.map(f => `<a class="f ${f.situacao}" href="/aluno/formulario.html?id=${f.id}&turma=${f.turma_id}">
+        <span>F${f.ordem} · ${String(f.titulo).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</span>
+        <small>${f.situacao === 'aberto' ? (f.enviado_em ? 'enviado · aberto' : 'responder') + (f.fecha_em ? ' até ' + new Date(f.fecha_em).toLocaleDateString('pt-BR') : '') : (f.percentual == null ? 'não enviado · 0%' : num(f.percentual) + '%')}</small></a>`).join('');
+    const notas = !n ? '' : `<div class="notas">
+        <div class="rot"><span>Média dos formulários encerrados</span><b>${n.media_formularios == null ? '—' : num(n.media_formularios) + '%'}</b></div>
+        <div class="rot"><span>Teste em sala</span><b>${num(n.teste, 2)}</b></div>
+        <div class="rot"><span>Parcela contínua (até 7)</span><b>${num(n.parcela_continua)}</b></div>
+        <div class="rot final"><span>Avaliação continuada (0 a 10)</span><b>${n.nota == null ? 'aguarda teste' : num(n.nota, 2)}</b></div>
+        <p class="of">Cálculo informativo. O registro oficial da nota é o do sistema acadêmico da instituição.</p></div>`;
+    return (fs.length || n) ? `<div class="forms">${fs.length ? '<span class="tit">Formulários</span>' + lista : ''}${notas}</div>` : '';
+  };
   const blocoEng = x => !x ? '' : `
     <div class="eng">
       <div class="rot"><span>Engajamento</span><b>${Number(x.indice).toFixed(1)}</b></div>
       <div class="barra"><i style="width:${Math.min(100, x.indice)}%"></i></div>
-      <div class="rot"><span>Conteúdos abertos</span><b>${x.conteudos_acessados}/${x.conteudos_liberados}</b></div>
+      <div class="rot"><span>Capítulos estudados</span><b>${x.conteudos_acessados}/${x.conteudos_liberados}</b></div>
       <div class="rot"><span>Estudo nos últimos 7 dias</span><b>${x.minutos_7dias} min</b></div>
     </div>`;
   const g = document.getElementById('turmas');
   g.innerHTML = a.turmas.length ? a.turmas.map(t => `
     <div class="cartao"><h2>${t.disciplina}</h2><span>${t.turma} · ${t.semestre}</span>
     ${blocoEng(achar(t))}
+    ${blocoForms(achar(t))}
     ${t.pagina ? `<a href="${t.pagina}">Abrir material →</a>` : ''}</div>`).join('')
     : '<p class="vazio">Você ainda não está matriculado em nenhuma turma ativa.</p>';
   const discs = [...new Map(a.turmas.filter(t => t.disciplina_id).map(t => [t.disciplina_id, t.disciplina])).entries()];
