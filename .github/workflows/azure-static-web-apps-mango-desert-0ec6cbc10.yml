@@ -90,7 +90,7 @@ jobs:
           # Identidade visual v1: as páginas de disciplina e capítulos recebem a folha da identidade e a
           # moldura (mapa das cores antigas para os tokens), no tema escuro, sem alterar os arquivos.
           fecha_head = re.compile(r"</head>", re.IGNORECASE)
-          com_identidade_propria = ("professor/", "contato/", "sobre/", "arq.html", "sisdig.html", "gestao_projetos.html", "progLinear.html", "gaal.html", "aspectosregulatorios.html", "gestao_processos.html", "projeto_produto.html")
+          com_identidade_propria = ("professor/", "contato/", "sobre/", "privacidade/", "termos/", "arq.html", "sisdig.html", "gestao_projetos.html", "progLinear.html", "gaal.html", "aspectosregulatorios.html", "gestao_processos.html", "projeto_produto.html")
           moldura = ('<link rel="stylesheet" href="/assets/identidade/identidade.css">'
                      '<link rel="stylesheet" href="/assets/identidade/moldura.css">'
                      '<script>document.documentElement.setAttribute("data-theme","dark")</script>')
