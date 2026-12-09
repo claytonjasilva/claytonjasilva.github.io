@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel do professor — Prof. Clayton J A Silva</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--aviso:#fbbf24;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--text:var(--ink);--muted:var(--ink-muted);--erro:var(--danger);--ok:var(--success);--aviso:var(--warning);--mono:var(--font-mono);--sans:var(--font-sans)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
 a{color:var(--accent);text-decoration:none}
@@ -22,10 +24,10 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--border);vertical-align:middle}
 th{color:var(--muted);font-weight:600;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
 td.num,th.num{text-align:right}
-tr.sel td{background:rgba(0,194,255,.07)}
+tr.sel td{background:var(--brand-soft)}
 button,.btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.4rem .75rem;cursor:pointer;font-family:var(--sans);font-size:.85rem}
 button:hover,.btn:hover{border-color:var(--accent)}
-button.principal{background:var(--accent);border-color:var(--accent);color:#03121b;font-weight:600}
+button.principal{background:var(--accent);border-color:var(--accent);color:var(--on-brand);font-weight:600}
 button:disabled{opacity:.5;cursor:wait}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
 label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
@@ -34,34 +36,34 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
 .msg{margin-top:.8rem;font-size:.88rem;min-height:1.1rem;white-space:pre-line}
 .msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
 .tag{font-family:var(--mono);font-size:.72rem;padding:.12rem .45rem;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
-.tag.ativo{color:var(--ok);border-color:rgba(52,211,153,.4)} .tag.pendente{color:var(--aviso);border-color:rgba(251,191,36,.4)} .tag.inativo{color:var(--erro);border-color:rgba(248,113,113,.4)}
+.tag.ativo{color:var(--ok);border-color:var(--success)} .tag.pendente{color:var(--aviso);border-color:var(--warning)} .tag.inativo{color:var(--erro);border-color:var(--danger)}
 .acoes{display:flex;gap:.4rem;flex-wrap:wrap}
 .linha{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
 .dica{color:var(--muted);font-size:.8rem;margin-top:.4rem}
 .msgx{border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.8rem;background:var(--surface)}
-.msgx.nova{border-color:rgba(0,194,255,.6)}
+.msgx.nova{border-color:var(--brand)}
 .msgx .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
 .msgx p{white-space:pre-wrap;font-size:.92rem}
-.msgx .resp{margin-top:.6rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:rgba(0,194,255,.06);border-radius:4px}
+.msgx .resp{margin-top:.6rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--brand-soft);border-radius:4px}
 .msgx textarea{min-height:80px;margin-top:.6rem}
 .filtros{display:flex;gap:.4rem;margin-bottom:.8rem}
 .filtros button.on{border-color:var(--accent);color:var(--accent)}
 [hidden]{display:none!important}
 .alerta{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.9rem}
 .alerta:last-child{border-bottom:none}
-.alerta .tag.revisar{color:var(--erro);border-color:rgba(248,113,113,.4)}
+.alerta .tag.revisar{color:var(--erro);border-color:var(--danger)}
 .rolar{overflow-x:auto}
 </style>
 </head>
 <body>
-<header><a href="/">← Prof. Clayton J A Silva</a><span id="quem"></span></header>
+<header class="pc-app"><a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a><span id="quem"></span></header>
 <main>
   <h1>Painel do professor</h1>
   <p class="sub" id="estado">Carregando…</p>
 
   <section id="entrar" class="card" hidden>
     <p style="margin-bottom:1rem">Acesso restrito ao professor, com a conta Microsoft já usada no Azure.</p>
-    <a class="btn principal" style="display:inline-block;background:var(--accent);color:#03121b;font-weight:600" href="/.auth/login/aad?post_login_redirect_uri=/professor/">Entrar com conta Microsoft</a>
+    <a class="btn principal" style="display:inline-block;background:var(--accent);color:var(--on-brand);font-weight:600" href="/.auth/login/aad?post_login_redirect_uri=/professor/">Entrar com conta Microsoft</a>
     <p class="msg erro" id="sem-acesso"></p>
   </section>
 

@@ -87,6 +87,14 @@ jobs:
           insercao = ('<script src="/aluno/trava.js"></script>' if trava else "") + \
                      '<script src="/aluno/rastreio.js" defer></script>'
           abre_head = re.compile(r"<head[^>]*>", re.IGNORECASE)
+          # Identidade visual v1: as páginas de disciplina e capítulos recebem a folha da identidade e a
+          # moldura (mapa das cores antigas para os tokens), no tema escuro, sem alterar os arquivos.
+          fecha_head = re.compile(r"</head>", re.IGNORECASE)
+          com_identidade_propria = ("professor/", "contato/", "sobre/")
+          moldura = ('<link rel="stylesheet" href="/assets/identidade/identidade.css">'
+                     '<link rel="stylesheet" href="/assets/identidade/moldura.css">'
+                     '<script>document.documentElement.setAttribute("data-theme","dark")</script>')
+          emolduradas = 0
           marcadas = 0
           links_corrigidos = 0
 
@@ -106,6 +114,9 @@ jobs:
                   if not nome.startswith(publicas):
                       novo, n = abre_head.subn(lambda m: m.group(0) + insercao, novo, count=1)
                       marcadas += n
+                      if not nome.startswith(com_identidade_propria):
+                          novo, n = fecha_head.subn(lambda m: moldura + m.group(0), novo, count=1)
+                          emolduradas += n
                   if novo != texto:
                       destination.write_text(novo, encoding="utf-8", errors="surrogateescape")
                       continue
@@ -115,6 +126,7 @@ jobs:
           print(f"Downloads redirected to GitHub Pages: {len(redirects)}")
           print(f"Páginas de disciplina marcadas: {marcadas} (trava de navegação: {'ligada' if trava else 'desligada'})")
           print(f"Links para claytonjasilva.github.io trocados pelo site oficial: {links_corrigidos}")
+          print(f"Páginas com a moldura da identidade visual: {emolduradas}")
           PY
       - name: Build And Deploy
         id: builddeploy

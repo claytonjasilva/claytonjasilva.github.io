@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Formulário — Prof. Clayton J A Silva</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--aviso:#fbbf24;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--text:var(--ink);--muted:var(--ink-muted);--erro:var(--danger);--ok:var(--success);--aviso:var(--warning);--mono:var(--font-mono);--sans:var(--font-sans)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
 a{color:var(--accent);text-decoration:none}
@@ -18,7 +20,7 @@ h1{font-size:1.4rem;font-weight:600}
 .sub{color:var(--muted);margin:.3rem 0 1.2rem;font-family:var(--mono);font-size:.82rem}
 .desc{white-space:pre-wrap;color:var(--muted);font-size:.92rem;margin-bottom:1.2rem}
 .faixa{border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;font-size:.9rem;margin-bottom:1.2rem}
-.faixa.ok{border-color:rgba(52,211,153,.5)} .faixa.aviso{border-color:rgba(251,191,36,.5)}
+.faixa.ok{border-color:var(--success)} .faixa.aviso{border-color:var(--warning)}
 .q{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.3rem;margin-bottom:1rem}
 .q .num{font-family:var(--mono);color:var(--accent);font-size:.78rem;margin-bottom:.4rem}
 .q .en{white-space:pre-wrap;line-height:1.55}
@@ -28,8 +30,8 @@ h1{font-size:1.4rem;font-weight:600}
 .alt:hover{border-color:var(--border)}
 .alt input{margin-top:.25rem;accent-color:var(--accent)}
 .alt span{white-space:pre-wrap;font-size:.94rem}
-.alt.certa{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.45)}
-.alt.errada{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+.alt.certa{background:var(--success-soft);border-color:var(--success)}
+.alt.errada{background:var(--danger-soft);border-color:var(--danger)}
 .secao{background:none;border:none;padding:.6rem 0 .2rem}
 .secao h2{font-size:1.05rem;color:var(--accent);white-space:pre-wrap}
 .figura{background:none;border:none;padding:0}
@@ -37,7 +39,7 @@ textarea{width:100%;min-height:120px;margin-top:.6rem;padding:.6rem .7rem;border
 .nota{font-family:var(--mono);font-size:.78rem;margin-top:.5rem}
 .nota.ok{color:var(--ok)} .nota.erro{color:var(--erro)} .nota.parcial{color:var(--aviso)}
 .envio{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:1.2rem 0 .8rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-button{background:var(--accent);border:none;color:#03121b;font-weight:600;border-radius:8px;padding:.65rem 1.3rem;cursor:pointer;font-size:.95rem}
+button{background:var(--accent);border:none;color:var(--on-brand);font-weight:600;border-radius:8px;padding:.65rem 1.3rem;cursor:pointer;font-size:.95rem}
 button:disabled{opacity:.5;cursor:wait}
 .st{font-size:.88rem;color:var(--muted)}
 .st.erro{color:var(--erro)} .st.ok{color:var(--ok)}
@@ -45,7 +47,7 @@ button:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
-<header><a href="/aluno/">← Minha área</a></header>
+<header class="pc-app"><a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a><a href="/aluno/">← Minha área</a></header>
 <main>
   <h1 id="titulo">Carregando…</h1>
   <p class="sub" id="sub"></p>

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contato — Prof. Clayton J A Silva</title>
 <meta name="description" content="Envie sugestões, correções ou dúvidas sobre os materiais publicados pelo Prof. Clayton J A Silva.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--text:var(--ink);--muted:var(--ink-muted);--erro:var(--danger);--ok:var(--success);--aviso:var(--warning);--mono:var(--font-mono);--sans:var(--font-sans)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent);text-decoration:none}
@@ -22,7 +24,7 @@ input,textarea{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid
 textarea{min-height:160px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-button{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:#03121b;font-weight:600;font-size:1rem;cursor:pointer}
+button{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:var(--on-brand);font-weight:600;font-size:1rem;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:1rem;font-size:.9rem;min-height:1.2rem}
 .msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
@@ -30,7 +32,7 @@ button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
-<header><a href="/">← Prof. Clayton J A Silva</a></header>
+<header class="pc-app"><a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a></header>
 <main>
   <form class="card" id="f" novalidate>
     <h1>Sugestões e contato</h1>

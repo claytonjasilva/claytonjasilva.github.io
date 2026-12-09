@@ -4,680 +4,146 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prof. Clayton J A Silva</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap" rel="stylesheet">
-
-  <style>
-    /* ============================================================
-       1. Variáveis e base
-       ============================================================ */
-    :root {
-      --bg:        #0a0e17;
-      --surface:   #111827;
-      --border:    #1e2d40;
-      --accent:    #00c2ff;
-      --accent2:   #7c3aed;
-      --text:      #e2e8f0;
-      --muted:     #64748b;
-      --tag-bg:    #0f172a;
-      --font-mono: 'IBM Plex Mono', monospace;
-      --font-sans: 'IBM Plex Sans', sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ============================================================
-       2. Cabeçalho (navegação)
-       ============================================================ */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      width: 100%;
-      background: rgba(10, 14, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 0 1rem;
-    }
-
-    .nav-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: clamp(0.9rem, 2.5vw, 1.8rem);
-      list-style: none;
-      padding: 0.1rem 0 0.3rem;
-    }
-
-    .nav-links a {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* ============================================================
-       3. Apresentação (hero)
-       ============================================================ */
-    .hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 40px 40px;
-      opacity: 0.35;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 2rem;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-family: var(--font-sans);
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      max-width: 700px;
-      margin-bottom: 1.5rem;
-    }
-    h1 strong { font-weight: 600; color: var(--accent); }
-
-    .hero-bio { max-width: 600px; margin-bottom: 2rem; }
-    .hero-bio p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
-
-    .hero-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-
-    .bio-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      border: 1px solid rgba(0, 194, 255, 0.25);
-      border-radius: 4px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .bio-link:hover {
-      background: rgba(0, 194, 255, 0.08);
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-
-    /* ============================================================
-       4. Seções
-       ============================================================ */
-    .section { padding: 4rem 0; border-top: 1px solid var(--border); }
-
-    .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.9rem; }
-
-    h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; }
-
-    .section-note { color: var(--muted); max-width: 720px; margin-bottom: 1.75rem; font-size: 0.92rem; }
-
-    .subsection-title {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 400;
-      color: var(--muted);
-      margin: 2rem 0 1rem;
-    }
-
-    /* ============================================================
-       5. Disciplinas
-       ============================================================ */
-    .disciplinas-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.75rem;
-      background: var(--surface);
-      transition: background 0.2s;
-    }
-    .card:hover { background: #161f2e; }
-    .card.historico { opacity: 0.82; }
-
-    .card-icon { width: 36px; height: 36px; flex-shrink: 0; }
-
-    .card-rev {
-      position: absolute;
-      top: 1.75rem;
-      right: 1.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .card h3 { font-size: 1rem; font-weight: 600; line-height: 1.3; }
-    .card p  { font-size: 0.875rem; color: var(--muted); line-height: 1.5; flex: 1; }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      transition: gap 0.2s;
-    }
-    .card:hover .card-link,
-    .prog-card:hover .card-link { gap: 0.7rem; }
-
-    /* ============================================================
-       6. Linguagens
-       ============================================================ */
-    .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-
-    .prog-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 1.6rem 1.5rem 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.2s;
-    }
-    .prog-card:hover { border-color: var(--accent); }
-    .prog-card h3 { font-size: 1.02rem; font-weight: 600; }
-    .prog-card p  { font-size: 0.82rem; color: var(--muted); flex: 1; }
-    .prog-card .card-link { margin-top: 0.75rem; }
-
-    /* ============================================================
-       7. Material de apoio
-       ============================================================ */
-    .apoio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
-
-    .apoio-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      color: inherit;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      transition: border-color 0.2s;
-    }
-    .apoio-item:hover { border-color: var(--accent2); text-decoration: none; }
-    .apoio-item svg { flex-shrink: 0; margin-top: 2px; }
-    .apoio-item h4 { font-size: 0.9rem; font-weight: 600; }
-    .apoio-item p  { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
-
-    /* ============================================================
-       8. Contato
-       ============================================================ */
-    .footer-contact {
-      padding: 4.5rem 0 3.5rem;
-      border-top: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 15% 20%, rgba(0, 194, 255, 0.10), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.10), transparent 35%),
-        var(--tag-bg);
-    }
-
-    .contact-panel {
-      max-width: 900px;
-      padding: 2.25rem;
-      border: 1px solid rgba(0, 194, 255, 0.28);
-      border-radius: 14px;
-      background: rgba(17, 24, 39, 0.92);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.30);
-    }
-    .contact-panel .section-header { margin-bottom: 0.55rem; }
-    .contact-panel h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-    .contact-panel .section-note { font-size: 1rem; margin-bottom: 1.75rem; }
-
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.4rem; }
-
-    .primary-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0.78rem 1.15rem;
-      font-weight: 600;
-      color: #04111a;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 7px;
-    }
-    .primary-button:hover { filter: brightness(1.08); text-decoration: none; }
-
-    .form-help { color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
-
-    /* ============================================================
-       9. Rodapé
-       ============================================================ */
-    footer { border-top: 1px solid var(--border); padding: 2rem 0; }
-
-    .footer-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    footer p { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
-
-    /* ============================================================
-       10. Responsivo
-       ============================================================ */
-    @media (max-width: 640px) {
-      .container,
-      .nav-layout { padding-left: 1rem; padding-right: 1rem; }
-
-      .nav-links { gap: 1rem; }
-      .nav-links a { font-size: 0.78rem; }
-
-      .hero { padding: 4rem 0 3rem; }
-      h1 { font-size: 2rem; }
-
-      .contact-panel { padding: 1.4rem; border-radius: 10px; }
-      .primary-button { width: 100%; }
-    }
-  </style>
+  <meta name="description" content="Prof. Clayton J A Silva, engenheiro eletrônico e mestre em telecomunicações: materiais das disciplinas, notas de aula e avaliação continuada.">
+  <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/identidade/identidade.css">
+  <script src="/assets/identidade/tema.js"></script>
 </head>
+<body class="pc pc-page" id="top">
+  <a class="pg-skip" href="#conteudo">Ir para o conteúdo</a>
 
-<body id="top">
-
-  <!-- ==================== CABEÇALHO ==================== -->
-  <nav>
-    <div class="nav-layout">
-      <ul class="nav-links">
-        <li><a href="#disciplinas">disciplinas</a></li>
-        <li><a href="#programacao">linguagens</a></li>
-        <li><a href="#apoio">apoio</a></li>
-        <li><a href="#contato">contato</a></li>
-        <li><a href="/aluno/">área do aluno</a></li>
-        <li id="nav-sair" style="display:none"><a href="/aluno/entrar.html">sair</a></li>
-      </ul>
+  <header class="pc-header">
+    <div class="pc-header__in">
+      <a class="pc-brand" href="/" aria-current="page"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+      <nav class="pc-nav" aria-label="Principal">
+        <a href="#disciplinas">Disciplinas</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="#apoio">Apoio</a>
+        <a href="#contato">Contato</a>
+        <a id="nav-sair" href="/aluno/entrar.html" hidden>Sair</a>
+      </nav>
+      <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+      <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ==================== APRESENTAÇÃO ==================== -->
-  <section class="hero">
-    <div class="container">
-      <p class="hero-eyebrow">Professor MS · Engenheiro Eletrônico</p>
-      <h1>Prof. Clayton<br><strong>J A Silva</strong></h1>
-
-      <div class="hero-bio">
-        <p>
-          Professor MS e Engenheiro Eletrônico, com atuação em arquitetura de computadores,
-          sistemas digitais, gestão de projetos, programação, telecomunicações e sistemas embarcados.
-          Este espaço reúne materiais didáticos, notas de aula, referências e ferramentas de apoio
-          às disciplinas atualmente ministradas e a conteúdos já utilizados em semestres anteriores.
-        </p>
-
-        <div class="hero-links">
-          <a class="bio-link" href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
-              <line x1="4" y1="5" x2="10" y2="5" stroke="currentColor" stroke-width="1.2"/>
-              <line x1="4" y1="7.5" x2="8" y2="7.5" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
-            Currículo Lattes
-          </a>
-          <a class="bio-link" href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
-              <line x1="4" y1="6" x2="4" y2="10" stroke="currentColor" stroke-width="1.3"/>
-              <line x1="4" y1="4" x2="4" y2="4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M7 10V7.5C7 6.7 7.6 6 8.5 6C9.3 6 10 6.7 10 7.5V10" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
-            LinkedIn
-          </a>
+  <main id="conteudo">
+    <section class="pg-hero">
+      <div class="pc-grid-bg"></div>
+      <div class="pg-wrap pg-hero__in">
+        <div class="pg-hero__txt">
+          <span class="pc-eyebrow">Engenheiro eletrônico · Mestre em telecomunicações</span>
+          <h1 class="pg-display">Prof. Clayton J A Silva</h1>
+          <p class="pg-lead">Engenheiro com experiência em gestão de projetos de engenharia e sistemas de telecomunicações, e professor de arquitetura de computadores, sistemas digitais, gestão de projetos e programação. Aqui estão os materiais das disciplinas atuais e de semestres anteriores, as notas de aula e a avaliação continuada.</p>
+          <div class="pc-row" style="margin-top: 8px">
+            <a class="pc-btn pc-btn--primary" href="#disciplinas">Ver disciplinas</a>
+            <a class="pc-btn" href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+            <a class="pc-btn" href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="pg-photo">
+          <img src="/assets/identidade/professor-clayton.webp" width="440" height="550" alt="Prof. Clayton J A Silva" style="width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 1px solid var(--line); border-radius: var(--radius-lg)">
         </div>
       </div>
+    </section>
+
+    <div class="pg-wrap">
+      <section class="pg-sec" id="disciplinas">
+        <div class="pg-sec__head">
+          <div style="display: grid; gap: 4px"><span class="pc-eyebrow">2026.2</span><h2 class="pg-h2">Disciplinas atuais</h2></div>
+          <a href="/calendario-academico.html" style="font-size: 15px">Calendário acadêmico</a>
+        </div>
+        <div class="pg-cards">
+          <a class="pc-card" href="arq.html"><div class="pc-card__top"><span class="pc-card__code">ARQ</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Arquitetura de Computadores</h3><p>Organização interna de processadores, memória, barramentos e sistemas embarcados com ATmega2560.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="sisdig.html"><div class="pc-card__top"><span class="pc-card__code">SD</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Sistemas Digitais</h3><p>Lógica combinacional e sequencial, circuitos integrados, flip-flops, máquinas de estado e FPGA.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="gestao_projetos.html"><div class="pc-card__top"><span class="pc-card__code">GP</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Gestão de Projetos</h3><p>Escopo, tempo, custos, riscos, EAP, cronogramas, indicadores, liderança e métodos ágeis.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="progLinear.html"><div class="pc-card__top"><span class="pc-card__code">PL</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Programação Linear</h3><p>Modelagem matemática, função objetivo, restrições, método gráfico, simplex e aplicações em engenharia.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="gaal.html"><div class="pc-card__top"><span class="pc-card__code">GAAL</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Geometria Analítica e Álgebra Linear</h3><p>Vetores, retas e planos, matrizes, sistemas lineares, espaços vetoriais, transformações lineares e autovalores.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="aspectosregulatorios.html"><div class="pc-card__top"><span class="pc-card__code">ART</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Aspectos Regulatórios de Telecomunicações</h3><p>Marco regulatório, Anatel, espectro de radiofrequência e legislação do setor.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="gestao_processos.html"><div class="pc-card__top"><span class="pc-card__code">GPR</span><span class="pc-tag pc-tag--rev pc-tag--plain">Rev 2026.2</span></div><h3>Gestão de Processos</h3><p>Identificação, modelagem, descoberta, análise e melhoria de processos de negócios.</p><span class="pc-card__more">Ver disciplina →</span></a>
+        </div>
+        <div class="pc-dim" style="margin-top: 24px"><span>Disciplinas já ministradas</span></div>
+        <div class="pg-cards">
+          <div class="pc-card"><div class="pc-card__top"><span class="pc-card__code">ELE</span><span class="pc-tag pc-tag--closed pc-tag--plain">Anterior</span></div><h3>Eletrônica e Design de Circuitos</h3><p>Componentes passivos e ativos, amplificadores operacionais, filtros e projetos de circuitos analógicos.</p></div>
+          <div class="pc-card"><div class="pc-card__top"><span class="pc-card__code">LFC</span><span class="pc-tag pc-tag--closed pc-tag--plain">Anterior</span></div><h3>Linguagens Formais e Compiladores</h3><p>Gramáticas, autômatos, análise léxica e sintática, e construção de compiladores em C/C++.</p></div>
+          <div class="pc-card"><div class="pc-card__top"><span class="pc-card__code">SCM</span><span class="pc-tag pc-tag--closed pc-tag--plain">Anterior</span></div><h3>Sistemas de Comunicações Móveis</h3><p>Propagação de sinais, modulação, redes celulares e simulação com Python.</p></div>
+        </div>
+      </section>
+
+      <section class="pg-sec" id="sobre" style="border-top: 1px solid var(--line)">
+        <div class="pg-sec__head">
+          <div style="display: grid; gap: 4px"><span class="pc-eyebrow">Trajetória</span><h2 class="pg-h2">Sobre</h2></div>
+          <a href="/sobre/" style="font-size: 15px">Trajetória completa</a>
+        </div>
+        <div class="pg-cols3">
+          <div class="pg-mini" style="display: grid; gap: 8px"><h3 class="pg-h3">Engenharia e projetos</h3><p>Gestão de projetos de engenharia e de sistemas de telecomunicações, na implantação e operação de infraestruturas complexas.</p></div>
+          <div class="pg-mini" style="display: grid; gap: 8px"><h3 class="pg-h3">Tecnologia da informação</h3><p>Gerenciamento de requisitos, processos e sistemas de informação baseados em TIC, incluindo a função de CIO.</p></div>
+          <div class="pg-mini" style="display: grid; gap: 8px"><h3 class="pg-h3">Docência</h3><p>Professor universitário e coordenador de curso; atualmente no Ibmec-RJ, nos cursos de Engenharia e Tech.</p></div>
+        </div>
+      </section>
+
+      <section class="pg-sec" id="programacao" style="border-top: 1px solid var(--line)">
+        <div style="display: grid; gap: 4px"><span class="pc-eyebrow">Em construção</span><h2 class="pg-h2">Notas sobre linguagens</h2></div>
+        <div class="pg-cards">
+          <a class="pc-card" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progPython_aulas.md" target="_blank" rel="noopener noreferrer"><span class="pc-card__code">PY</span><h3>Linguagem Python</h3><p>Sintaxe, estruturas de dados, funções e aplicações em simulação e automação.</p><span class="pc-card__more">Ver notas →</span></a>
+          <a class="pc-card" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progC_aulas.md" target="_blank" rel="noopener noreferrer"><span class="pc-card__code">C</span><h3>Linguagem C</h3><p>Ponteiros, alocação de memória, structs e programação de baixo nível.</p><span class="pc-card__more">Ver notas →</span></a>
+          <a class="pc-card" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progArduino_aulas.md" target="_blank" rel="noopener noreferrer"><span class="pc-card__code">INO</span><h3>Linguagem Arduino</h3><p>Linguagem do Arduino, sketch, bibliotecas e integração com sensores e atuadores.</p><span class="pc-card__more">Ver notas →</span></a>
+        </div>
+      </section>
+
+      <section class="pg-sec" id="apoio" style="border-top: 1px solid var(--line)">
+        <div style="display: grid; gap: 4px"><span class="pc-eyebrow">Referências</span><h2 class="pg-h2">Material de apoio</h2></div>
+        <h3 class="pg-sub">Documentação técnica</h3>
+        <div class="pg-links">
+          <a href="https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf" target="_blank" rel="noopener noreferrer"><b>Datasheet ATmega2560</b><span>Manual completo do microcontrolador — Microchip/Atmel.</span></a>
+          <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf" target="_blank" rel="noopener noreferrer"><b>AVR Instruction Set Manual</b><span>Referência completa do conjunto de instruções AVR.</span></a>
+        </div>
+        <h3 class="pg-sub">Ferramentas, linguagens e plataformas</h3>
+        <div class="pg-links">
+          <a href="https://easyeda.com/" target="_blank" rel="noopener noreferrer"><b>EasyEDA</b><span>Projeto de circuitos eletrônicos, esquemáticos e placas de circuito impresso.</span></a>
+          <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer"><b>Tinkercad</b><span>Simulação de circuitos, prototipagem 3D e Arduino on-line.</span></a>
+          <a href="https://www.notion.com/" target="_blank" rel="noopener noreferrer"><b>Notion</b><span>Organização de notas, bases de conhecimento e planejamento.</span></a>
+          <a href="https://trello.com/" target="_blank" rel="noopener noreferrer"><b>Trello</b><span>Gestão visual de tarefas com quadros Kanban.</span></a>
+          <a href="https://www.microsoft.com/pt-br/microsoft-365/project/project-management-software" target="_blank" rel="noopener noreferrer"><b>Microsoft Project</b><span>Planejamento, cronogramas e gestão de projetos.</span></a>
+          <a href="https://www.projectlibre.com/" target="_blank" rel="noopener noreferrer"><b>ProjectLibre</b><span>Alternativa aberta para cronogramas e gestão de projetos.</span></a>
+          <a href="https://www.bizagi.com/en/platform/modeler" target="_blank" rel="noopener noreferrer"><b>Bizagi Modeler</b><span>Modelagem de processos de negócio em BPMN.</span></a>
+          <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer"><b>Python.org</b><span>Página oficial da linguagem Python.</span></a>
+          <a href="https://www.open-std.org/jtc1/sc22/wg14/" target="_blank" rel="noopener noreferrer"><b>ISO C / WG14</b><span>Grupo oficial de padronização da linguagem C.</span></a>
+          <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer"><b>Arduino IDE</b><span>Ambiente oficial para desenvolvimento de sketches Arduino.</span></a>
+          <a href="https://www.microchip.com/en-us/tools-resources/develop/microchip-studio" target="_blank" rel="noopener noreferrer"><b>Microchip Studio</b><span>Ambiente de desenvolvimento para microcontroladores AVR e ATmega.</span></a>
+          <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><b>Visual Studio Code</b><span>Editor para C, C++, Python e desenvolvimento web.</span></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>Hospedagem, versionamento e compartilhamento de projetos.</span></a>
+        </div>
+      </section>
+
+      <section class="pg-sec" id="contato" style="border-top: 1px solid var(--line)">
+        <div style="display: grid; gap: 4px"><span class="pc-eyebrow">Fale comigo</span><h2 class="pg-h2">Sugestões e contato</h2></div>
+        <p style="margin: 0; max-width: var(--measure)">Para sugestões, correções ou informações sobre os materiais publicados, use o formulário do site ou o LinkedIn.</p>
+        <div class="pc-row">
+          <a class="pc-btn pc-btn--primary" href="/contato/">Enviar mensagem pelo site</a>
+          <a class="pc-btn" href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">Contato pelo LinkedIn</a>
+        </div>
+        <p class="pc-help" style="margin: 0">Pelo site, a resposta segue para o e-mail que você informar; nenhum endereço de e-mail fica exposto nesta página.</p>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <!-- ==================== DISCIPLINAS ==================== -->
-  <section class="section" id="disciplinas">
-    <div class="container">
-      <div class="section-header">
-        <h2>Disciplinas</h2>
-      </div>
-
-      <!-- Ministradas atualmente -->
-      <h3 class="subsection-title">// ministradas atualmente</h3>
-      <div class="disciplinas-grid">
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="4" y="4" width="12" height="12" rx="2" stroke="#00c2ff" stroke-width="1.5"/>
-            <rect x="20" y="4" width="12" height="12" rx="2" stroke="#00c2ff" stroke-width="1.5"/>
-            <rect x="4" y="20" width="12" height="12" rx="2" stroke="#00c2ff" stroke-width="1.5"/>
-            <rect x="20" y="20" width="12" height="12" rx="2" stroke="#7c3aed" stroke-width="1.5"/>
-            <line x1="16" y1="10" x2="20" y2="10" stroke="#00c2ff" stroke-width="1.5"/>
-            <line x1="10" y1="16" x2="10" y2="20" stroke="#00c2ff" stroke-width="1.5"/>
-          </svg>
-          <h3>Arquitetura de Computadores</h3>
-          <p>Organização interna de processadores, memória, barramentos e sistemas embarcados com ATmega2560.</p>
-          <a class="card-link" href="arq.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <polyline points="2,22 8,22 8,14 14,14 14,26 20,26 20,10 26,10 26,22 34,22" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <h3>Sistemas Digitais</h3>
-          <p>Lógica combinacional e sequencial, circuitos integrados, flip-flops, máquinas de estado e FPGA.</p>
-          <a class="card-link" href="sisdig.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <polygon points="18,4 33,30 3,30" fill="none" stroke="#00c2ff" stroke-width="1.5"/>
-            <rect x="10" y="14" width="7" height="2.5" rx="1" fill="#00c2ff" opacity=".6"/>
-            <rect x="14" y="18" width="10" height="2.5" rx="1" fill="#7c3aed" opacity=".6"/>
-            <rect x="19" y="22" width="6" height="2.5" rx="1" fill="#10b981" opacity=".6"/>
-          </svg>
-          <h3>Gestão de Projetos</h3>
-          <p>Escopo, tempo, custos, riscos, EAP, cronogramas, indicadores, liderança e métodos ágeis.</p>
-          <a class="card-link" href="gestao_projetos.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <line x1="6" y1="30" x2="30" y2="6" stroke="#00c2ff" stroke-width="1.5"/>
-            <line x1="6" y1="24" x2="30" y2="24" stroke="#7c3aed" stroke-width="1.5"/>
-            <line x1="12" y1="30" x2="12" y2="6" stroke="#7c3aed" stroke-width="1.5"/>
-            <polygon points="12,24 24,12 30,24" fill="rgba(0,194,255,.08)" stroke="#00c2ff" stroke-width="1.2"/>
-          </svg>
-          <h3>Programação Linear</h3>
-          <p>Modelagem matemática, função objetivo, restrições, método gráfico, simplex e aplicações em engenharia.</p>
-          <a class="card-link" href="progLinear.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <line x1="6" y1="30" x2="32" y2="30" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="6" y1="30" x2="6" y2="4" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="6" y1="30" x2="26" y2="10" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round"/>
-            <polyline points="19,10 26,10 26,17" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="26" y1="10" x2="26" y2="30" stroke="#00c2ff" stroke-width="1" stroke-dasharray="2 2" opacity=".6"/>
-          </svg>
-          <h3>Geometria Analítica e Álgebra Linear</h3>
-          <p>Vetores, retas e planos, matrizes, sistemas lineares, espaços vetoriais, transformações lineares e autovalores.</p>
-          <a class="card-link" href="gaal.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="4" y="8" width="28" height="20" rx="3" stroke="#00c2ff" stroke-width="1.5"/>
-            <polyline points="10,14 14,18 10,22" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="17" y1="22" x2="26" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <h3>Aspectos Regulatórios de Telecomunicações</h3>
-          <p>Marco regulatório, Anatel, espectro de radiofrequência e legislação do setor.</p>
-          <a class="card-link" href="aspectosregulatorios.html">Ver disciplina →</a>
-        </div>
-
-        <div class="card">
-          <span class="card-rev">Rev 2026.2</span>
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="2" y="13" width="9" height="10" rx="2" stroke="#00c2ff" stroke-width="1.5"/>
-            <rect x="25" y="13" width="9" height="10" rx="2" stroke="#00c2ff" stroke-width="1.5"/>
-            <polygon points="18,12 23,18 18,24 13,18" fill="rgba(124,58,237,.12)" stroke="#7c3aed" stroke-width="1.5"/>
-            <line x1="11" y1="18" x2="13" y2="18" stroke="#00c2ff" stroke-width="1.5"/>
-            <line x1="23" y1="18" x2="25" y2="18" stroke="#00c2ff" stroke-width="1.5"/>
-          </svg>
-          <h3>Gestão de Processos</h3>
-          <p>Identificação, modelagem, descoberta, análise e melhoria de processos de negócios.</p>
-          <a class="card-link" href="gestao_processos.html">Ver disciplina →</a>
-        </div>
-
-      </div>
-
-      <!-- Já ministradas -->
-      <h3 class="subsection-title">// disciplinas já ministradas</h3>
-      <div class="disciplinas-grid">
-
-        <div class="card historico">
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="4" y="8" width="28" height="20" rx="3" stroke="#00c2ff" stroke-width="1.5"/>
-            <polyline points="10,14 14,18 10,22" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="17" y1="22" x2="26" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <h3>Eletrônica e Design de Circuitos</h3>
-          <p>Componentes passivos e ativos, amplificadores operacionais, filtros e projetos de circuitos analógicos.</p>
-        </div>
-
-        <div class="card historico">
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="4" y="8" width="28" height="20" rx="3" stroke="#00c2ff" stroke-width="1.5"/>
-            <polyline points="10,14 14,18 10,22" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="17" y1="22" x2="26" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <h3>Linguagens Formais e Compiladores</h3>
-          <p>Gramáticas, autômatos, análise léxica e sintática, e construção de compiladores em C/C++.</p>
-        </div>
-
-        <div class="card historico">
-          <svg class="card-icon" viewBox="0 0 36 36" fill="none">
-            <rect x="4" y="8" width="28" height="20" rx="3" stroke="#00c2ff" stroke-width="1.5"/>
-            <polyline points="10,14 14,18 10,22" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="17" y1="22" x2="26" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <h3>Sistemas de Comunicações Móveis</h3>
-          <p>Propagação de sinais, modulação, redes celulares e simulação com Python.</p>
-        </div>
-
-      </div>
+  <footer class="pc-footer">
+    <div class="pc-footer__in">
+      <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+      <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/professor/" rel="nofollow">Área do professor</a></li></ul></div>
     </div>
-  </section>
-
-  <!-- ==================== LINGUAGENS ==================== -->
-  <section class="section" id="programacao">
-    <div class="container">
-      <div class="section-header">
-        <h2>Notas sobre Linguagens</h2>
-      </div>
-      <p class="section-note">Notas em markdown. Em construção e atualização.</p>
-
-      <div class="prog-grid">
-        <div class="prog-card">
-          <h3>Linguagem Python</h3>
-          <p>Sintaxe, estruturas de dados, funções e aplicações em simulação e automação.</p>
-          <a class="card-link" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progPython_aulas.md" target="_blank" rel="noopener noreferrer">Ver notas →</a>
-        </div>
-        <div class="prog-card">
-          <h3>Linguagem C</h3>
-          <p>Ponteiros, alocação de memória, structs e programação de baixo nível.</p>
-          <a class="card-link" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progC_aulas.md" target="_blank" rel="noopener noreferrer">Ver notas →</a>
-        </div>
-        <div class="prog-card">
-          <h3>Linguagem Arduíno</h3>
-          <p>Linguagem do Arduino, sketch, bibliotecas e integração com sensores e atuadores.</p>
-          <a class="card-link" href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/progArduino_aulas.md" target="_blank" rel="noopener noreferrer">Ver notas →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== MATERIAL DE APOIO ==================== -->
-  <section class="section" id="apoio">
-    <div class="container">
-      <div class="section-header">
-        <h2>Material de Apoio</h2>
-      </div>
-
-      <!-- Documentação técnica -->
-      <h3 class="subsection-title">// documentação técnica</h3>
-      <div class="apoio-grid">
-        <a class="apoio-item" href="https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Datasheet ATmega2560</h4><p>Manual completo do microcontrolador — Microchip/Atmel.</p></div>
-        </a>
-        <a class="apoio-item" href="https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>AVR Instruction Set Manual</h4><p>Referência completa do conjunto de instruções AVR.</p></div>
-        </a>
-      </div>
-
-      <!-- Ferramentas, linguagens e plataformas -->
-      <h3 class="subsection-title">// ferramentas, linguagens &amp; plataformas</h3>
-      <div class="apoio-grid">
-        <a class="apoio-item" href="https://easyeda.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>EasyEDA</h4><p>Projeto de circuitos eletrônicos, esquemáticos e placas de circuito impresso.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Tinkercad</h4><p>Simulação de circuitos, prototipagem 3D e Arduino on-line.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.notion.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Notion</h4><p>Organização de notas, bases de conhecimento e planejamento.</p></div>
-        </a>
-        <a class="apoio-item" href="https://trello.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Trello</h4><p>Gestão visual de tarefas com quadros Kanban.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.microsoft.com/pt-br/microsoft-365/project/project-management-software" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Microsoft Project</h4><p>Planejamento, cronogramas e gestão de projetos.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.projectlibre.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>ProjectLibre</h4><p>Alternativa aberta para cronogramas e gestão de projetos.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.bizagi.com/en/platform/modeler" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Bizagi Modeler</h4><p>Modelagem de processos de negócio em BPMN.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.python.org/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Python.org</h4><p>Página oficial da linguagem Python.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.open-std.org/jtc1/sc22/wg14/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>ISO C / WG14</h4><p>Grupo oficial de padronização da linguagem C.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Arduino IDE</h4><p>Ambiente oficial para desenvolvimento de sketches Arduino.</p></div>
-        </a>
-        <a class="apoio-item" href="https://www.microchip.com/en-us/tools-resources/develop/microchip-studio" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Microchip Studio</h4><p>Ambiente de desenvolvimento para microcontroladores AVR e ATmega.</p></div>
-        </a>
-        <a class="apoio-item" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>Visual Studio Code</h4><p>Editor para C, C++, Python e desenvolvimento web.</p></div>
-        </a>
-        <a class="apoio-item" href="https://github.com/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#00c2ff" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <div><h4>GitHub</h4><p>Hospedagem, versionamento e compartilhamento de projetos.</p></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CONTATO ==================== -->
-  <section class="footer-contact" id="contato">
-    <div class="container contact-panel">
-      <div class="section-header">
-        <h2>Sugestões e contato</h2>
-      </div>
-      <p class="section-note">
-        Para sugestões, correções ou informações relacionadas aos materiais publicados,
-        utilize o formulário do site ou o canal de contato disponível no LinkedIn.
-      </p>
-      <div class="contact-actions">
-        <a class="primary-button" href="/contato/">Enviar mensagem pelo site</a>
-        <a class="primary-button" href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">Entrar em contato pelo LinkedIn</a>
-      </div>
-      <p class="form-help">Pelo site, a resposta segue para o e-mail que você informar; nenhum endereço de e-mail fica exposto nesta página.</p>
-    </div>
-  </section>
-
-  <!-- ==================== RODAPÉ ==================== -->
-  <footer>
-    <div class="container footer-meta">
-      <p>© 2026 · Prof. Clayton J A Silva</p>
-      <p><a href="/professor/" rel="nofollow">área do professor</a></p>
-    </div>
+    <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
   </footer>
 
   <script>
-  // Aluno logado (marcador do login): mostra "sair" no menu.
+  // Aluno logado (marcador do login): mostra "Sair" no menu.
   (() => {
     if (!/(?:^|;\s*)aluno=1/.test(document.cookie)) return;
-    const li = document.getElementById('nav-sair');
-    li.style.display = '';
-    li.querySelector('a').addEventListener('click', async e => {
+    const a = document.getElementById('nav-sair');
+    a.hidden = false;
+    a.addEventListener('click', async e => {
       e.preventDefault();
       try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (_) {}
       document.cookie = 'aluno=; Max-Age=0; path=/; Secure';
@@ -685,6 +151,5 @@
     });
   })();
   </script>
-
 </body>
 </html>
