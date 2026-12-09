@@ -592,8 +592,12 @@ $('#nf-salvar').onclick = async () => {
   if (!r.ok || (j.erros && j.erros.length)) { msg.className = 'msg erro'; msg.textContent = j.erro || (j.erros || []).join('\n') || 'Não foi possível salvar.'; btn.disabled = false; return; }
   msg.className = 'msg ok'; msg.textContent = `Formulário ${previa.disciplina} nº ${previa.ordem} ${j.novos ? 'incluído' : 'substituído'}. Ele aparece na lista acima, ainda sem liberação.`;
   const alvo = previa; previa = null; $('#nf-texto').value = ''; $('#nf-previa').innerHTML = '';
-  await carregarLista();
-  const novo = formularios.find(x => x.codigo === alvo.disciplina && x.ordem === alvo.ordem);
+  let novo = null;
+  for (let i = 0; i < 3 && !novo; i++) {
+    if (i) await espera(2000);
+    await carregarLista();
+    novo = formularios.find(x => x.codigo === alvo.disciplina && x.ordem === alvo.ordem);
+  }
   if (novo) abrir(novo.id);
 };
 $('#f-modelo').onclick = () => baixarTexto(`${atual.codigo}-formulario-${atual.ordem}.txt`, escreverModelo(atual));
