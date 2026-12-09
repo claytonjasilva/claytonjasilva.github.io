@@ -2,6 +2,7 @@
 <!-- Só páginas públicas: as páginas de disciplina exigem login de aluno e ficam fora do índice dos buscadores. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.professorclaytonsilva.com.br/</loc></url>
+  <url><loc>https://www.professorclaytonsilva.com.br/sobre/</loc></url>
   <url><loc>https://www.professorclaytonsilva.com.br/contato/</loc></url>
   <url><loc>https://www.professorclaytonsilva.com.br/calendario-academico.html</loc></url>
   <url><loc>https://www.professorclaytonsilva.com.br/calendario-academico-espm.html</loc></url>
