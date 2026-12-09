@@ -2,28 +2,19 @@
 Data de criação: 02/12/2026 | Versão: 2.0 | Copyright: Prof. Clayton J A Silva -->
 <!DOCTYPE html>
 
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema-padrao="dark">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Geometria Analítica e Álgebra Linear para Computação — Prof. Clayton J A Silva</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
 
-:root {
-  --bg:        #0a0e17;
-  --surface:   #111827;
-  --border:    #1e2d40;
-  --accent:    #00c2ff;
-  --accent2:   #7c3aed;
-  --text:      #e2e8f0;
-  --muted:     #64748b;
-  --tag-bg:    #0f172a;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-sans: 'IBM Plex Sans', sans-serif;
-}
+:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -40,7 +31,7 @@ a:hover { text-decoration: underline; }
 
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(10,14,23,0.88);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 1rem 0;
@@ -72,7 +63,7 @@ h1 strong { font-weight: 600; color: var(--accent); }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tag {
   font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
-  background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
+  background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
   border-radius: 4px; padding: 0.25rem 0.6rem;
 }
 
@@ -110,10 +101,10 @@ h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.9rem; color: var(--t
   transition: background 0.2s;
   min-height: 120px;
 }
-.content-card:hover { background: #161f2e; }
+.content-card:hover { background: var(--sunken); }
 .content-num {
   font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
-  background: rgba(0,194,255,0.08); border: 1px solid rgba(0,194,255,0.2);
+  background: color-mix(in srgb, var(--link) 8%, transparent); border: 1px solid color-mix(in srgb, var(--link) 20%, transparent);
   border-radius: 3px; padding: 0.2rem 0.5rem; white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem;
 }
 .content-card a { font-size: 0.9rem; color: var(--text); font-weight: 600; line-height: 1.35; }
@@ -128,7 +119,7 @@ h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.9rem; color: var(--t
   padding:1.1rem 1.2rem; position:relative; overflow:hidden; transition:border-color .2s, background .2s;
 }
 .lab-index-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-.lab-index-card:hover{border-color:var(--accent);background:#161f2e;}
+.lab-index-card:hover{border-color:var(--accent);background:var(--sunken);}
 .lab-index-card .lab-num{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2);display:block;margin-bottom:.45rem;}
 .lab-index-card a{font-size:.9rem;color:var(--text);font-weight:600;}
 .lab-index-card a:hover{color:var(--accent);text-decoration:none;}
@@ -141,19 +132,19 @@ h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.9rem; color: var(--t
   position: relative; overflow: hidden;
 }
 .aval-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
-.aval-card.ap::before { background: linear-gradient(90deg, var(--accent), rgba(0,194,255,0.3)); }
-.aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), rgba(124,58,237,0.3)); }
+.aval-card.ap::before { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--link) 30%, transparent)); }
+.aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), color-mix(in srgb, var(--brand) 30%, transparent)); }
 .aval-badge {
   font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
   padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; width: fit-content;
 }
-.badge-ap { background: rgba(0,194,255,0.1); border: 1px solid rgba(0,194,255,0.25); color: var(--accent); }
-.badge-ac { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25); color: var(--accent2); }
+.badge-ap { background: color-mix(in srgb, var(--link) 10%, transparent); border: 1px solid color-mix(in srgb, var(--link) 25%, transparent); color: var(--accent); }
+.badge-ac { background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); color: var(--accent2); }
 .aval-card h3 { font-size: 0.95rem; font-weight: 600; margin: 0; }
 .aval-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
 .aval-list li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.5rem; }
 .aval-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
-.aval-list li.indisponivel { color: #475569; font-style: italic; }
+.aval-list li.indisponivel { color: var(--ink-subtle); font-style: italic; }
 
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.6rem; }
 .ds-item {
@@ -188,13 +179,13 @@ footer p { font-size: 0.82rem; color: var(--muted); font-family: var(--font-mono
 .agenda-wrap thead th { padding:.75rem 1rem; text-align:left; font-family:var(--font-mono); font-size:.72rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; font-weight:400; }
 .agenda-wrap tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
 .agenda-wrap tbody tr:last-child { border-bottom:none; }
-.agenda-wrap tbody tr:hover { background:rgba(255,255,255,.02); }
+.agenda-wrap tbody tr:hover { background:color-mix(in srgb, var(--ink) 2%, transparent); }
 .agenda-wrap tbody td { padding:.75rem 1rem; color:var(--muted); }
 .agenda-wrap tbody td:first-child { font-family:var(--font-mono); font-size:.78rem; white-space:nowrap; }
 .agenda-wrap tbody td:last-child { color:var(--text); }
-.row-ap { background:rgba(0,194,255,.04); }
+.row-ap { background:color-mix(in srgb, var(--link) 4%, transparent); }
 .row-ap td { color:var(--accent)!important; font-weight:600; }
-.row-as { background:rgba(124,58,237,.06); }
+.row-as { background:color-mix(in srgb, var(--brand) 6%, transparent); }
 .row-as td { color:var(--accent2)!important; font-weight:600; }
 
 /* ── AJUSTES DE HIERARQUIA VISUAL ── */
@@ -283,29 +274,30 @@ nav .container{
 
 .support-stack{display:flex;flex-direction:column;gap:.85rem}
 .support-group{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.support-group[open]{border-color:rgba(0,194,255,.45)}
+.support-group[open]{border-color:color-mix(in srgb, var(--link) 45%, transparent)}
 .support-group summary{list-style:none;cursor:pointer;padding:1rem 1.15rem;font-family:var(--font-mono);font-size:.82rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--tag-bg)}
 .support-group summary::-webkit-details-marker{display:none}
 .support-group summary::after{content:'+';color:var(--accent);font-size:1.1rem}
 .support-group[open] summary::after{content:'−'}
 .support-content{padding:1rem 1.15rem 1.15rem;display:grid;gap:.7rem}
 .support-link{display:block;background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.85rem 1rem;transition:.2s}
-.support-link:hover{border-color:var(--accent);background:#161f2e;text-decoration:none}
+.support-link:hover{border-color:var(--accent);background:var(--sunken);text-decoration:none}
 .support-link strong{display:block;color:var(--text);font-size:.88rem;margin-bottom:.25rem}
 .support-link span{display:block;color:var(--muted);font-size:.78rem;line-height:1.45}
 .row-block-start{border-top:2px solid var(--accent2)!important}
-.row-review{background:rgba(124,58,237,.035)}
-.row-review td{color:#c4b5fd!important}
+.row-review{background:color-mix(in srgb, var(--brand) 3.5%, transparent)}
+.row-review td{color:var(--brand)!important}
 
 /* Materiais futuros: caminhos reservados, sem links quebrados. */
-.pending{font-weight:600;color:var(--text);font-size:.9rem}.hero .container{position:relative}.section{scroll-margin-top:120px} .calendar-note,.section-intro,.content-card p,.lab-index-card p,.support-link span,.aval-list li{color:#a1afc3} @media(max-width:600px){.container{padding:0 1rem}.content-grid,.aval-grid,.lab-index-grid,.ds-grid{grid-template-columns:minmax(0,1fr)}nav .nav-links{gap:.5rem 1rem}nav{position:static}.section{scroll-margin-top:0}.content-card{min-height:0}.agenda-wrap table{min-width:420px}}
+.pending{font-weight:600;color:var(--text);font-size:.9rem}.hero .container{position:relative}.section{scroll-margin-top:120px} .calendar-note,.section-intro,.content-card p,.lab-index-card p,.support-link span,.aval-list li{color:var(--ink-muted)} @media(max-width:600px){.container{padding:0 1rem}.content-grid,.aval-grid,.lab-index-grid,.ds-grid{grid-template-columns:minmax(0,1fr)}nav .nav-links{gap:.5rem 1rem}nav{position:static}.section{scroll-margin-top:0}.content-card{min-height:0}.agenda-wrap table{min-width:420px}}
+svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
 </style>
 </head>
 <body>
 <nav>
 <div class="container">
-<span class="nav-brand">claytonjasilva.github.io</span>
-<ul class="nav-links"><li><a href="#agenda">agenda</a></li><li><a href="#grid">grid</a></li><li><a href="#conteudo">conteúdo</a></li><li><a href="#apoio">vídeos e textos</a></li><li><a href="#praticas">práticas</a></li><li><a href="#avaliacoes">avaliações</a></li><li><a href="#complementares">ferramentas complementares</a></li><li><a href="index.html">← home</a></li></ul>
+<a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
+<ul class="nav-links"><li><a href="#agenda">agenda</a></li><li><a href="#grid">grid</a></li><li><a href="#conteudo">conteúdo</a></li><li><a href="#apoio">vídeos e textos</a></li><li><a href="#praticas">práticas</a></li><li><a href="#avaliacoes">avaliações</a></li><li><a href="#complementares">ferramentas complementares</a></li><li><a href="index.html">← home</a></li></ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
 </div>
 </nav>
 <section class="hero">

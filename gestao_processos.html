@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema-padrao="dark">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -9,14 +9,11 @@
   </title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-   :root {
-  --bg:#0a0e17; --surface:#111827; --border:#1e2d40; --accent:#00c2ff;
-  --accent2:#7c3aed; --green:#10b981; --text:#e2e8f0; --muted:#64748b;
-  --tag-bg:#0f172a; --font-mono:'IBM Plex Mono',monospace;
-  --font-sans:'IBM Plex Sans',sans-serif;
-}
+   :root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
@@ -24,7 +21,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
 
-nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
+nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb, var(--page) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
 nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
 .nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
 .nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
@@ -51,10 +48,10 @@ h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing
 .agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
 .agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
 .agenda-wrap td:last-child{color:var(--text)}
-.row-eval{background:rgba(0,194,255,.05)}
+.row-eval{background:color-mix(in srgb, var(--link) 5%, transparent)}
 .row-eval td{color:var(--accent)!important;font-weight:600}
-.row-review{background:rgba(124,58,237,.05)}
-.row-holiday{background:rgba(16,185,129,.06)}
+.row-review{background:color-mix(in srgb, var(--brand) 5%, transparent)}
+.row-holiday{background:color-mix(in srgb, var(--success) 6%, transparent)}
 .row-holiday td{color:var(--green)!important;font-weight:600}
 
 .card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
@@ -64,8 +61,8 @@ h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing
 
 .content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
-.content-card:hover{background:#161f2e}
-.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
+.content-card:hover{background:var(--sunken)}
+.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:color-mix(in srgb, var(--link) 8%, transparent);border:1px solid color-mix(in srgb, var(--link) 20%, transparent);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
 .content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
 .content-card a:hover{color:var(--accent);text-decoration:none}
 .content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
@@ -90,9 +87,9 @@ h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing
 
 .aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
 .aval-formula span{color:var(--accent)}
-.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:color-mix(in srgb, var(--success) 8%, transparent);border:1px solid color-mix(in srgb, var(--success) 30%, transparent);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
 .exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.exercise-card{background:var(--surface);border:1px solid rgba(0,194,255,.35);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,194,255,.08),0 8px 24px rgba(0,194,255,.06)}
+.exercise-card{background:var(--surface);border:1px solid color-mix(in srgb, var(--link) 35%, transparent);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb, var(--link) 8%, transparent),0 8px 24px color-mix(in srgb, var(--link) 6%, transparent)}
 .exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
 .exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
@@ -119,14 +116,13 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
 .support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
 @media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
-  </style>
+  svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
+</style>
 </head>
 <body>
 <nav>
 <div class="container">
-<a class="nav-brand" href="index.html">
-     claytonjasilva.github.io
-    </a>
+<a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
 <ul class="nav-links">
 <li>
 <a href="#agenda">
@@ -168,7 +164,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
        ← home
       </a>
 </li>
-</ul>
+</ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
 </div>
 </nav>
 <header class="hero">
