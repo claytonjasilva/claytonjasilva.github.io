@@ -3,7 +3,7 @@
 // Sem o marcador de sessão do aluno, leva para a tela de login e volta depois para esta página.
 // Observação: é uma trava de navegação; o conteúdo continua público no repositório do GitHub.
 (function () {
-  if (/^\/(professor|contato)\//.test(location.pathname)) return;   // painel (login Microsoft) e contato são públicos
+  if (/^\/(professor|contato|sobre)\//.test(location.pathname)) return;   // painel (login Microsoft), contato e trajetória são públicos
   if (/(?:^|;\s*)aluno=1(?:;|$)/.test(document.cookie)) return;
   var aqui = location.pathname + location.search + location.hash;
   location.replace('/aluno/entrar.html?volta=' + encodeURIComponent(aqui));

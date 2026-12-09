@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Área do aluno — Prof. Clayton J A Silva</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--accent2:#7c3aed;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--text:var(--ink);--muted:var(--ink-muted);--erro:var(--danger);--ok:var(--success);--aviso:var(--warning);--mono:var(--font-mono);--sans:var(--font-sans)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent);text-decoration:none}
@@ -23,18 +25,18 @@ label{display:block;font-size:.85rem;color:var(--muted);margin:1rem 0 .35rem}
 input,select{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:var(--sans)}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .dica{font-size:.78rem;color:var(--muted);margin-top:.35rem}
-button.principal{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:#03121b;font-weight:600;font-size:1rem;cursor:pointer}
+button.principal{width:100%;margin-top:1.6rem;padding:.8rem;border:none;border-radius:8px;background:var(--accent);color:var(--on-brand);font-weight:600;font-size:1rem;cursor:pointer}
 button.principal:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:1rem;font-size:.9rem;min-height:1.2rem}
 .msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
 form[hidden]{display:none}
-.aviso-trava{background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.35);color:var(--text);border-radius:8px;padding:.7rem .9rem;font-size:.85rem;margin:-.4rem 0 1.2rem}
+.aviso-trava{background:var(--brand-soft);border:1px solid var(--brand);color:var(--text);border-radius:8px;padding:.7rem .9rem;font-size:.85rem;margin:-.4rem 0 1.2rem}
 .aviso-trava[hidden]{display:none}
 footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
 </style>
 </head>
 <body>
-<header><a href="/">← Prof. Clayton J A Silva</a></header>
+<header class="pc-app"><a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a></header>
 <main>
   <div class="card">
     <h1>Área do aluno</h1>
