@@ -282,7 +282,9 @@ rotaProf('profFormulariosImportar', ['POST'], 'prof/formularios/importar', async
 SET XACT_ABORT ON; BEGIN TRAN;
 DECLARE @id INT;
 SELECT @id = id FROM dbo.formulario WITH (UPDLOCK, HOLDLOCK) WHERE disciplina_id = @d AND ordem = @o;
-IF @id IS NULL BEGIN
+IF @id IS NOT NULL AND EXISTS (SELECT 1 FROM dbo.formulario_turma WHERE formulario_id = @id) BEGIN
+  SELECT @id AS id, -1 AS novo;              -- liberado para alguma turma: não substitui
+END ELSE IF @id IS NULL BEGIN
   INSERT INTO dbo.formulario (disciplina_id, ordem, titulo, descricao, itens, gabarito, origem) VALUES (@d, @o, @ti, @de, @it, @g, @or);
   SELECT SCOPE_IDENTITY() AS id, 1 AS novo;
 END ELSE BEGIN
@@ -292,6 +294,7 @@ END ELSE BEGIN
 END
 COMMIT;`);
       const { id, novo } = r.recordset[0];
+      if (novo === -1) throw new Error('já existe um formulário com este número liberado para turma(s); cancele a liberação ou use outro número');
       if (novo) res.novos++; else { res.atualizados++; res.recorrigidas += await recorrigirTudo(pool, Number(id), itens, gabarito); }
     } catch (e) {
       res.erros.push(`Formulário ${n + 1} (${rot}): ${e.message}`);
@@ -358,6 +361,24 @@ rotaProf('profFormularioCancelar', ['POST'], 'prof/formularios/{id:int}/cancelar
 IF EXISTS (SELECT 1 FROM dbo.resposta_formulario WHERE formulario_id = @f AND turma_id = @t) SELECT 0 AS ok;
 ELSE BEGIN DELETE FROM dbo.formulario_turma WHERE formulario_id = @f AND turma_id = @t; SELECT 1 AS ok; END`);
   if (!r.recordset[0].ok) return resposta(400, { erro: 'Já há respostas nesta turma; use “Encerrar”.' });
+  return resposta(200, { ok: true });
+});
+
+// POST /api/prof/formularios/{id}/excluir — só se não estiver liberado para nenhuma turma.
+// Respondido = a liberação não pode ser cancelada; fica protegido enquanto a turma existir.
+rotaProf('profFormularioExcluir', ['POST'], 'prof/formularios/{id:int}/excluir', async (request) => {
+  const id = Number(request.params.id);
+  const pool = await getPool();
+  const r = await pool.request().input('f', sql.Int, id).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+IF NOT EXISTS (SELECT 1 FROM dbo.formulario WITH (UPDLOCK, HOLDLOCK) WHERE id = @f) SELECT 'nao_existe' AS r;
+ELSE IF EXISTS (SELECT 1 FROM dbo.formulario_turma WHERE formulario_id = @f)
+     OR EXISTS (SELECT 1 FROM dbo.resposta_formulario WHERE formulario_id = @f) SELECT 'liberado' AS r;
+ELSE BEGIN DELETE FROM dbo.formulario WHERE id = @f; SELECT 'ok' AS r; END
+COMMIT;`);
+  const x = r.recordset[0].r;
+  if (x === 'nao_existe') return resposta(404, { erro: 'Formulário não encontrado.' });
+  if (x === 'liberado') return resposta(409, { erro: 'O formulário está liberado para turma(s). Cancele a liberação antes; se já houver respostas, ele só pode ser excluído depois que a turma for excluída.' });
   return resposta(200, { ok: true });
 });
 
