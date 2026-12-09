@@ -501,7 +501,7 @@ function escreverModelo(f) {
   f.itens.forEach((q, i) => {
     L.push('');
     if (q.tipo === 8) { L.push(`## ${q.enunciado.replace(/\n/g, ' ')}`); if (q.ajuda) L.push(protegerLinhas(q.ajuda)); return; }
-    if (q.tipo === 11) { if (q.img) L.push(`[figura: ${q.img}]${q.enunciado ? ' ' + q.enunciado.replace(/\n/g, ' ') : ''}`); else if (q.enunciado) L.push(`## ${q.enunciado}`); return; }
+    if (q.tipo === 11) { const leg = [q.enunciado, q.ajuda].filter(Boolean).join(' — ').replace(/\n/g, ' '); if (q.img) L.push(`[figura: ${q.img}]${leg ? ' ' + leg : ''}`); else if (leg) L.push(`## ${leg}`); return; }
     const marcas = !q.alt ? '(discursiva) ' : (q.multipla ? '(várias) ' : '') + (gab.has(i) ? '' : '(sem nota) ');
     const [prim, ...resto] = protegerLinhas(q.enunciado).split('\n');
     L.push(`${++n}. ${marcas}${prim.replace(/^\\/, '')}`);
