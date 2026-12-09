@@ -1,0 +1,9 @@
+/* Moldura das páginas de disciplina e capítulos (inserida no deploy, sem alterar os arquivos).
+   Mapeia as variáveis antigas das páginas para os tokens da identidade visual v1. */
+:root[data-theme] {
+  --bg: var(--page); --surface2: var(--sunken); --border: var(--line); --tag-bg: var(--sunken);
+  --accent: var(--link); --accent2: var(--brand); --green: var(--success);
+  --text: var(--ink); --muted: var(--ink-muted);
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
