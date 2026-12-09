@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Formulários e notas — Painel do professor</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--aviso:#fbbf24;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.85rem;gap:1rem}
+header a{color:var(--muted)}
+main{max-width:1150px;margin:0 auto;padding:2rem}
+h1{font-size:1.5rem;font-weight:600;margin-bottom:.3rem}
+h2{font-size:1.1rem;font-weight:600;margin:2rem 0 .8rem}
+h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--border);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right}
+tr.sel td{background:rgba(0,194,255,.07)}
+button,.btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.35rem .7rem;cursor:pointer;font-family:var(--sans);font-size:.83rem;display:inline-block}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.principal{background:var(--accent);border-color:var(--accent);color:#03121b;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+input,select,textarea{width:100%;padding:.5rem .6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.9rem;font-family:var(--sans)}
+input[type=checkbox],input[type=radio]{width:auto}
+textarea{font-family:var(--mono);font-size:.82rem;min-height:120px}
+.msg{margin-top:.8rem;font-size:.88rem;min-height:1.1rem;white-space:pre-line}
+.msg.erro{color:var(--erro)} .msg.ok{color:var(--ok)}
+.tag{font-family:var(--mono);font-size:.7rem;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.tag.aberto{color:var(--ok);border-color:rgba(52,211,153,.4)} .tag.agendado{color:var(--aviso);border-color:rgba(251,191,36,.4)} .tag.encerrado{color:var(--muted)}
+.acoes{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.linha{display:flex;gap:.8rem;align-items:flex-end;flex-wrap:wrap;margin-top:1rem}
+.linha>div{min-width:180px}
+.dica{color:var(--muted);font-size:.8rem;margin-top:.4rem}
+.rolar{overflow-x:auto}
+[hidden]{display:none!important}
+.q{border-top:1px solid var(--border);padding:1rem 0}
+.q:first-child{border-top:none}
+.q .en{white-space:pre-wrap;font-size:.93rem;line-height:1.5}
+.q .aj{white-space:pre-wrap;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.q img{max-width:100%;background:#fff;border-radius:6px;margin:.6rem 0;display:block}
+.q .alt{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .5rem;border-radius:6px;margin-top:.25rem;font-size:.9rem}
+.q .alt.certa{background:rgba(52,211,153,.12);outline:1px solid rgba(52,211,153,.45)}
+.q .alt span{white-space:pre-wrap}
+.q .num{font-family:var(--mono);color:var(--accent);font-size:.78rem;margin-bottom:.3rem}
+.secao{font-weight:600;font-size:1rem;color:var(--accent);white-space:pre-wrap}
+.disc{font-family:var(--mono);font-size:.78rem;color:var(--aviso)}
+.resp{border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;margin-top:.6rem;font-size:.88rem}
+.resp p{white-space:pre-wrap;margin-top:.3rem}
+.nota-final{font-weight:600}
+</style>
+</head>
+<body>
+<header><a href="/professor/">← Painel do professor</a><span id="quem"></span></header>
+<main>
+  <h1>Formulários e notas</h1>
+  <p class="sub" id="estado">Carregando…</p>
+
+  <section id="entrar" class="card" hidden>
+    <p style="margin-bottom:1rem">Acesso restrito ao professor.</p>
+    <a class="btn principal" style="background:var(--accent);color:#03121b;font-weight:600" href="/.auth/login/aad?post_login_redirect_uri=/professor/formularios.html">Entrar com conta Microsoft</a>
+  </section>
+
+  <section id="painel" hidden>
+    <h2 style="margin-top:0">Formulários</h2>
+    <div class="linha" style="margin:0 0 .8rem"><div><label for="filtro-disc">Disciplina</label><select id="filtro-disc"></select></div></div>
+    <div class="card rolar">
+      <table>
+        <thead><tr><th>Disciplina</th><th class="num">Nº</th><th>Título</th><th class="num">Objetivas</th><th class="num">Turmas abertas</th><th class="num">Encerradas</th><th class="num">Respostas</th><th></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+
+    <section id="detalhe" hidden>
+      <h2 id="f-titulo"></h2>
+      <div class="card rolar">
+        <h3>Liberação por turma</h3>
+        <table>
+          <thead><tr><th>Turma</th><th>Situação</th><th>Abre</th><th>Prazo</th><th class="num">Respostas</th><th class="num">Média</th><th></th></tr></thead>
+          <tbody id="f-turmas"></tbody>
+        </table>
+        <div class="linha">
+          <div><label for="lib-turma">Turma</label><select id="lib-turma"></select></div>
+          <div><label for="lib-abre">Abrir em (vazio = agora)</label><input id="lib-abre" type="datetime-local"></div>
+          <div><label for="lib-fecha">Prazo (opcional)</label><input id="lib-fecha" type="datetime-local"></div>
+          <div style="min-width:0"><button class="principal" id="lib-ok">Liberar</button></div>
+        </div>
+        <p class="dica">Com prazo, o formulário encerra sozinho. Sem prazo, fica aberto até você clicar em “Encerrar”. Ao encerrar, vale a última resposta de cada aluno e ele passa a ver a nota e o gabarito. “Reabrir” aceita novos envios até um novo encerramento.</p>
+        <p class="msg" id="lib-msg" role="status"></p>
+      </div>
+
+      <div class="card" id="respostas-card" style="margin-top:1rem" hidden>
+        <h3 id="resp-titulo"></h3>
+        <div id="respostas"></div>
+      </div>
+
+      <div class="card" style="margin-top:1rem">
+        <div class="acoes" style="justify-content:space-between;margin-bottom:.4rem">
+          <h3 style="margin:0">Questões e gabarito</h3>
+          <div class="acoes"><button id="g-editar">Editar gabarito</button><button class="principal" id="g-salvar" hidden>Salvar gabarito</button><button id="g-cancelar" hidden>Cancelar</button></div>
+        </div>
+        <p class="dica" id="f-info"></p>
+        <p class="msg" id="g-msg" role="status"></p>
+        <div id="questoes"></div>
+      </div>
+    </section>
+
+    <h2>Notas da turma</h2>
+    <div class="card">
+      <div class="linha" style="margin-top:0">
+        <div><label for="n-turma">Turma</label><select id="n-turma"></select></div>
+        <div style="min-width:0"><a class="btn" id="n-csv" href="#">Baixar notas (CSV)</a></div>
+      </div>
+      <p class="dica">Avaliação continuada (0 a 10) = 0,7 × [(índice de engajamento + média dos formulários) ÷ 2] ÷ 10 + 0,3 × teste em sala. A média considera os formulários já encerrados nesta turma (quem não respondeu fica com 0); enquanto nenhum foi encerrado, a parcela contínua usa só o índice. A nota só aparece com o teste lançado. Cada aluno vê apenas a própria nota, com o aviso de que o registro oficial é o do sistema acadêmico.</p>
+      <div class="rolar" style="margin-top:1rem"><table><thead id="n-cab"></thead><tbody id="n-corpo"></tbody></table></div>
+      <div style="margin-top:1.2rem">
+        <label for="t-linhas">Lançar nota do teste em sala — uma linha por aluno: matrícula; nota (0 a 10)</label>
+        <textarea id="t-linhas" placeholder="202701234;8,5&#10;202705678;7"></textarea>
+        <p class="dica">Aceita ponto e vírgula, tabulação (colunas copiadas da planilha) ou espaço. Lançar de novo substitui a nota; “matrícula;-” apaga.</p>
+        <div class="linha"><button class="principal" id="t-lancar">Lançar notas</button></div>
+        <p class="msg" id="t-msg" role="status"></p>
+      </div>
+    </div>
+
+    <h2>Importar formulários</h2>
+    <div class="card">
+      <label for="imp-json">Cole o conteúdo exportado (JSON)</label>
+      <textarea id="imp-json" style="min-height:90px" placeholder='{"formularios":[ … ]}'></textarea>
+      <p class="dica">O mesmo par disciplina + número substitui o formulário existente; respostas já enviadas são corrigidas de novo com o novo gabarito.</p>
+      <div class="linha"><button class="principal" id="imp-ok">Importar</button></div>
+      <p class="msg" id="imp-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function chamar(url, opcoes = {}) {
+  for (let i = 0; i < 5; i++) {
+    try { const r = await fetch(url, { cache: 'no-store', ...opcoes }); if (r.status < 500) return r; } catch (_) {}
+    $('#estado').textContent = 'Conectando ao servidor…';
+    await espera(5000);
+  }
+  return fetch(url, { cache: 'no-store', ...opcoes });
+}
+const postar = (url, dados) => chamar(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+const data = v => v ? new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+const letra = k => String.fromCharCode(65 + k);
+const num1 = v => v == null ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const num2 = v => v == null ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const NOME_SIT = { aberto: 'aberto', agendado: 'agendado', encerrado: 'encerrado', nao_liberado: 'não liberado' };
+
+let formularios = [], atual = null, editando = false, turmas = [];
+
+async function iniciar() {
+  const me = await (await fetch('/api/prof/me', { cache: 'no-store' })).json().catch(() => ({}));
+  if (me.logado) $('#quem').innerHTML = `${esc(me.usuario)} · <a href="/.auth/logout?post_logout_redirect_uri=/">Sair</a>`;
+  if (!me.professor) { $('#estado').textContent = ''; $('#entrar').hidden = false; return; }
+  $('#painel').hidden = false;
+  await Promise.all([carregarLista(), carregarTurmas()]);
+  const id = Number(new URLSearchParams(location.search).get('f'));
+  if (id) abrir(id);
+}
+
+async function carregarTurmas() {
+  const r = await chamar('/api/prof/turmas'); if (!r.ok) return;
+  turmas = (await r.json()).turmas;
+  const atualT = $('#n-turma').value;
+  $('#n-turma').innerHTML = turmas.map(t => `<option value="${t.id}">${esc(t.disciplina)} · ${esc(t.instituicao)} · ${esc(t.semestre)} · ${esc(t.nome)}</option>`).join('')
+    || '<option value="">Nenhuma turma cadastrada</option>';
+  if (atualT) $('#n-turma').value = atualT;
+  if ($('#n-turma').value) carregarNotas();
+}
+
+async function carregarLista() {
+  const r = await chamar('/api/prof/formularios');
+  if (!r.ok) { $('#estado').textContent = 'Serviço indisponível. Tente novamente em instantes.'; return; }
+  formularios = (await r.json()).formularios;
+  $('#estado').textContent = `${formularios.length} formulário(s) cadastrado(s).`;
+  const discs = [...new Map(formularios.map(f => [f.codigo, f.disciplina])).entries()];
+  const sel = $('#filtro-disc').value;
+  $('#filtro-disc').innerHTML = '<option value="">Todas</option>' + discs.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
+  $('#filtro-disc').value = sel;
+  desenharLista();
+}
+function desenharLista() {
+  const filtro = $('#filtro-disc').value;
+  $('#lista').innerHTML = formularios.filter(f => !filtro || f.codigo === filtro).map(f => `
+    <tr data-id="${f.id}" class="${atual && atual.id === f.id ? 'sel' : ''}"><td>${esc(f.disciplina)}</td><td class="num">${f.ordem}</td><td>${esc(f.titulo)}</td>
+    <td class="num">${f.objetivas}</td><td class="num">${f.abertas}</td><td class="num">${f.encerradas}</td><td class="num">${f.respostas}</td>
+    <td><button data-abrir="${f.id}">Abrir</button></td></tr>`).join('')
+    || '<tr><td colspan="8" style="color:var(--muted)">Nenhum formulário. Importe abaixo.</td></tr>';
+  document.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => abrir(Number(b.dataset.abrir)));
+}
+$('#filtro-disc').onchange = desenharLista;
+
+async function abrir(id) {
+  const r = await chamar(`/api/prof/formularios/${id}`);
+  if (!r.ok) { alert('Não foi possível abrir o formulário.'); return; }
+  atual = await r.json(); editando = false;
+  history.replaceState(null, '', `?f=${id}`);
+  desenharLista();
+  $('#detalhe').hidden = false;
+  $('#respostas-card').hidden = true;
+  $('#f-titulo').textContent = `${atual.disciplina} · Formulário ${atual.ordem} — ${atual.titulo}`;
+  desenharTurmas(); desenharQuestoes();
+  $('#detalhe').scrollIntoView({ behavior: 'smooth' });
+}
+
+function desenharTurmas() {
+  $('#f-turmas').innerHTML = atual.turmas.map(t => `
+    <tr><td>${esc(t.instituicao)} · ${esc(t.semestre)} · ${esc(t.nome)}${t.ativa ? '' : ' <span class="tag">turma encerrada</span>'}</td>
+    <td><span class="tag ${t.situacao}">${NOME_SIT[t.situacao]}</span></td>
+    <td>${data(t.abre_em)}</td><td>${t.encerrado_em ? 'encerrado ' + data(t.encerrado_em) : data(t.fecha_em)}</td>
+    <td class="num">${t.situacao === 'nao_liberado' ? '—' : `${t.respostas}/${t.alunos}`}</td><td class="num">${t.situacao === 'nao_liberado' ? '—' : num1(t.media)}</td>
+    <td><div class="acoes">
+      ${t.situacao === 'nao_liberado' ? `<button data-lib="${t.turma_id}">Liberar agora</button>` : ''}
+      ${t.situacao === 'aberto' || t.situacao === 'agendado' ? `<button data-enc="${t.turma_id}">Encerrar</button>` : ''}
+      ${t.situacao === 'encerrado' ? `<button data-lib="${t.turma_id}">Reabrir</button>` : ''}
+      ${t.situacao !== 'nao_liberado' && !t.respostas ? `<button data-canc="${t.turma_id}">Cancelar liberação</button>` : ''}
+      ${t.respostas ? `<button data-resp="${t.turma_id}">Ver respostas</button>` : ''}
+    </div></td></tr>`).join('') || '<tr><td colspan="7" style="color:var(--muted)">Nenhuma turma desta disciplina. Crie a turma no painel principal.</td></tr>';
+  $('#lib-turma').innerHTML = atual.turmas.map(t => `<option value="${t.turma_id}">${esc(t.instituicao)} · ${esc(t.semestre)} · ${esc(t.nome)}</option>`).join('');
+  document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => liberar(Number(b.dataset.lib), null, null, b));
+  document.querySelectorAll('[data-enc]').forEach(b => b.onclick = async () => {
+    if (!confirm('Encerrar este formulário para a turma? As notas ficam congeladas e os alunos passam a ver nota e gabarito.')) return;
+    b.disabled = true; await postar(`/api/prof/formularios/${atual.id}/encerrar`, { turma_id: Number(b.dataset.enc) }); await recarregar();
+  });
+  document.querySelectorAll('[data-canc]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const r = await postar(`/api/prof/formularios/${atual.id}/cancelar`, { turma_id: Number(b.dataset.canc) });
+    if (!r.ok) alert((await r.json().catch(() => ({}))).erro || 'Não foi possível cancelar.');
+    await recarregar();
+  });
+  document.querySelectorAll('[data-resp]').forEach(b => b.onclick = () => verRespostas(Number(b.dataset.resp)));
+}
+
+async function liberar(turma, abre, fecha, btn) {
+  const msg = $('#lib-msg'); msg.className = 'msg'; msg.textContent = '';
+  if (btn) btn.disabled = true;
+  const r = await postar(`/api/prof/formularios/${atual.id}/liberar`, { turma_id: turma, abre_em: abre, fecha_em: fecha });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível liberar.'; if (btn) btn.disabled = false; return; }
+  msg.className = 'msg ok'; msg.textContent = abre ? 'Liberação agendada.' : 'Formulário liberado.';
+  await recarregar();
+}
+$('#lib-ok').onclick = () => {
+  const iso = v => v ? new Date(v).toISOString() : null;     // o campo usa o horário local do navegador
+  liberar(Number($('#lib-turma').value), iso($('#lib-abre').value), iso($('#lib-fecha').value), $('#lib-ok')).then(() => { $('#lib-ok').disabled = false; });
+};
+async function recarregar() { const id = atual.id; await Promise.all([abrirSilencioso(id), carregarLista()]); if ($('#n-turma').value) carregarNotas(); }
+async function abrirSilencioso(id) {
+  const r = await chamar(`/api/prof/formularios/${id}`); if (!r.ok) return;
+  atual = await r.json(); desenharTurmas();
+}
+
+function desenharQuestoes() {
+  const gab = new Map(atual.gabarito.map(g => [g.i, g.c]));
+  const obj = atual.itens.filter(q => q.alt).length;
+  const disc = atual.itens.filter(q => q.tipo === 0 || q.tipo === 1).length;
+  $('#f-info').textContent = `${atual.gabarito.length} questão(ões) com nota · ${obj - atual.gabarito.length} objetiva(s) sem nota · ${disc} discursiva(s), registradas sem nota.` +
+    (atual.origem ? ` Origem: Google Forms ${atual.origem}.` : '') + ` Atualizado em ${data(atual.atualizado_em)}.`;
+  $('#g-editar').hidden = editando; $('#g-salvar').hidden = !editando; $('#g-cancelar').hidden = !editando;
+  let n = 0;
+  $('#questoes').innerHTML = (atual.descricao ? `<div class="q"><p class="aj">${esc(atual.descricao)}</p></div>` : '') + atual.itens.map((q, i) => {
+    const img = q.img ? `<img src="${esc(q.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '';
+    if (q.tipo === 8) return `<div class="q"><p class="secao">${esc(q.enunciado)}</p>${q.ajuda ? `<p class="aj">${esc(q.ajuda)}</p>` : ''}</div>`;
+    if (q.tipo === 11) return `<div class="q">${q.enunciado ? `<p class="aj">${esc(q.enunciado)}</p>` : ''}${img}</div>`;
+    if (!q.alt) return `<div class="q"><p class="num">Questão ${++n} <span class="disc">discursiva — sem nota</span></p><p class="en">${esc(q.enunciado)}</p>${q.ajuda ? `<p class="aj">${esc(q.ajuda)}</p>` : ''}${img}</div>`;
+    const c = gab.get(i);
+    const tipo = q.multipla ? 'checkbox' : 'radio';
+    return `<div class="q" data-i="${i}"><p class="num">Questão ${++n} · ${q.multipla ? 'várias corretas' : 'uma correta'}${c ? '' : ' <span class="disc">sem nota</span>'}</p>
+      <p class="en">${esc(q.enunciado)}</p>${q.ajuda ? `<p class="aj">${esc(q.ajuda)}</p>` : ''}${img}
+      ${q.alt.map((a, k) => `<label class="alt ${c && c.includes(k) ? 'certa' : ''}">
+        ${editando ? `<input type="${tipo}" name="g${i}" value="${k}" ${c && c.includes(k) ? 'checked' : ''}>` : `<b>${letra(k)})</b>`}
+        <span>${esc(a.t)}</span>${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</label>`).join('')}
+    </div>`;
+  }).join('');
+}
+$('#g-editar').onclick = () => { editando = true; desenharQuestoes(); };
+$('#g-cancelar').onclick = () => { editando = false; desenharQuestoes(); };
+$('#g-salvar').onclick = async () => {
+  const novo = [];
+  document.querySelectorAll('#questoes .q[data-i]').forEach(d => {
+    const c = [...d.querySelectorAll('input:checked')].map(x => Number(x.value));
+    if (c.length) novo.push({ i: Number(d.dataset.i), c });
+  });
+  if (!confirm(`Salvar o gabarito com ${novo.length} questão(ões) com nota? Respostas já enviadas serão corrigidas de novo.`)) return;
+  const msg = $('#g-msg');
+  const r = await postar(`/api/prof/formularios/${atual.id}/gabarito`, { gabarito: novo });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+  msg.className = 'msg ok'; msg.textContent = `Gabarito salvo. ${j.recorrigidas} resposta(s) corrigida(s) de novo.`;
+  editando = false; await abrirSilencioso(atual.id); desenharQuestoes(); carregarLista();
+};
+
+async function verRespostas(turma) {
+  const r = await chamar(`/api/prof/formularios/${atual.id}/respostas?turma=${turma}`); if (!r.ok) return;
+  const { respostas } = await r.json();
+  const t = atual.turmas.find(x => x.turma_id === turma);
+  $('#resp-titulo').textContent = `Respostas · ${t.instituicao} · ${t.semestre} · ${t.nome}`;
+  const disc = atual.itens.map((q, i) => [q, i]).filter(([q]) => q.tipo === 0 || q.tipo === 1);
+  $('#respostas').innerHTML = respostas.map(a => `<div class="resp"><b>${esc(a.nome)}</b> (${esc(a.matricula)}) ·
+      ${a.respostas ? `${num1(a.percentual)}% · ${a.envios} envio(s) · último em ${data(a.enviado_em)}` : '<span class="disc">não respondeu</span>'}
+      ${a.respostas ? disc.map(([q, i]) => a.respostas[i] ? `<p><span class="dica">${esc(q.enunciado.slice(0, 90))}${q.enunciado.length > 90 ? '…' : ''}</span>\n${esc(a.respostas[i])}</p>` : '').join('') : ''}</div>`).join('');
+  $('#respostas-card').hidden = false;
+  $('#respostas-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function carregarNotas() {
+  const t = $('#n-turma').value; if (!t) return;
+  $('#n-csv').href = `/api/prof/turmas/${t}/notas-csv`;
+  const r = await chamar(`/api/prof/turmas/${t}/notas`);
+  if (!r.ok) { $('#n-corpo').innerHTML = '<tr><td>Não foi possível carregar as notas.</td></tr>'; return; }
+  const { formularios: fs, alunos } = await r.json();
+  $('#n-cab').innerHTML = `<tr><th>Matrícula</th><th>Nome</th><th class="num">Índice</th>
+    ${fs.map(f => `<th class="num" title="${esc(f.titulo)} (${NOME_SIT[f.situacao]})">F${f.ordem}${f.situacao === 'encerrado' ? '' : '*'}</th>`).join('')}
+    <th class="num">Média form.</th><th class="num">Teste</th><th class="num">Contínua (0–7)</th><th class="num">Nota</th></tr>`;
+  $('#n-corpo').innerHTML = alunos.map(a => `<tr><td>${esc(a.matricula)}</td><td>${esc(a.nome)}${a.status === 'ativo' ? '' : ` <span class="tag">${esc(a.status)}</span>`}</td>
+    <td class="num">${num1(a.indice)}</td>
+    ${fs.map(f => `<td class="num">${a.por_formulario[f.id] == null ? '—' : num1(a.por_formulario[f.id])}</td>`).join('')}
+    <td class="num">${num1(a.media_formularios)}</td><td class="num">${num2(a.teste)}</td><td class="num">${num1(a.parcela_continua)}</td>
+    <td class="num nota-final">${num2(a.nota)}</td></tr>`).join('')
+    || `<tr><td colspan="${7 + fs.length}" style="color:var(--muted)">Nenhum aluno nesta turma.</td></tr>`;
+  if (fs.some(f => f.situacao !== 'encerrado')) $('#n-corpo').insertAdjacentHTML('beforeend',
+    `<tr><td colspan="${7 + fs.length}" class="dica">* formulário ainda aberto ou agendado: não entra na média até ser encerrado.</td></tr>`);
+}
+$('#n-turma').onchange = carregarNotas;
+
+$('#t-lancar').onclick = async () => {
+  const msg = $('#t-msg'), btn = $('#t-lancar');
+  msg.className = 'msg'; msg.textContent = 'Lançando…'; btn.disabled = true;
+  try {
+    const r = await postar(`/api/prof/turmas/${$('#n-turma').value}/testes`, { linhas: $('#t-linhas').value });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível lançar.'; return; }
+    msg.className = j.erros.length ? 'msg erro' : 'msg ok';
+    msg.textContent = `${j.lancadas} nota(s) lançada(s)${j.removidas ? `, ${j.removidas} apagada(s)` : ''}.` + (j.erros.length ? `\n${j.erros.join('\n')}` : '');
+    if (!j.erros.length) $('#t-linhas').value = '';
+    carregarNotas();
+  } finally { btn.disabled = false; }
+};
+
+$('#imp-ok').onclick = async () => {
+  const msg = $('#imp-msg'), btn = $('#imp-ok');
+  let dados;
+  try { dados = JSON.parse($('#imp-json').value); } catch (_) { msg.className = 'msg erro'; msg.textContent = 'O texto colado não é um JSON válido.'; return; }
+  if (Array.isArray(dados)) dados = { formularios: dados };
+  msg.className = 'msg'; msg.textContent = 'Importando…'; btn.disabled = true;
+  try {
+    const r = await postar('/api/prof/formularios/importar', dados);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível importar.'; return; }
+    msg.className = j.erros.length ? 'msg erro' : 'msg ok';
+    msg.textContent = `${j.novos} formulário(s) novo(s), ${j.atualizados} atualizado(s)${j.recorrigidas ? `, ${j.recorrigidas} resposta(s) corrigida(s) de novo` : ''}.` +
+      (j.erros.length ? `\n${j.erros.join('\n')}` : '');
+    if (!j.erros.length) $('#imp-json').value = '';
+    await carregarLista();
+  } finally { btn.disabled = false; }
+};
+
+iniciar();
+</script>
+</body>
+</html>
