@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Formulário — Prof. Clayton J A Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--border:#1e2d40;--accent:#00c2ff;--text:#e2e8f0;--muted:#94a3b8;--erro:#f87171;--ok:#34d399;--aviso:#fbbf24;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;font-family:var(--mono);font-size:.9rem}
+header a{color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.4rem;font-weight:600}
+.sub{color:var(--muted);margin:.3rem 0 1.2rem;font-family:var(--mono);font-size:.82rem}
+.desc{white-space:pre-wrap;color:var(--muted);font-size:.92rem;margin-bottom:1.2rem}
+.faixa{border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;font-size:.9rem;margin-bottom:1.2rem}
+.faixa.ok{border-color:rgba(52,211,153,.5)} .faixa.aviso{border-color:rgba(251,191,36,.5)}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.3rem;margin-bottom:1rem}
+.q .num{font-family:var(--mono);color:var(--accent);font-size:.78rem;margin-bottom:.4rem}
+.q .en{white-space:pre-wrap;line-height:1.55}
+.q .aj{white-space:pre-wrap;color:var(--muted);font-size:.88rem;margin-top:.3rem}
+.q img{max-width:100%;background:#fff;border-radius:6px;margin:.7rem 0;display:block}
+.alt{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .6rem;border-radius:8px;margin-top:.3rem;cursor:pointer;border:1px solid transparent}
+.alt:hover{border-color:var(--border)}
+.alt input{margin-top:.25rem;accent-color:var(--accent)}
+.alt span{white-space:pre-wrap;font-size:.94rem}
+.alt.certa{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.45)}
+.alt.errada{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+.secao{background:none;border:none;padding:.6rem 0 .2rem}
+.secao h2{font-size:1.05rem;color:var(--accent);white-space:pre-wrap}
+.figura{background:none;border:none;padding:0}
+textarea{width:100%;min-height:120px;margin-top:.6rem;padding:.6rem .7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:var(--sans);font-size:.95rem;resize:vertical}
+.nota{font-family:var(--mono);font-size:.78rem;margin-top:.5rem}
+.nota.ok{color:var(--ok)} .nota.erro{color:var(--erro)} .nota.parcial{color:var(--aviso)}
+.envio{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:1.2rem 0 .8rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+button{background:var(--accent);border:none;color:#03121b;font-weight:600;border-radius:8px;padding:.65rem 1.3rem;cursor:pointer;font-size:.95rem}
+button:disabled{opacity:.5;cursor:wait}
+.st{font-size:.88rem;color:var(--muted)}
+.st.erro{color:var(--erro)} .st.ok{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/aluno/">← Minha área</a></header>
+<main>
+  <h1 id="titulo">Carregando…</h1>
+  <p class="sub" id="sub"></p>
+  <div id="faixa"></div>
+  <p class="desc" id="desc"></p>
+  <form id="form"></form>
+  <div class="envio" id="envio" hidden><button type="submit" form="form" id="enviar">Enviar respostas</button><span class="st" id="st" role="status"></span></div>
+</main>
+<script>
+(async () => {
+  if (location.hostname.endsWith('github.io')) { location.replace('https://www.professorclaytonsilva.com.br' + location.pathname + location.search + location.hash); return; }
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const data = v => v ? new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  const q = new URLSearchParams(location.search);
+  const id = Number(q.get('id')), turma = Number(q.get('turma'));
+  let r;
+  for (let i = 0; i < 5; i++) {
+    try { r = await fetch(`/api/aluno/formularios/${id}?turma=${turma}`, { cache: 'no-store' }); if (r.status < 500) break; } catch (_) {}
+    $('#titulo').textContent = 'Conectando ao servidor…';
+    await new Promise(ok => setTimeout(ok, 5000));
+  }
+  if (!r || r.status === 401) { location.href = '/aluno/entrar.html?volta=' + encodeURIComponent(location.pathname + location.search); return; }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); $('#titulo').textContent = j.erro || 'Serviço indisponível. Tente novamente em instantes.'; return; }
+  const f = await r.json();
+  document.title = `${f.titulo} — Prof. Clayton J A Silva`;
+  $('#titulo').textContent = f.titulo;
+  $('#sub').textContent = f.disciplina + (f.fecha_em && f.situacao === 'aberto' ? ` · prazo: ${data(f.fecha_em)}` : '');
+  $('#desc').textContent = f.descricao || '';
+  const encerrado = f.situacao === 'encerrado';
+  const minhas = f.minhas || {};
+  const pontuadas = new Set(f.pontuadas);
+  const gab = new Map((f.gabarito || []).map(g => [g.i, g.c]));
+
+  if (encerrado) {
+    $('#faixa').innerHTML = `<div class="faixa ${f.minhas ? 'ok' : 'aviso'}">Formulário encerrado. ${f.minhas
+      ? `Sua nota: <b>${Number(f.percentual).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b> de acerto nas questões objetivas. As alternativas corretas estão destacadas em verde.`
+      : 'Você não enviou respostas; a nota registrada é 0. O gabarito está destacado em verde.'}</div>`;
+  } else {
+    $('#faixa').innerHTML = `<div class="faixa">${f.envios ? `Você já enviou ${f.envios} vez(es); o último envio foi em ${data(f.enviado_em)}. Pode alterar e enviar de novo até o encerramento — vale o último envio.`
+      : 'Responda e clique em “Enviar respostas”. Você pode enviar de novo até o encerramento; vale o último envio.'}
+      A nota (percentual de acerto nas questões objetivas) e o gabarito aparecem aqui depois que o professor encerrar o formulário. Questões discursivas não entram na nota.</div>`;
+  }
+
+  let n = 0;
+  $('#form').innerHTML = f.itens.map((it, i) => {
+    const img = it.img ? `<img src="${esc(it.img)}" alt="Figura da questão" loading="lazy" referrerpolicy="no-referrer">` : '';
+    const aj = it.ajuda ? `<p class="aj">${esc(it.ajuda)}</p>` : '';
+    if (it.tipo === 8) return `<div class="q secao"><h2>${esc(it.enunciado)}</h2>${aj}</div>`;
+    if (it.tipo === 11) return `<div class="q figura">${it.enunciado ? `<p class="aj">${esc(it.enunciado)}</p>` : ''}${img}</div>`;
+    if (!it.alt) {
+      return `<div class="q"><p class="num">Questão ${++n} · discursiva (não entra na nota)</p><p class="en">${esc(it.enunciado)}</p>${aj}${img}
+        <textarea name="d${i}" maxlength="8000" ${encerrado ? 'readonly' : ''} aria-label="Resposta da questão ${n}">${esc(minhas[i] || '')}</textarea></div>`;
+    }
+    const marc = new Set(minhas[i] || []);
+    const certas = gab.get(i) || [];
+    const tipo = it.multipla ? 'checkbox' : 'radio';
+    let nota = '';
+    if (encerrado && f.por_questao && f.por_questao[i] != null) {
+      const p = f.por_questao[i];
+      nota = `<p class="nota ${p === 1 ? 'ok' : p > 0 ? 'parcial' : 'erro'}">${p === 1 ? 'Correta' : p > 0 ? `Parcialmente correta (${Math.round(p * 100)}%)` : 'Incorreta'}</p>`;
+    }
+    return `<div class="q"><p class="num">Questão ${++n}${it.multipla ? ' · marque todas as corretas' : ''}${pontuadas.has(i) ? '' : ' · não entra na nota'}</p>
+      <p class="en">${esc(it.enunciado)}</p>${aj}${img}
+      ${it.alt.map((a, k) => `<label class="alt ${encerrado && certas.includes(k) ? 'certa' : encerrado && marc.has(k) ? 'errada' : ''}">
+        <input type="${tipo}" name="o${i}" value="${k}" ${marc.has(k) ? 'checked' : ''} ${encerrado ? 'disabled' : ''}>
+        <span>${esc(a.t)}</span>${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</label>`).join('')}
+      ${nota}</div>`;
+  }).join('');
+
+  if (encerrado) return;
+  $('#envio').hidden = false;
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const respostas = {};
+    f.itens.forEach((it, i) => {
+      if (it.alt) {
+        const v = [...document.querySelectorAll(`[name="o${i}"]:checked`)].map(x => Number(x.value));
+        if (v.length) respostas[i] = v;
+      } else if (it.tipo === 0 || it.tipo === 1) {
+        const t = document.querySelector(`[name="d${i}"]`).value.trim();
+        if (t) respostas[i] = t;
+      }
+    });
+    const objetivas = f.itens.filter(it => it.alt).length;
+    const feitas = f.itens.filter((it, i) => it.alt && respostas[i]).length;
+    if (feitas < objetivas && !confirm(`Você respondeu ${feitas} de ${objetivas} questões objetivas. Enviar assim mesmo?`)) return;
+    const st = $('#st'), b = $('#enviar');
+    st.className = 'st'; st.textContent = 'Enviando…'; b.disabled = true;
+    try {
+      const r = await fetch(`/api/aluno/formularios/${id}/enviar`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ turma_id: turma, respostas }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { st.className = 'st erro'; st.textContent = 'Sua sessão expirou. Entre de novo (suas marcações nesta página serão perdidas ao sair; anote-as antes).'; return; }
+      if (!r.ok) { st.className = 'st erro'; st.textContent = j.erro || 'Não foi possível enviar. Tente de novo.'; return; }
+      st.className = 'st ok'; st.textContent = `Respostas enviadas em ${new Date().toLocaleTimeString('pt-BR', { timeStyle: 'short' })}. Você pode alterar e enviar de novo até o encerramento.`;
+    } catch (_) {
+      st.className = 'st erro'; st.textContent = 'Sem conexão. Tente de novo.';
+    } finally { b.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

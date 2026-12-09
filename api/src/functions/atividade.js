@@ -142,10 +142,13 @@ SELECT t.id AS turma_id, d.nome AS disciplina, t.semestre, t.nome AS turma,
            AND ad.dia > DATEADD(DAY, -7, @dia)) AS minutos_7dias,
        (SELECT COUNT(*) FROM dbo.conteudo c WHERE c.disciplina_id = t.disciplina_id
            AND (c.liberado_em IS NULL OR c.liberado_em <= @dia)) AS conteudos_liberados,
-       (SELECT COUNT(DISTINCT ad.conteudo_id) FROM dbo.atividade_diaria ad
-          JOIN dbo.conteudo c ON c.id = ad.conteudo_id
-         WHERE ad.aluno_id = @a AND c.disciplina_id = t.disciplina_id
-           AND (t.inicio IS NULL OR ad.dia >= t.inicio)) AS conteudos_acessados
+       (SELECT COUNT(*) FROM (                 -- estudado = ao menos 30% do tempo estimado (como no índice)
+          SELECT ad.conteudo_id FROM dbo.atividade_diaria ad
+            JOIN dbo.conteudo c ON c.id = ad.conteudo_id
+           WHERE ad.aluno_id = @a AND c.disciplina_id = t.disciplina_id
+             AND (t.inicio IS NULL OR ad.dia >= t.inicio)
+           GROUP BY ad.conteudo_id, c.tempo_estimado_min
+          HAVING SUM(ad.segundos_ativos) >= c.tempo_estimado_min * 18) e) AS conteudos_acessados
 FROM dbo.matricula_turma mt
 JOIN dbo.turma t ON t.id = mt.turma_id
 JOIN dbo.disciplina d ON d.id = t.disciplina_id
