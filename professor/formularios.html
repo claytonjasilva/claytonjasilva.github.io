@@ -105,7 +105,7 @@ textarea{font-family:var(--mono);font-size:.82rem;min-height:120px}
       <div class="card" style="margin-top:1rem">
         <div class="acoes" style="justify-content:space-between;margin-bottom:.4rem">
           <h3 style="margin:0">Questões e gabarito</h3>
-          <div class="acoes"><button id="g-editar">Editar gabarito</button><button class="principal" id="g-salvar" hidden>Salvar gabarito</button><button id="g-cancelar" hidden>Cancelar</button></div>
+          <div class="acoes"><button id="f-modelo">Baixar no modelo</button><button id="f-excluir">Excluir formulário</button><button id="g-editar">Editar gabarito</button><button class="principal" id="g-salvar" hidden>Salvar gabarito</button><button id="g-cancelar" hidden>Cancelar</button></div>
         </div>
         <p class="dica" id="f-info"></p>
         <p class="msg" id="g-msg" role="status"></p>
@@ -130,14 +130,37 @@ textarea{font-family:var(--mono);font-size:.82rem;min-height:120px}
       </div>
     </div>
 
-    <h2>Importar formulários</h2>
+    <h2>Novo formulário</h2>
     <div class="card">
+      <p style="font-size:.9rem;margin-bottom:.6rem">Escreva no Word ou no Google Docs seguindo o <a href="#" id="nf-exemplo">modelo de exemplo</a> e cole o texto abaixo (ou escolha o arquivo .txt). O formulário entra <b>sem liberação</b>: os alunos só o veem depois que você liberar para a turma.</p>
+      <details style="margin-bottom:.8rem;font-size:.85rem;color:var(--muted)"><summary style="cursor:pointer">Regras do modelo</summary>
+        <ul style="margin:.5rem 0 0 1.2rem;line-height:1.6">
+          <li><code># Título</code>, depois <code>Disciplina: CÓDIGO</code> (como no cadastro, ex.: ARQ), <code>Número: N</code> e, se quiser, <code>Descrição: …</code></li>
+          <li>Cada questão começa com o número: <code>1. Enunciado</code>; o enunciado pode ter várias linhas.</li>
+          <li>Alternativas: <code>a) texto</code>, <code>b) texto</code>…; marque a correta com asterisco: <code>*b) texto</code>.</li>
+          <li>Várias corretas: <code>2. (várias) Enunciado</code> e um asterisco em cada correta.</li>
+          <li>Discursiva (registrada, sem nota): <code>3. (discursiva) Enunciado</code>. Objetiva que não vale nota: <code>(sem nota)</code>.</li>
+          <li>Nova parte: <code>## Título da parte</code>. Figura da questão ou da alternativa: <code>[imagem: https://…]</code> na linha abaixo dela. Figura solta, com legenda: <code>[figura: https://…] Legenda</code>.</li>
+          <li>Linha do enunciado que começa como comando (ex.: “1. …” ou “a) …” dentro do texto) recebe uma barra invertida na frente: <code>\a) parte a</code>. Em questões <code>(discursiva)</code>, linhas “a) …” já são lidas como texto.</li>
+          <li>Mesmo número de um formulário existente substitui o anterior, desde que ele não esteja liberado para nenhuma turma.</li>
+        </ul>
+      </details>
+      <div class="linha" style="margin-top:0"><div><label for="nf-arquivo">Arquivo .txt (opcional)</label><input id="nf-arquivo" type="file" accept=".txt,.md,text/plain"></div></div>
+      <textarea id="nf-texto" style="min-height:220px;margin-top:.8rem" placeholder="# Título do formulário&#10;Disciplina: ARQ&#10;Número: 7&#10;&#10;1. Enunciado da questão&#10;a) alternativa&#10;*b) alternativa correta&#10;c) alternativa"></textarea>
+      <div class="linha"><button id="nf-ver">Pré-visualizar</button><button class="principal" id="nf-salvar" disabled>Salvar formulário</button></div>
+      <p class="msg" id="nf-msg" role="status"></p>
+      <div id="nf-previa" style="margin-top:.8rem"></div>
+    </div>
+
+    <details style="margin-top:2rem"><summary style="cursor:pointer;color:var(--muted);font-size:.9rem">Importação em lote (JSON exportado)</summary>
+    <div class="card" style="margin-top:.8rem">
       <label for="imp-json">Cole o conteúdo exportado (JSON)</label>
       <textarea id="imp-json" style="min-height:90px" placeholder='{"formularios":[ … ]}'></textarea>
-      <p class="dica">O mesmo par disciplina + número substitui o formulário existente; respostas já enviadas são corrigidas de novo com o novo gabarito.</p>
+      <p class="dica">O mesmo par disciplina + número substitui o formulário existente, se ele não estiver liberado para nenhuma turma.</p>
       <div class="linha"><button class="principal" id="imp-ok">Importar</button></div>
       <p class="msg" id="imp-msg" role="status"></p>
     </div>
+    </details>
   </section>
 </main>
 <script>
@@ -367,6 +390,228 @@ $('#imp-ok').onclick = async () => {
     await carregarLista();
   } finally { btn.disabled = false; }
 };
+
+// ---------- Novo formulário pelo modelo em texto ----------
+function lerModelo(texto) {
+  const erros = [], avisos = [];
+  const f = { disciplina: '', ordem: null, titulo: '', descricao: '', itens: [], gabarito: [] };
+  let atual = null, numQ = 0, emDescricao = false;
+  const certas = new Map();
+  const fechar = () => {
+    if (!atual) return;
+    const q = atual; atual = null;
+    q.enunciado = q.enunciado.trim();
+    if (q.tipo === 8) { if (q.ajuda) q.ajuda = q.ajuda.trim(); if (!q.ajuda) delete q.ajuda; return; }
+    if (!q.enunciado) erros.push(`Questão ${q.num}: enunciado vazio.`);
+    if (q.discursiva) {
+      if (q.alt.length) erros.push(`Questão ${q.num}: marcada como discursiva, mas tem alternativas.`);
+      delete q.alt; delete q.multipla;
+    } else {
+      if (q.alt.length < 2) erros.push(`Questão ${q.num}: precisa de ao menos 2 alternativas (ou marque “(discursiva)”).`);
+      const c = q.alt.map((a, k) => a.certa ? k : -1).filter(k => k >= 0);
+      q.alt.forEach(a => delete a.certa);
+      if (q.semNota) { if (c.length) avisos.push(`Questão ${q.num}: “(sem nota)” — o asterisco foi ignorado.`); }
+      else if (!c.length) erros.push(`Questão ${q.num}: nenhuma alternativa marcada com * como correta.`);
+      else if (!q.multipla && c.length > 1) erros.push(`Questão ${q.num}: ${c.length} alternativas corretas; para várias corretas escreva “(várias)” após o número.`);
+      else certas.set(q, c);
+    }
+    delete q.num; delete q.discursiva; delete q.semNota;
+  };
+  const linhas = String(texto || '').replace(/\r/g, '').split('\n');
+  for (const [n, bruta] of linhas.entries()) {
+    const l = bruta.replace(/\s+$/, '');
+    const t = l.trim();
+    let m;
+    if (t.startsWith('\\')) {                       // linha de texto que começa com \ : nunca é comando
+      const txt = l.replace(/^(\s*)\\/, '$1');
+      if (emDescricao) f.descricao += '\n' + txt;
+      else if (atual && atual.tipo === 8) atual.ajuda += (atual.ajuda ? '\n' : '') + txt;
+      else if (atual && atual.alt && atual.alt.length && !atual.discursiva) atual.alt[atual.alt.length - 1].t += '\n' + txt.trim();
+      else if (atual) atual.enunciado += '\n' + txt;
+      else avisos.push(`Linha ${n + 1} ignorada (fora de qualquer questão).`);
+      continue;
+    }
+    const fig = t.match(/^\[figura\s*:\s*(\S+)\s*\]\s*(.*)$/i);
+    const img = t.match(/^\[imagem\s*:\s*(\S+)\s*\]$/i);
+    if (!f.titulo && (m = t.match(/^#\s+(.+)/)) && !t.startsWith('##')) { f.titulo = m[1].trim(); continue; }
+    if (!f.itens.length && !atual && (m = t.match(/^disciplina\s*:\s*(.+)$/i))) { f.disciplina = m[1].trim().toUpperCase(); emDescricao = false; continue; }
+    if (!f.itens.length && !atual && (m = t.match(/^n[úu]mero\s*:\s*(.+)$/i))) { f.ordem = Number(m[1].trim()); emDescricao = false; continue; }
+    if (!f.itens.length && !atual && (m = t.match(/^descri[çc][ãa]o\s*:\s*(.*)$/i))) { f.descricao = m[1]; emDescricao = true; continue; }
+    if ((m = t.match(/^##\s+(.+)/))) { fechar(); emDescricao = false; atual = { tipo: 8, enunciado: m[1], ajuda: '' }; f.itens.push(atual); continue; }
+    if ((m = t.match(/^(\d{1,3})\s*[.)]\s+(.*)$/))) {
+      fechar(); emDescricao = false;
+      let resto = m[2];
+      const flags = { multipla: false, discursiva: false, semNota: false };
+      let mm;
+      while ((mm = resto.match(/^\(\s*(v[áa]rias|discursiva|sem nota)\s*\)\s*(?:)/i))) {
+        const k = mm[1].toLowerCase();
+        if (k.startsWith('v')) flags.multipla = true; else if (k === 'discursiva') flags.discursiva = true; else flags.semNota = true;
+        resto = resto.slice(mm[0].length);
+      }
+      numQ++;
+      atual = { tipo: flags.discursiva ? 1 : flags.multipla ? 4 : 2, enunciado: resto, alt: [], multipla: flags.multipla,
+                num: numQ, discursiva: flags.discursiva, semNota: flags.semNota };
+      f.itens.push(atual); continue;
+    }
+    if (fig) {
+      if (!/^https:\/\//.test(fig[1])) { erros.push(`Linha ${n + 1}: o link da figura precisa começar com https://`); continue; }
+      fechar(); emDescricao = false; f.itens.push({ tipo: 11, enunciado: fig[2].trim(), img: fig[1] }); continue;
+    }
+    if (atual && atual.tipo !== 8 && !atual.discursiva && (m = l.match(/^\s*(\*?)\s*([a-zA-Z])\)\s+(.*)$/))) {
+      atual.alt.push({ t: m[3].trim(), certa: m[1] === '*' }); continue;
+    }
+    if (img) {
+      const url = img[1];
+      if (!/^https:\/\//.test(url)) { erros.push(`Linha ${n + 1}: o link da imagem precisa começar com https://`); continue; }
+      if (atual && atual.tipo !== 8 && atual.alt && atual.alt.length) atual.alt[atual.alt.length - 1].img = url;
+      else if (atual && atual.tipo !== 8 && !atual.img) atual.img = url;
+      else { fechar(); emDescricao = false; f.itens.push({ tipo: 11, enunciado: '', img: url }); }
+      continue;
+    }
+    if (emDescricao) { f.descricao += '\n' + l; continue; }
+    if (atual) {
+      if (atual.tipo === 8) { atual.ajuda += (atual.ajuda ? '\n' : '') + l; continue; }
+      if (atual.alt && atual.alt.length) {
+        if (t) atual.alt[atual.alt.length - 1].t += '\n' + t;
+        continue;
+      }
+      atual.enunciado += '\n' + l; continue;
+    }
+    if (t) avisos.push(`Linha ${n + 1} ignorada (fora de qualquer questão): “${t.slice(0, 60)}”`);
+  }
+  fechar();
+  f.descricao = f.descricao.trim();
+  f.itens.forEach(q => { if (q.alt) q.alt.forEach(a => { a.t = a.t.trim(); }); });
+  f.gabarito = f.itens.map((q, i) => certas.has(q) ? { i, c: certas.get(q) } : null).filter(Boolean);
+  if (!f.titulo) erros.push('Falta o título (linha começando com “# ”).');
+  if (!f.disciplina) erros.push('Falta a linha “Disciplina: CÓDIGO”.');
+  if (!(Number.isInteger(f.ordem) && f.ordem >= 1 && f.ordem <= 999)) erros.push('Falta a linha “Número: N” (de 1 a 999).');
+  if (!numQ) erros.push('Nenhuma questão encontrada (comece cada uma com o número: “1. …”).');
+  return { formulario: f, erros, avisos };
+}
+
+// Linha de texto que poderia ser lida como comando recebe \ na frente.
+const protegerLinhas = s => String(s || '').split('\n').map(l =>
+  /^\s*(#|\\|\d{1,3}\s*[.)]\s|\*?\s*[a-zA-Z]\)\s|\[(imagem|figura)\s*:|(disciplina|n[úu]mero|descri[çc][ãa]o)\s*:)/i.test(l) ? '\\' + l : l).join('\n');
+function escreverModelo(f) {
+  const L = [`# ${f.titulo}`, `Disciplina: ${f.codigo || f.disciplina}`, `Número: ${f.ordem}`];
+  if (f.descricao) L.push(`Descrição: ${protegerLinhas(f.descricao)}`);
+  const gab = new Map((f.gabarito || []).map(g => [g.i, g.c]));
+  let n = 0;
+  f.itens.forEach((q, i) => {
+    L.push('');
+    if (q.tipo === 8) { L.push(`## ${q.enunciado.replace(/\n/g, ' ')}`); if (q.ajuda) L.push(protegerLinhas(q.ajuda)); return; }
+    if (q.tipo === 11) { if (q.img) L.push(`[figura: ${q.img}]${q.enunciado ? ' ' + q.enunciado.replace(/\n/g, ' ') : ''}`); else if (q.enunciado) L.push(`## ${q.enunciado}`); return; }
+    const marcas = !q.alt ? '(discursiva) ' : (q.multipla ? '(várias) ' : '') + (gab.has(i) ? '' : '(sem nota) ');
+    const [prim, ...resto] = protegerLinhas(q.enunciado).split('\n');
+    L.push(`${++n}. ${marcas}${prim.replace(/^\\/, '')}`);
+    if (resto.length) L.push(resto.join('\n'));
+    if (q.ajuda) L.push(protegerLinhas(q.ajuda));
+    if (q.img) L.push(`[imagem: ${q.img}]`);
+    (q.alt || []).forEach((a, k) => {
+      const [p1, ...p2] = protegerLinhas(a.t).split('\n');
+      L.push(`${(gab.get(i) || []).includes(k) ? '*' : ''}${String.fromCharCode(97 + k)}) ${p1.replace(/^\\/, '')}`);
+      if (p2.length) L.push(p2.join('\n'));
+      if (a.img) L.push(`[imagem: ${a.img}]`);
+    });
+  });
+  return L.join('\n') + '\n';
+}
+
+const EXEMPLO = `# Circuitos sequenciais — revisão
+Disciplina: SISDIG
+Número: 7
+Descrição: Responda até a próxima aula.
+
+1. Qual é a principal diferença entre um circuito sequencial e um combinacional?
+a) O sequencial usa menos portas lógicas.
+*b) No sequencial, a saída depende também do estado anterior.
+c) O sequencial não tem entradas.
+
+2. (várias) Assinale as características de um circuito sequencial.
+*a) Memória para armazenar o estado.
+*b) Realimentação do estado para a entrada.
+c) Ausência de lógica combinacional.
+
+3. (discursiva) Explique por que um circuito sequencial precisa de inicialização.
+
+## Parte 2 — Diagramas de estado
+
+4. Observe a figura e indique o número de estados.
+[imagem: https://exemplo.com/figura.png]
+a) 2
+*b) 3
+c) 4
+`;
+const baixarTexto = (nome, texto) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + texto], { type: 'text/plain;charset=utf-8' }));
+  a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+};
+$('#nf-exemplo').onclick = e => { e.preventDefault(); baixarTexto('modelo-formulario.txt', EXEMPLO); };
+$('#nf-arquivo').onchange = async e => {
+  const arq = e.target.files[0]; if (!arq) return;
+  $('#nf-texto').value = (await arq.text()).replace(/^﻿/, '');
+  $('#nf-ver').click();
+};
+let previa = null;
+$('#nf-texto').oninput = () => { previa = null; $('#nf-salvar').disabled = true; };
+$('#nf-ver').onclick = () => {
+  const { formulario: f, erros, avisos } = lerModelo($('#nf-texto').value);
+  const msg = $('#nf-msg');
+  const existente = formularios.find(x => x.codigo === f.disciplina && x.ordem === f.ordem);
+  if (f.disciplina && opcoesDisc.length && !opcoesDisc.includes(f.disciplina)) erros.push(`Disciplina “${f.disciplina}” não está cadastrada (códigos: ${opcoesDisc.join(', ')}).`);
+  if (existente && (existente.abertas || existente.encerradas || existente.respostas)) erros.push(`O formulário ${f.disciplina} nº ${f.ordem} já existe e está liberado para turma(s); use outro número ou cancele a liberação.`);
+  previa = erros.length ? null : f;
+  $('#nf-salvar').disabled = !previa;
+  const obj = f.itens.filter(q => q.alt).length, dis = f.itens.filter(q => q.tipo === 1).length;
+  msg.className = erros.length ? 'msg erro' : 'msg ok';
+  msg.textContent = (erros.length ? `Corrija antes de salvar:\n• ${erros.join('\n• ')}` :
+    `Tudo certo: ${obj} objetiva(s), ${f.gabarito.length} com nota, ${dis} discursiva(s).` + (existente ? ` Vai substituir o formulário ${f.disciplina} nº ${f.ordem} atual.` : '')) +
+    (avisos.length ? `\nAvisos:\n• ${avisos.join('\n• ')}` : '');
+  const gab = new Map(f.gabarito.map(g => [g.i, g.c]));
+  let n = 0;
+  const img = u => u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '';
+  $('#nf-previa').innerHTML = !f.itens.length ? '' : `<h3>${esc(f.titulo)} <span class="tag">${esc(f.disciplina)} nº ${f.ordem ?? '?'}</span></h3>` +
+    (f.descricao ? `<p class="aj" style="white-space:pre-wrap;color:var(--muted)">${esc(f.descricao)}</p>` : '') + f.itens.map((q, i) => {
+      if (q.tipo === 8) return `<div class="q"><p class="secao">${esc(q.enunciado)}</p>${q.ajuda ? `<p class="aj">${esc(q.ajuda)}</p>` : ''}</div>`;
+      if (q.tipo === 11) return `<div class="q">${img(q.img)}</div>`;
+      if (!q.alt) return `<div class="q"><p class="num">Questão ${++n} <span class="disc">discursiva — sem nota</span></p><p class="en">${esc(q.enunciado)}</p>${img(q.img)}</div>`;
+      const c = gab.get(i);
+      return `<div class="q"><p class="num">Questão ${++n} · ${q.multipla ? 'várias corretas' : 'uma correta'}${c ? '' : ' <span class="disc">sem nota</span>'}</p>
+        <p class="en">${esc(q.enunciado)}</p>${img(q.img)}
+        ${q.alt.map((a, k) => `<div class="alt ${c && c.includes(k) ? 'certa' : ''}"><b>${letra(k)})</b><span>${esc(a.t)}</span>${img(a.img)}</div>`).join('')}</div>`;
+    }).join('');
+};
+$('#nf-salvar').onclick = async () => {
+  if (!previa) return;
+  const msg = $('#nf-msg'), btn = $('#nf-salvar');
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Salvando…';
+  const r = await postar('/api/prof/formularios/importar', { formularios: [previa] });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || (j.erros && j.erros.length)) { msg.className = 'msg erro'; msg.textContent = j.erro || (j.erros || []).join('\n') || 'Não foi possível salvar.'; btn.disabled = false; return; }
+  msg.className = 'msg ok'; msg.textContent = `Formulário ${previa.disciplina} nº ${previa.ordem} ${j.novos ? 'incluído' : 'substituído'}. Ele aparece na lista acima, ainda sem liberação.`;
+  const alvo = previa; previa = null; $('#nf-texto').value = ''; $('#nf-previa').innerHTML = '';
+  await carregarLista();
+  const novo = formularios.find(x => x.codigo === alvo.disciplina && x.ordem === alvo.ordem);
+  if (novo) abrir(novo.id);
+};
+$('#f-modelo').onclick = () => baixarTexto(`${atual.codigo}-formulario-${atual.ordem}.txt`, escreverModelo(atual));
+$('#f-excluir').onclick = async () => {
+  if (atual.turmas.some(t => t.situacao !== 'nao_liberado')) {
+    alert('Este formulário está liberado para turma(s). Cancele a liberação antes de excluir. Se já houver respostas, ele só pode ser excluído depois que a turma for excluída.');
+    return;
+  }
+  if (!confirm(`Excluir de vez o formulário ${atual.codigo} nº ${atual.ordem} — “${atual.titulo}”? Não há como desfazer; se quiser guardar uma cópia, use antes “Baixar no modelo”.`)) return;
+  const r = await postar(`/api/prof/formularios/${atual.id}/excluir`, {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { alert(j.erro || 'Não foi possível excluir.'); return; }
+  atual = null; history.replaceState(null, '', location.pathname);
+  $('#detalhe').hidden = true;
+  await carregarLista();
+};
+let opcoesDisc = [];
+chamar('/api/prof/opcoes').then(r => r.ok ? r.json() : null).then(o => { if (o) opcoesDisc = o.disciplinas.map(d => String(d.codigo).toUpperCase()); }).catch(() => {});
 
 iniciar();
 </script>
