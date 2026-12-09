@@ -1,25 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema-padrao="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Sistemas Digitais — Prof. Clayton J A Silva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<script src="/assets/identidade/tema.js"></script>
   <style>
-    :root {
-      --bg:        #0a0e17;
-      --surface:   #111827;
-      --border:    #1e2d40;
-      --accent:    #00c2ff;
-      --accent2:   #7c3aed;
-      --text:      #e2e8f0;
-      --muted:     #64748b;
-      --tag-bg:    #0f172a;
-      --font-mono: 'IBM Plex Mono', monospace;
-      --font-sans: 'IBM Plex Sans', sans-serif;
-    }
+    :root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -41,7 +32,7 @@
     /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(10,14,23,0.88);
+      background: color-mix(in srgb, var(--page) 88%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 1rem 0;
@@ -75,7 +66,7 @@
     .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tag {
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
-      background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
+      background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
       border-radius: 4px; padding: 0.25rem 0.6rem;
     }
 
@@ -96,13 +87,13 @@
     thead th { padding: 0.75rem 1rem; text-align: left; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
     tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
     tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: rgba(255,255,255,0.02); }
+    tbody tr:hover { background: color-mix(in srgb, var(--ink) 2%, transparent); }
     tbody td { padding: 0.75rem 1rem; color: var(--muted); }
     tbody td:first-child { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
     tbody td:last-child { color: var(--text); }
-    .row-ap { background: rgba(0,194,255,0.04); }
+    .row-ap { background: color-mix(in srgb, var(--link) 4%, transparent); }
     .row-ap td { color: var(--accent) !important; font-weight: 600; }
-    .row-as { background: rgba(124,58,237,0.06); }
+    .row-as { background: color-mix(in srgb, var(--brand) 6%, transparent); }
     .row-as td { color: var(--accent2) !important; font-weight: 600; }
     .row-feriado td { color: var(--muted) !important; font-style: italic; }
 
@@ -122,10 +113,10 @@
       display: flex; gap: 1rem; align-items: flex-start;
       transition: background 0.2s;
     }
-    .content-card:hover { background: #161f2e; }
+    .content-card:hover { background: var(--sunken); }
     .content-num {
       font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
-      background: rgba(0,194,255,0.08); border: 1px solid rgba(0,194,255,0.2);
+      background: color-mix(in srgb, var(--link) 8%, transparent); border: 1px solid color-mix(in srgb, var(--link) 20%, transparent);
       border-radius: 3px; padding: 0.2rem 0.5rem; white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem;
     }
     .content-card a { font-size: 0.875rem; color: var(--text); font-weight: 500; line-height: 1.4; }
@@ -145,7 +136,7 @@
     .pratica-item:hover { border-color: var(--accent2); }
     .pratica-num {
       font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2);
-      background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
+      background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
       border-radius: 3px; padding: 0.15rem 0.45rem; white-space: nowrap; flex-shrink: 0;
     }
     .pratica-item a { font-size: 0.85rem; color: var(--text); }
@@ -161,14 +152,14 @@
     .aval-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
     }
-    .aval-card.ap::before { background: linear-gradient(90deg, var(--accent), rgba(0,194,255,0.3)); }
-    .aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), rgba(124,58,237,0.3)); }
+    .aval-card.ap::before { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--link) 30%, transparent)); }
+    .aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), color-mix(in srgb, var(--brand) 30%, transparent)); }
     .aval-badge {
       font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
       padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; width: fit-content;
     }
-    .badge-ap { background: rgba(0,194,255,0.1); border: 1px solid rgba(0,194,255,0.25); color: var(--accent); }
-    .badge-ac { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25); color: var(--accent2); }
+    .badge-ap { background: color-mix(in srgb, var(--link) 10%, transparent); border: 1px solid color-mix(in srgb, var(--link) 25%, transparent); color: var(--accent); }
+    .badge-ac { background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); color: var(--accent2); }
     .aval-card h3 { font-size: 0.95rem; font-weight: 600; }
     .aval-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
     .aval-list li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.5rem; }
@@ -195,14 +186,15 @@
       .hero { padding: 3.5rem 0 2.5rem; }
       h1 { font-size: 1.8rem; }
     }
-  </style>
+  svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
+</style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <div class="container">
-    <span class="nav-brand">claytonjasilva.github.io</span>
+    <a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
     <ul class="nav-links">
       <li><a href="#agenda">agenda</a></li>
       <li><a href="sisdig_aulas/grid.html">grid</a></li>
@@ -213,7 +205,7 @@
       <li><a href="#datasheets">datasheets</a></li>
       <li><a href="#ferramentas">material de apoio</a></li>
       <li><a href="https://claytonjasilva.github.io">← home</a></li>
-    </ul>
+    </ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
   </div>
 </nav>
 
