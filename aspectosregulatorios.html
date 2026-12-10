@@ -1,602 +1,321 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema-padrao="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aspectos Regulatórios de Telecomunicações — Prof. Clayton J A Silva</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspectos Regulatórios de Telecomunicações — Prof. Clayton J A Silva</title>
+<meta name="description" content="Aspectos Regulatórios de Telecomunicações">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
 <script src="/assets/identidade/tema.js"></script>
-  <style>
-    :root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--page) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 0;
-    }
-    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .nav-brand { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
-    .nav-links a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* ── HERO ── */
-    .hero { padding: 5rem 0 3.5rem; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 40px 40px; opacity: 0.3;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
-      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-    h1 strong { font-weight: 600; color: var(--accent); }
-    .hero-sub { font-size: 0.88rem; color: var(--muted); font-family: var(--font-mono); margin-bottom: 2rem; }
-
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag {
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
-      background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
-      border-radius: 4px; padding: 0.25rem 0.6rem;
-    }
-
-    /* ── SECTION ── */
-    .section { padding: 3rem 0; border-top: 1px solid var(--border); }
-    .section-title {
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent);
-      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; }
-
-    .lead { color: var(--muted); max-width: 720px; margin-bottom: 1rem; font-size: 0.95rem; }
-    .lead strong { color: var(--text); font-weight: 600; }
-
-    /* ── SESSÕES GRID ── */
-    .sessoes-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-    }
-    .sessao-card {
-      background: var(--surface); padding: 1.75rem;
-      display: flex; flex-direction: column; gap: 0.75rem;
-      transition: background 0.2s; position: relative;
-    }
-    .sessao-card:hover { background: var(--sunken); }
-    .sessao-num {
-      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
-      background: color-mix(in srgb, var(--link) 8%, transparent); border: 1px solid color-mix(in srgb, var(--link) 20%, transparent);
-      border-radius: 3px; padding: 0.2rem 0.5rem; white-space: nowrap; width: fit-content;
-    }
-    .sessao-badge {
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 3px;
-      padding: 0.15rem 0.45rem; display: inline-block; width: fit-content;
-    }
-    .sessao-card h3 { font-size: 1rem; font-weight: 600; line-height: 1.3; }
-    .sessao-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.5; flex: 1; }
-    .sessao-link {
-      font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      margin-top: 0.5rem; transition: gap 0.2s;
-    }
-    .sessao-card:hover .sessao-link { gap: 0.7rem; }
-    .sessao-card.disabled .sessao-link { color: var(--muted); cursor: pointer; }
-
-    /* ── MODAL ── */
-    .modal {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
-      display: none; align-items: center; justify-content: center;
-      padding: 2rem; z-index: 999;
-    }
-    .modal:target { display: flex; }
-    .modal-box {
-      max-width: 520px; width: 100%; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-    }
-    .modal-box h3 { margin-bottom: 0.75rem; }
-    .modal-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
-    .modal-actions { display: flex; justify-content: flex-end; }
-    .bio-link {
-      font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      border: 1px solid color-mix(in srgb, var(--link) 25%, transparent); padding: 0.35rem 0.75rem;
-      border-radius: 4px; transition: background 0.2s, border-color 0.2s;
-    }
-    .bio-link:hover { background: color-mix(in srgb, var(--link) 8%, transparent); border-color: var(--accent); text-decoration: none; }
-
-    /* ── LEGISLAÇÃO / REFERÊNCIAS ── */
-    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; }
-    .ds-item {
-      background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.9rem 1.1rem; display: flex; gap: 0.75rem; align-items: flex-start;
-      transition: border-color 0.2s;
-    }
-    .ds-item:hover { border-color: var(--accent); }
-    .ds-icon { flex-shrink: 0; margin-top: 2px; }
-    .ds-item div { display: flex; flex-direction: column; gap: 0.15rem; }
-    .ds-item a { font-size: 0.85rem; color: var(--text); font-weight: 500; }
-    .ds-item a:hover { color: var(--accent); text-decoration: none; }
-    .ds-item span { font-size: 0.78rem; color: var(--muted); }
-
-    /* ── ÓRGÃO REGULADOR / TRIBUTOS ── */
-    .apoio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
-    .apoio-item {
-      border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem;
-      display: flex; gap: 1rem; align-items: flex-start;
-      background: var(--surface); transition: border-color 0.2s;
-    }
-    .apoio-item:hover { border-color: var(--accent2); }
-    .apoio-item svg { flex-shrink: 0; margin-top: 2px; }
-    .apoio-item h4 { font-size: 0.9rem; font-weight: 600; }
-    .apoio-item p  { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
-
-    /* ── NOTÍCIAS & BUSCA ── */
-    .search-panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1.5rem 1.75rem; margin-bottom: 1.75rem;
-    }
-    .search-panel p.hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-    .search-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-    .search-form input[type="text"] {
-      flex: 1; min-width: 220px; background: var(--tag-bg); border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.65rem 0.9rem; color: var(--text); font-family: var(--font-sans);
-      font-size: 0.9rem;
-    }
-    .search-form input[type="text"]:focus { outline: none; border-color: var(--accent); }
-    .search-form input[type="text"]::placeholder { color: var(--muted); }
-    .search-form button {
-      background: var(--accent); color: var(--page); border: none; border-radius: 6px;
-      padding: 0.65rem 1.3rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: opacity 0.2s;
-    }
-    .search-form button:hover { opacity: 0.85; }
-    .search-scope { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
-    .search-scope label {
-      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.55rem;
-      display: flex; align-items: center; gap: 0.35rem; cursor: pointer; transition: color 0.2s, border-color 0.2s;
-    }
-    .search-scope label:has(input:checked) { color: var(--accent); border-color: color-mix(in srgb, var(--link) 40%, transparent); }
-    .search-scope input { accent-color: var(--accent); }
-
-    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .news-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem;
-      transition: border-color 0.2s;
-    }
-    .news-card:hover { border-color: var(--accent2); }
-    .news-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .news-tag {
-      font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.04em;
-      border-radius: 4px; padding: 0.18rem 0.5rem;
-    }
-    .news-tag.s1 { color: var(--link); background: color-mix(in srgb, var(--link) 10%, transparent); border: 1px solid color-mix(in srgb, var(--link) 30%, transparent); }
-    .news-tag.s2 { color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); }
-    .news-tag.s3 { color: var(--success); background: color-mix(in srgb, var(--success) 10%, transparent); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-    .news-tag.date { color: var(--muted); background: transparent; border: 1px solid var(--border); }
-    .news-card h4 { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
-    .news-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-    .news-links { display: flex; gap: 0.75rem; margin-top: 0.2rem; flex-wrap: wrap; }
-    .news-links a { font-family: var(--font-mono); font-size: 0.74rem; }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
-    footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    footer p { font-size: 0.82rem; color: var(--muted); font-family: var(--font-mono); }
-
-    @media (max-width: 600px) {
-      .hero { padding: 3.5rem 0 2.5rem; }
-      h1 { font-size: 1.8rem; }
-    }
-  svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
-</style>
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="container">
-    <a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
-    <ul class="nav-links">
-      <li><a href="#sobre">sobre a inserção</a></li>
-      <li><a href="#sessoes">sessões</a></li>
-      <li><a href="#legislacao">legislação</a></li>
-      <li><a href="#orgao-regulador">órgão regulador</a></li>
-      <li><a href="#noticias">notícias &amp; busca</a></li>
-      <li><a href="https://claytonjasilva.github.io">← home</a></li>
-    </ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas" aria-current="page">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
   </div>
-</nav>
+</header>
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#sobre"><span>01</span><span>Sobre a inserção</span></a></li><li><a href="#sessoes"><span>02</span><span>As três sessões</span></a></li><li><a href="#legislacao"><span>03</span><span>Legislação de referência</span></a></li><li><a href="#orgao-regulador"><span>04</span><span>Órgão regulador e tributos setoriais</span></a></li><li><a href="#noticias"><span>05</span><span>Notícias e busca regulatória</span></a></li></ol></nav><div class="pg-panel pg-side-panel"><span class="pc-eyebrow">Área do aluno</span><a href="/aluno/">Formulários, índice de engajamento e notas</a></div></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / <a href="/#disciplinas">Disciplinas</a> / Aspectos Regulatórios de Telecomunicações</span>
+<dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Aspectos Regulatórios de Telecomunicações</dd></div><div><dt>Instituição</dt><dd>IME</dd></div><div><dt>Documento</dt><dd>Página da disciplina</dd></div><div><dt>Atualizado</dt><dd>09/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Aspectos Regulatórios de Telecomunicações</h1><p class="pg-lead">IME · Engenharia de Telecomunicações · inserção especial em três sessões. Anatel, LGT (Lei 9.472/1997), espectro de radiofrequências, concessão, permissão e autorização, e o interesse do Exército Brasileiro.</p></div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <p class="hero-eyebrow">IME — Instituto Militar de Engenharia · Curso de Engenharia de Telecomunicações</p>
-    <h1>Aspectos<br><strong>Regulatórios</strong> de Telecomunicações</h1>
-    <p class="hero-sub">Prof. Clayton J A Silva · Inserção especial · Rev 25 · 3 sessões</p>
-    <div class="hero-tags">
-      <span class="tag">Anatel</span>
-      <span class="tag">LGT — Lei 9.472/1997</span>
-      <span class="tag">Espectro de Radiofrequências</span>
-      <span class="tag">Concessão · Permissão · Autorização</span>
-      <span class="tag">Exército Brasileiro</span>
-      <span class="tag">Marco Regulatório</span>
-    </div>
-  </div>
-</section>
+<section class="pg-sec" id="sobre"><h2 class="pg-h2"><span class="pg-num">01</span>Sobre a inserção</h2>
 
-<div class="container">
-
-  <!-- SOBRE A INSERÇÃO -->
-  <section class="section" id="sobre">
-    <p class="section-title">01 / sobre a inserção</p>
-    <p class="lead">
+<p class="lead">
       Esta inserção é ministrada dentro de uma disciplina do curso de <strong>Engenharia de Telecomunicações do
       Instituto Militar de Engenharia (IME)</strong>, reunindo tópicos de Aspectos Regulatórios de Telecomunicações
       sob responsabilidade do Prof. Clayton J A Silva.
     </p>
-    <p class="lead">
+<p class="lead">
       O objetivo é proporcionar uma visão geral sobre a evolução da regulamentação de telecomunicações no Brasil e
       apresentar a legislação nos diferentes níveis — Constituição Federal, leis ordinárias, decretos e resoluções
       da Anatel — que influenciam a atuação de engenheiros na análise e no projeto de sistemas de telecomunicações,
       particularmente aqueles de interesse do <strong>Exército Brasileiro</strong>.
     </p>
-    <p class="lead">
+<p class="lead">
       O conteúdo está organizado em três sessões, detalhadas a seguir.
     </p>
-  </section>
+</section><section class="pg-sec" id="sessoes"><h2 class="pg-h2"><span class="pg-num">02</span>As três sessões</h2>
 
-  <!-- SESSÕES -->
-  <section class="section" id="sessoes">
-    <p class="section-title">02 / as três sessões</p>
-    <div class="sessoes-grid">
-
-      <div class="sessao-card">
-        <span class="sessao-num">Sessão 1</span>
-        <h3>Evolução Histórica e a Lei Geral de Telecomunicações</h3>
-        <p>Do monopólio estatal ao Código Brasileiro de Telecomunicações (1962), a privatização do Sistema Telebrás
+<div class="sessoes-grid pg-cards">
+<div class="sessao-card pc-card">
+<span class="sessao-num pc-card__code">Sessão 1</span>
+<h3>Evolução Histórica e a Lei Geral de Telecomunicações</h3>
+<p>Do monopólio estatal ao Código Brasileiro de Telecomunicações (1962), a privatização do Sistema Telebrás
         (1998) e a promulgação da Lei Geral de Telecomunicações (LGT — Lei 9.472/1997): sua estrutura em 4 livros e
         os princípios fundamentais do setor.</p>
-        <a class="sessao-link" href="regulacao_telecom/sessao1_aspectos_regulatorios.html">Ver sessão →</a>
-        <a class="sessao-link" href="regulacao_telecom/sessao_1_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
-      </div>
-
-      <div class="sessao-card">
-        <span class="sessao-num">Sessão 2</span>
-        <h3>Estrutura da LGT, o Órgão Regulador e o Espectro</h3>
-        <p>Aprofundamento da organização da LGT — a criação da Anatel, o FISTEL, as modalidades de concessão,
+<a class="sessao-link" href="regulacao_telecom/sessao1_aspectos_regulatorios.html">Ver sessão →</a>
+<a class="sessao-link" href="regulacao_telecom/sessao_1_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
+</div>
+<div class="sessao-card pc-card">
+<span class="sessao-num pc-card__code">Sessão 2</span>
+<h3>Estrutura da LGT, o Órgão Regulador e o Espectro</h3>
+<p>Aprofundamento da organização da LGT — a criação da Anatel, o FISTEL, as modalidades de concessão,
         permissão e autorização, a classificação dos serviços de telecomunicações e o Regulamento de Uso do
         Espectro de Radiofrequências (Resolução Anatel nº 671/2016).</p>
-        <a class="sessao-link" href="regulacao_telecom/sessao2_aspectos_regulatorios.html">Ver sessão →</a>
-        <a class="sessao-link" href="regulacao_telecom/sessao_2_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
-      </div>
-
-      <div class="sessao-card">
-        <span class="sessao-num">Sessão 3</span>
-        <h3>Regulamentos de Serviços e Tributos Setoriais</h3>
-        <p>Regulamentos específicos dos serviços de telecomunicações (SLP, SMP, SME, SeAC, SCM, STFC), aplicações de
+<a class="sessao-link" href="regulacao_telecom/sessao2_aspectos_regulatorios.html">Ver sessão →</a>
+<a class="sessao-link" href="regulacao_telecom/sessao_2_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
+</div>
+<div class="sessao-card pc-card">
+<span class="sessao-num pc-card__code">Sessão 3</span>
+<h3>Regulamentos de Serviços e Tributos Setoriais</h3>
+<p>Regulamentos específicos dos serviços de telecomunicações (SLP, SMP, SME, SeAC, SCM, STFC), aplicações de
         interesse do Exército Brasileiro (RITEx, EBNet, redes LTE/P25/TETRA), o novo marco regulatório de 2019 e os
         tributos setoriais — FISTEL, FUST e FUNTTEL.</p>
-        <a class="sessao-link" href="regulacao_telecom/sessao3_aspectos_regulatorios.html">Ver sessão →</a>
-        <a class="sessao-link" href="regulacao_telecom/sessao_3_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
-      </div>
+<a class="sessao-link" href="regulacao_telecom/sessao3_aspectos_regulatorios.html">Ver sessão →</a>
+<a class="sessao-link" href="regulacao_telecom/sessao_3_aspectos_regulatorios_de_telecomunicacoes.pdf" target="_blank">Slides da sessão (PDF) →</a>
+</div>
+</div>
+<div style="margin-top:1.25rem;">
+<a class="apoio-item" href="regulacao_telecom/casos_eb.html" style="color:inherit;">
+<div>
+<h4>Estudos de Caso do Exército Brasileiro</h4>
+<p>Experiências e situações para discussão dos aspectos regulatórios abordados nas três sessões.</p>
+</div>
+</a>
+</div>
+</section><section class="pg-sec" id="legislacao"><h2 class="pg-h2"><span class="pg-num">03</span>Legislação de referência</h2>
 
-    </div>
+<div class="ds-grid">
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank">Constituição Federal de 1988</a>
+<span>Art. 21, XI — competência da União para telecomunicações</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/leis/l4117compilada.htm" target="_blank">Código Brasileiro de Telecomunicações</a>
+<span>Lei nº 4.117, de 27 de agosto de 1962</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm" target="_blank">Lei das Concessões</a>
+<span>Lei nº 8.987, de 13 de fevereiro de 1995</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc08.htm" target="_blank">Emenda Constitucional nº 8</a>
+<span>De 15 de agosto de 1995 — desconstitucionalização do monopólio</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://legislacao.anatel.gov.br/leis/473-lei-9295" target="_blank">Lei Mínima</a>
+<span>Lei nº 9.295, de 19 de julho de 1996</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/leis/l9472.htm" target="_blank">Lei Geral de Telecomunicações (LGT)</a>
+<span>Lei nº 9.472, de 16 de julho de 1997</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm" target="_blank">Marco Civil da Internet</a>
+<span>Lei nº 12.965, de 23 de abril de 2014</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13879.htm" target="_blank">Novo Marco Legal das Telecomunicações</a>
+<span>Lei nº 13.879, de 3 de outubro de 2019</span>
+</div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<div>
+<a href="https://www.anatel.gov.br/legislacao/resolucoes/2016/911-resolucao-671" target="_blank">Regulamento de Uso do Espectro de Radiofrequências</a>
+<span>Resolução Anatel nº 671, de 3 de novembro de 2016</span>
+</div>
+</div>
+</div>
+</section><section class="pg-sec" id="orgao-regulador"><h2 class="pg-h2"><span class="pg-num">04</span>Órgão regulador e tributos setoriais</h2>
 
-    <div style="margin-top:1.25rem;">
-      <a class="apoio-item" href="regulacao_telecom/casos_eb.html" style="color:inherit;">
-        <div>
-          <h4>Estudos de Caso do Exército Brasileiro</h4>
-          <p>Experiências e situações para discussão dos aspectos regulatórios abordados nas três sessões.</p>
-        </div>
-      </a>
-    </div>
-  </section>
+<div class="apoio-grid">
+<a class="apoio-item" href="https://www.gov.br/anatel/pt-br" style="color:inherit;" target="_blank">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20"><circle cx="10" cy="10" fill="none" r="7" stroke="#00c2ff" stroke-width="1.4"></circle><line stroke="#00c2ff" stroke-width="1.2" x1="3" x2="17" y1="10" y2="10"></line><path d="M10 3c2.5 2 2.5 12 0 14M10 3c-2.5 2-2.5 12 0 14" stroke="#00c2ff" stroke-width="1"></path></svg>
+<div>
+<h4>Anatel — Agência Nacional de Telecomunicações</h4>
+<p>Órgão regulador criado pela LGT, responsável pela outorga, fiscalização e administração do espectro de radiofrequências.</p>
+</div>
+</a>
+<div class="apoio-item">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20"><rect fill="none" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" width="16" x="2" y="4"></rect><line stroke="#7c3aed" stroke-width="1.2" x1="2" x2="18" y1="8" y2="8"></line></svg>
+<div>
+<h4>FISTEL</h4>
+<p>Fundo de Fiscalização das Telecomunicações — custeia a fiscalização exercida pela Anatel sobre as estações de telecomunicações.</p>
+</div>
+</div>
+<div class="apoio-item">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20"><rect fill="none" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" width="16" x="2" y="4"></rect><line stroke="#7c3aed" stroke-width="1.2" x1="2" x2="18" y1="8" y2="8"></line></svg>
+<div>
+<h4>FUST</h4>
+<p>Fundo de Universalização dos Serviços de Telecomunicações — financia a expansão do acesso a serviços de telecomunicações e banda larga.</p>
+</div>
+</div>
+<div class="apoio-item">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20"><rect fill="none" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" width="16" x="2" y="4"></rect><line stroke="#7c3aed" stroke-width="1.2" x1="2" x2="18" y1="8" y2="8"></line></svg>
+<div>
+<h4>FUNTTEL</h4>
+<p>Fundo para o Desenvolvimento Tecnológico das Telecomunicações — estimula inovação, capacitação e competitividade no setor.</p>
+</div>
+</div>
+</div>
+</section><section class="pg-sec" id="noticias"><h2 class="pg-h2"><span class="pg-num">05</span>Notícias e busca regulatória</h2>
 
-  <!-- LEGISLAÇÃO DE REFERÊNCIA -->
-  <section class="section" id="legislacao">
-    <p class="section-title">03 / legislação de referência</p>
-    <div class="ds-grid">
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank">Constituição Federal de 1988</a>
-          <span>Art. 21, XI — competência da União para telecomunicações</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/leis/l4117compilada.htm" target="_blank">Código Brasileiro de Telecomunicações</a>
-          <span>Lei nº 4.117, de 27 de agosto de 1962</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm" target="_blank">Lei das Concessões</a>
-          <span>Lei nº 8.987, de 13 de fevereiro de 1995</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc08.htm" target="_blank">Emenda Constitucional nº 8</a>
-          <span>De 15 de agosto de 1995 — desconstitucionalização do monopólio</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://legislacao.anatel.gov.br/leis/473-lei-9295" target="_blank">Lei Mínima</a>
-          <span>Lei nº 9.295, de 19 de julho de 1996</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/leis/l9472.htm" target="_blank">Lei Geral de Telecomunicações (LGT)</a>
-          <span>Lei nº 9.472, de 16 de julho de 1997</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm" target="_blank">Marco Civil da Internet</a>
-          <span>Lei nº 12.965, de 23 de abril de 2014</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13879.htm" target="_blank">Novo Marco Legal das Telecomunicações</a>
-          <span>Lei nº 13.879, de 3 de outubro de 2019</span>
-        </div>
-      </div>
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <div>
-          <a href="https://www.anatel.gov.br/legislacao/resolucoes/2016/911-resolucao-671" target="_blank">Regulamento de Uso do Espectro de Radiofrequências</a>
-          <span>Resolução Anatel nº 671, de 3 de novembro de 2016</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ÓRGÃO REGULADOR E TRIBUTOS -->
-  <section class="section" id="orgao-regulador">
-    <p class="section-title">04 / órgão regulador e tributos setoriais</p>
-    <div class="apoio-grid">
-
-      <a class="apoio-item" href="https://www.gov.br/anatel/pt-br" target="_blank" style="color:inherit;">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#00c2ff" stroke-width="1.4" fill="none"/><line x1="3" y1="10" x2="17" y2="10" stroke="#00c2ff" stroke-width="1.2"/><path d="M10 3c2.5 2 2.5 12 0 14M10 3c-2.5 2-2.5 12 0 14" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div>
-          <h4>Anatel — Agência Nacional de Telecomunicações</h4>
-          <p>Órgão regulador criado pela LGT, responsável pela outorga, fiscalização e administração do espectro de radiofrequências.</p>
-        </div>
-      </a>
-
-      <div class="apoio-item">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" fill="none"/><line x1="2" y1="8" x2="18" y2="8" stroke="#7c3aed" stroke-width="1.2"/></svg>
-        <div>
-          <h4>FISTEL</h4>
-          <p>Fundo de Fiscalização das Telecomunicações — custeia a fiscalização exercida pela Anatel sobre as estações de telecomunicações.</p>
-        </div>
-      </div>
-
-      <div class="apoio-item">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" fill="none"/><line x1="2" y1="8" x2="18" y2="8" stroke="#7c3aed" stroke-width="1.2"/></svg>
-        <div>
-          <h4>FUST</h4>
-          <p>Fundo de Universalização dos Serviços de Telecomunicações — financia a expansão do acesso a serviços de telecomunicações e banda larga.</p>
-        </div>
-      </div>
-
-      <div class="apoio-item">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#7c3aed" stroke-width="1.4" fill="none"/><line x1="2" y1="8" x2="18" y2="8" stroke="#7c3aed" stroke-width="1.2"/></svg>
-        <div>
-          <h4>FUNTTEL</h4>
-          <p>Fundo para o Desenvolvimento Tecnológico das Telecomunicações — estimula inovação, capacitação e competitividade no setor.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- NOTÍCIAS & MOTOR DE BUSCA -->
-  <section class="section" id="noticias">
-    <p class="section-title">05 / notícias &amp; busca regulatória</p>
-
-    <div class="search-panel">
-      <p class="hint">Busque um termo (ex.: "FISTEL", "espectro 5G", "RGST") diretamente nas principais fontes de regulação de telecomunicações. A busca abre em uma nova aba, usando o Google restrito aos sites marcados abaixo.</p>
-      <form class="search-form" action="https://www.google.com/search" method="get" target="_blank" onsubmit="return prepSearch(this)">
-        <input type="text" name="q" id="regsearch" placeholder="Buscar em fontes regulatórias oficiais e especializadas…" autocomplete="off" required>
-        <button type="submit">Buscar →</button>
-        <div class="search-scope">
-          <label><input type="checkbox" value="site:gov.br/anatel" checked> gov.br/anatel</label>
-          <label><input type="checkbox" value="site:anatel.gov.br" checked> anatel.gov.br</label>
-          <label><input type="checkbox" value="site:planalto.gov.br" checked> planalto.gov.br</label>
-          <label><input type="checkbox" value="site:teletime.com.br" checked> TELETIME</label>
-          <label><input type="checkbox" value="site:telesintese.com.br" checked> TeleSíntese</label>
-          <label><input type="checkbox" value="site:mobiletime.com.br" checked> MobileTime</label>
-          <label><input type="checkbox" value="site:jota.info" checked> JOTA</label>
-          <label><input type="checkbox" value="site:itu.int"> ITU/UIT</label>
-        </div>
-      </form>
-    </div>
-
-    <p class="section-title" style="margin-top:2rem;">resumo de notícias recentes</p>
-    <div class="news-grid">
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s2">Sessão 2</span><span class="news-tag date">out/2025</span></div>
-        <h4>RGST consolida mais de 30 resoluções em um único regulamento</h4>
-        <p>A Anatel aprovou o Regulamento Geral dos Serviços de Telecomunicações, a maior simplificação regulatória de sua história — 25 anos após ser proposta pela primeira vez.</p>
-        <div class="news-links">
-          <a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-conclui-etapa-de-simplificacao-e-consolidacao-regulatoria" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao2_aspectos_regulatorios.html#slide-12">Ver na Sessão 2 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s2">Sessão 2</span><span class="news-tag date">2025 · STF</span></div>
-        <h4>ADI 7787 questiona valores de TFI e TFF no STF</h4>
-        <p>Operadoras contestam a proporcionalidade das taxas do FISTEL frente ao custo real de fiscalização da Anatel. Julgamento no plenário virtual já foi adiado mais de uma vez.</p>
-        <div class="news-links">
-          <a href="https://teletime.com.br/07/05/2026/stf-adia-julgamento-das-taxas-do-fistel-teles-rebatem-agu-e-pgr/" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao2_aspectos_regulatorios.html#slide-11">Ver na Sessão 2 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2024-2025 · TCU</span></div>
-        <h4>Fim dos bens reversíveis: Oi, Telefônica, Claro e Algar migram para autorização</h4>
-        <p>TCU homologa acordos que encerram décadas de litígio sobre bens reversíveis do STFC, convertendo-os em compromissos de investimento.</p>
-        <div class="news-links">
-          <a href="https://telesintese.com.br/tcu-aprova-acordo-de-r-240-milhoes-entre-anatel-e-algar-para-migracao-do-stfc/" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-13">Ver na Sessão 3 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2026</span></div>
-        <h4>Anatel reavalia regime público do STFC para 2026</h4>
-        <p>Novo edital de concessão restringe o regime público a cerca de 14.800 localidades pouco competitivas — LDN e LDI ficam fora do escopo.</p>
-        <div class="news-links">
-          <a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-realizou-audiencia-publica-sobre-reavaliacao-de-regras-relacionadas-a-exploracao-do-stfc" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-14">Ver na Sessão 3 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2025</span></div>
-        <h4>Programa Escolas Conectadas ultrapassa 73 mil escolas via FUST</h4>
-        <p>Novo edital de R$ 400 milhões deve levar banda larga a mais 5 mil escolas públicas, ampliando o uso do fundo para além da telefonia fixa.</p>
-        <div class="news-links">
-          <a href="https://www.gov.br/mcom/pt-br/noticias/2025/Julho/ministerio-das-comunicacoes-divulga-resultado-de-edital-para-levar-internet-banda-larga-e-wi-fi-a-mais-de-2-mil-escolas-publicas" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-27">Ver na Sessão 3 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">Consulta pública</span></div>
-        <h4>Exército se opõe a trechos da atualização do PDFF</h4>
-        <p>Em consulta pública, o Exército Brasileiro pede a manutenção de resoluções específicas sobre faixas de uso militar, diante da simplificação proposta pela Anatel.</p>
-        <div class="news-links">
-          <a href="https://www.telesintese.com.br/exercito-nao-quer-o-fim-de-regras-de-frequencias-proposto-pela-anatel/" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-23">Ver na Sessão 3 →</a>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-tags"><span class="news-tag s1">Sessão 1</span><span class="news-tag date">2008 · histórico</span></div>
-        <h4>O estudo de 2008 que antecipou o RGST</h4>
-        <p>O Estudo Técnico da Anatel de 2008 (PGR) já propunha simplificar e convergir a regulação do setor — meta que só se concretizou plenamente em 2025.</p>
-        <div class="news-links">
-          <a href="https://www.anatel.gov.br/legislacao/resolucoes/2008/11-resolucao-516" target="_blank">Fonte →</a>
-          <a href="regulacao_telecom/sessao1_aspectos_regulatorios.html#slide-12">Ver na Sessão 1 →</a>
-        </div>
-      </div>
-
-    </div>
-
-    <p class="section-title" style="margin-top:2rem;">sites importantes sobre aspectos regulatórios</p>
-    <div class="ds-grid">
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.gov.br/anatel/pt-br/legislacao" target="_blank">Anatel — Legislação</a><span>Resoluções, leis e atos normativos do setor</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias" target="_blank">Anatel — Notícias</a><span>Comunicados oficiais e consultas públicas</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://teletime.com.br" target="_blank">TELETIME</a><span>Cobertura diária do setor de telecom no Brasil</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.telesintese.com.br" target="_blank">TeleSíntese</a><span>Análises e bastidores da regulação de telecom</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.mobiletime.com.br" target="_blank">MobileTime</a><span>Mercado móvel, espectro e novas tecnologias</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.jota.info" target="_blank">JOTA</a><span>Cobertura jurídica e regulatória, incl. STF/Anatel</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.itu.int" target="_blank">ITU / UIT</a><span>Padrões e regiões internacionais de radiofrequência</span></div>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="#00c2ff" stroke-width="1"/></svg>
-        <div><a href="https://www.gov.br/anatel/pt-br/regulado/radiofrequencia/atribuicao-destinacao-e-distribuicao-de-faixas" target="_blank">PDFF — Anatel</a><span>Plano de Atribuição, Destinação e Distribuição de Frequências</span></div>
-      </div>
-    </div>
-  </section>
-
+<div class="search-panel">
+<p class="hint">Busque um termo (ex.: "FISTEL", "espectro 5G", "RGST") diretamente nas principais fontes de regulação de telecomunicações. A busca abre em uma nova aba, usando o Google restrito aos sites marcados abaixo.</p>
+<form action="https://www.google.com/search" class="search-form" method="get" onsubmit="return prepSearch(this)" target="_blank">
+<input autocomplete="off" id="regsearch" name="q" placeholder="Buscar em fontes regulatórias oficiais e especializadas…" required="" type="text"/>
+<button type="submit">Buscar →</button>
+<div class="search-scope">
+<label><input checked="" type="checkbox" value="site:gov.br/anatel"/> gov.br/anatel</label>
+<label><input checked="" type="checkbox" value="site:anatel.gov.br"/> anatel.gov.br</label>
+<label><input checked="" type="checkbox" value="site:planalto.gov.br"/> planalto.gov.br</label>
+<label><input checked="" type="checkbox" value="site:teletime.com.br"/> TELETIME</label>
+<label><input checked="" type="checkbox" value="site:telesintese.com.br"/> TeleSíntese</label>
+<label><input checked="" type="checkbox" value="site:mobiletime.com.br"/> MobileTime</label>
+<label><input checked="" type="checkbox" value="site:jota.info"/> JOTA</label>
+<label><input type="checkbox" value="site:itu.int"/> ITU/UIT</label>
+</div>
+</form>
 </div>
 
-<!-- MODAIS DAS SESSÕES (conteúdo em construção) -->
+<div class="news-grid pg-cards">
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s2">Sessão 2</span><span class="news-tag date">out/2025</span></div>
+<h4>RGST consolida mais de 30 resoluções em um único regulamento</h4>
+<p>A Anatel aprovou o Regulamento Geral dos Serviços de Telecomunicações, a maior simplificação regulatória de sua história — 25 anos após ser proposta pela primeira vez.</p>
+<div class="news-links">
+<a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-conclui-etapa-de-simplificacao-e-consolidacao-regulatoria" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao2_aspectos_regulatorios.html#slide-12">Ver na Sessão 2 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s2">Sessão 2</span><span class="news-tag date">2025 · STF</span></div>
+<h4>ADI 7787 questiona valores de TFI e TFF no STF</h4>
+<p>Operadoras contestam a proporcionalidade das taxas do FISTEL frente ao custo real de fiscalização da Anatel. Julgamento no plenário virtual já foi adiado mais de uma vez.</p>
+<div class="news-links">
+<a href="https://teletime.com.br/07/05/2026/stf-adia-julgamento-das-taxas-do-fistel-teles-rebatem-agu-e-pgr/" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao2_aspectos_regulatorios.html#slide-11">Ver na Sessão 2 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2024-2025 · TCU</span></div>
+<h4>Fim dos bens reversíveis: Oi, Telefônica, Claro e Algar migram para autorização</h4>
+<p>TCU homologa acordos que encerram décadas de litígio sobre bens reversíveis do STFC, convertendo-os em compromissos de investimento.</p>
+<div class="news-links">
+<a href="https://telesintese.com.br/tcu-aprova-acordo-de-r-240-milhoes-entre-anatel-e-algar-para-migracao-do-stfc/" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-13">Ver na Sessão 3 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2026</span></div>
+<h4>Anatel reavalia regime público do STFC para 2026</h4>
+<p>Novo edital de concessão restringe o regime público a cerca de 14.800 localidades pouco competitivas — LDN e LDI ficam fora do escopo.</p>
+<div class="news-links">
+<a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-realizou-audiencia-publica-sobre-reavaliacao-de-regras-relacionadas-a-exploracao-do-stfc" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-14">Ver na Sessão 3 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">2025</span></div>
+<h4>Programa Escolas Conectadas ultrapassa 73 mil escolas via FUST</h4>
+<p>Novo edital de R$ 400 milhões deve levar banda larga a mais 5 mil escolas públicas, ampliando o uso do fundo para além da telefonia fixa.</p>
+<div class="news-links">
+<a href="https://www.gov.br/mcom/pt-br/noticias/2025/Julho/ministerio-das-comunicacoes-divulga-resultado-de-edital-para-levar-internet-banda-larga-e-wi-fi-a-mais-de-2-mil-escolas-publicas" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-27">Ver na Sessão 3 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s3">Sessão 3</span><span class="news-tag date">Consulta pública</span></div>
+<h4>Exército se opõe a trechos da atualização do PDFF</h4>
+<p>Em consulta pública, o Exército Brasileiro pede a manutenção de resoluções específicas sobre faixas de uso militar, diante da simplificação proposta pela Anatel.</p>
+<div class="news-links">
+<a href="https://www.telesintese.com.br/exercito-nao-quer-o-fim-de-regras-de-frequencias-proposto-pela-anatel/" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao3_aspectos_regulatorios.html#slide-23">Ver na Sessão 3 →</a>
+</div>
+</div>
+<div class="news-card pc-card">
+<div class="news-tags"><span class="news-tag s1">Sessão 1</span><span class="news-tag date">2008 · histórico</span></div>
+<h4>O estudo de 2008 que antecipou o RGST</h4>
+<p>O Estudo Técnico da Anatel de 2008 (PGR) já propunha simplificar e convergir a regulação do setor — meta que só se concretizou plenamente em 2025.</p>
+<div class="news-links">
+<a href="https://www.anatel.gov.br/legislacao/resolucoes/2008/11-resolucao-516" target="_blank">Fonte →</a>
+<a href="regulacao_telecom/sessao1_aspectos_regulatorios.html#slide-12">Ver na Sessão 1 →</a>
+</div>
+</div>
+</div>
 
-
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <p>© 2026 · Prof. Clayton J A Silva · IME — Instituto Militar de Engenharia</p>
-    <p><a href="https://claytonjasilva.github.io">← voltar para home</a></p>
+<div class="ds-grid">
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.gov.br/anatel/pt-br/legislacao" target="_blank">Anatel — Legislação</a><span>Resoluções, leis e atos normativos do setor</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias" target="_blank">Anatel — Notícias</a><span>Comunicados oficiais e consultas públicas</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://teletime.com.br" target="_blank">TELETIME</a><span>Cobertura diária do setor de telecom no Brasil</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.telesintese.com.br" target="_blank">TeleSíntese</a><span>Análises e bastidores da regulação de telecom</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.mobiletime.com.br" target="_blank">MobileTime</a><span>Mercado móvel, espectro e novas tecnologias</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.jota.info" target="_blank">JOTA</a><span>Cobertura jurídica e regulatória, incl. STF/Anatel</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.itu.int" target="_blank">ITU / UIT</a><span>Padrões e regiões internacionais de radiofrequência</span></div>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="8" y2="8"></line></svg>
+<div><a href="https://www.gov.br/anatel/pt-br/regulado/radiofrequencia/atribuicao-destinacao-e-distribuicao-de-faixas" target="_blank">PDFF — Anatel</a><span>Plano de Atribuição, Destinação e Distribuição de Frequências</span></div>
+</div>
+</div>
+</section>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
   </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
 </footer>
-
 <script>
   function prepSearch(form) {
     var q = document.getElementById('regsearch');
@@ -608,6 +327,5 @@
     return true;
   }
 </script>
-
 </body>
 </html>

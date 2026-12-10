@@ -1,475 +1,187 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema-padrao="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sistemas Digitais — Prof. Clayton J A Silva</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Digitais — Prof. Clayton J A Silva</title>
+<meta name="description" content="Sistemas Digitais">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
 <script src="/assets/identidade/tema.js"></script>
-  <style>
-    :root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--page) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 0;
-    }
-    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .nav-brand { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
-    .nav-links a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* ── HERO ── */
-    .hero { padding: 5rem 0 3.5rem; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 40px 40px; opacity: 0.3;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
-    }
-    .hero-eyebrow {
-      font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
-      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-    h1 strong { font-weight: 600; color: var(--accent); }
-    .hero-sub { font-size: 0.88rem; color: var(--muted); font-family: var(--font-mono); margin-bottom: 2rem; }
-
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag {
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
-      background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
-      border-radius: 4px; padding: 0.25rem 0.6rem;
-    }
-
-    /* ── SECTION ── */
-    .section { padding: 3rem 0; border-top: 1px solid var(--border); }
-    .section-title {
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent);
-      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; }
-
-    /* ── AGENDA TABLE ── */
-    .agenda-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-    thead tr { background: var(--tag-bg); border-bottom: 1px solid var(--border); }
-    thead th { padding: 0.75rem 1rem; text-align: left; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
-    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: color-mix(in srgb, var(--ink) 2%, transparent); }
-    tbody td { padding: 0.75rem 1rem; color: var(--muted); }
-    tbody td:first-child { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
-    tbody td:last-child { color: var(--text); }
-    .row-ap { background: color-mix(in srgb, var(--link) 4%, transparent); }
-    .row-ap td { color: var(--accent) !important; font-weight: 600; }
-    .row-as { background: color-mix(in srgb, var(--brand) 6%, transparent); }
-    .row-as td { color: var(--accent2) !important; font-weight: 600; }
-    .row-feriado td { color: var(--muted) !important; font-style: italic; }
-
-    /* ── CONTEÚDO GRID ── */
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .content-card {
-      background: var(--surface);
-      padding: 1.25rem 1.5rem;
-      display: flex; gap: 1rem; align-items: flex-start;
-      transition: background 0.2s;
-    }
-    .content-card:hover { background: var(--sunken); }
-    .content-num {
-      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
-      background: color-mix(in srgb, var(--link) 8%, transparent); border: 1px solid color-mix(in srgb, var(--link) 20%, transparent);
-      border-radius: 3px; padding: 0.2rem 0.5rem; white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem;
-    }
-    .content-card a { font-size: 0.875rem; color: var(--text); font-weight: 500; line-height: 1.4; }
-    .content-card a:hover { color: var(--accent); text-decoration: none; }
-
-    /* ── PRÁTICAS ── */
-    .praticas-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 0.6rem;
-    }
-    .pratica-item {
-      background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.9rem 1.1rem; display: flex; gap: 0.75rem; align-items: center;
-      transition: border-color 0.2s;
-    }
-    .pratica-item:hover { border-color: var(--accent2); }
-    .pratica-num {
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2);
-      background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
-      border-radius: 3px; padding: 0.15rem 0.45rem; white-space: nowrap; flex-shrink: 0;
-    }
-    .pratica-item a { font-size: 0.85rem; color: var(--text); }
-    .pratica-item a:hover { color: var(--accent2); text-decoration: none; }
-
-    /* ── AVALIAÇÕES ── */
-    .aval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
-    .aval-card {
-      border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
-      background: var(--surface); display: flex; flex-direction: column; gap: 0.75rem;
-      position: relative; overflow: hidden;
-    }
-    .aval-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    }
-    .aval-card.ap::before { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--link) 30%, transparent)); }
-    .aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), color-mix(in srgb, var(--brand) 30%, transparent)); }
-    .aval-badge {
-      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-      padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; width: fit-content;
-    }
-    .badge-ap { background: color-mix(in srgb, var(--link) 10%, transparent); border: 1px solid color-mix(in srgb, var(--link) 25%, transparent); color: var(--accent); }
-    .badge-ac { background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); color: var(--accent2); }
-    .aval-card h3 { font-size: 0.95rem; font-weight: 600; }
-    .aval-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .aval-list li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.5rem; }
-    .aval-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
-
-    /* ── DATASHEETS ── */
-    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.6rem; }
-    .ds-item {
-      background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.85rem 1rem; display: flex; gap: 0.75rem; align-items: center;
-      transition: border-color 0.2s;
-    }
-    .ds-item:hover { border-color: var(--accent); }
-    .ds-icon { flex-shrink: 0; }
-    .ds-item a { font-size: 0.82rem; color: var(--text); font-family: var(--font-mono); }
-    .ds-item a:hover { color: var(--accent); text-decoration: none; }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
-    footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    footer p { font-size: 0.82rem; color: var(--muted); font-family: var(--font-mono); }
-
-    @media (max-width: 600px) {
-      .hero { padding: 3.5rem 0 2.5rem; }
-      h1 { font-size: 1.8rem; }
-    }
-  svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
-</style>
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="container">
-    <a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
-    <ul class="nav-links">
-      <li><a href="#agenda">agenda</a></li>
-      <li><a href="sisdig_aulas/grid.html">grid</a></li>
-      <li><a href="#conteudo">conteúdo</a></li>
-      <li><a href="sisdig_aulas/praticas.html">práticas</a></li>
-      <li><a href="sisdig_aulas/quiz.html">exercícios</a></li>
-      <li><a href="#avaliacoes">avaliações</a></li>
-      <li><a href="#datasheets">datasheets</a></li>
-      <li><a href="#ferramentas">material de apoio</a></li>
-      <li><a href="https://claytonjasilva.github.io">← home</a></li>
-    </ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas" aria-current="page">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
   </div>
-</nav>
+</header>
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#agenda"><span>01</span><span>Agenda</span></a></li><li><a href="#grid"><span>02</span><span>Grid da disciplina</span></a></li><li><a href="#conteudo"><span>03</span><span>Conteúdo das aulas</span></a></li><li><a href="#praticas"><span>04</span><span>Práticas de laboratório</span></a></li><li><a href="#avaliacoes"><span>05</span><span>Avaliações</span></a></li><li><a href="#exercicios"><span>06</span><span>Banco de exercícios</span></a></li><li><a href="#datasheets"><span>07</span><span>Datasheets de referência</span></a></li><li><a href="#ferramentas"><span>08</span><span>Material de apoio</span></a></li></ol></nav><div class="pg-panel pg-side-panel"><span class="pc-eyebrow">Área do aluno</span><a href="/aluno/">Formulários, índice de engajamento e notas</a></div></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / <a href="/#disciplinas">Disciplinas</a> / Sistemas Digitais</span>
+<dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Sistemas Digitais</dd></div><div><dt>Instituição</dt><dd>Ibmec RJ</dd></div><div><dt>Documento</dt><dd>Página da disciplina</dd></div><div><dt>Atualizado</dt><dd>09/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Sistemas Digitais</h1><p class="pg-lead">Ibmec RJ · Engenharia de Computação. Álgebra booleana, circuitos combinacionais, flip-flops, máquinas de estado, registradores e contadores.</p></div>
+<div class="pc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Avaliação continuada</strong>A nota combina o índice de engajamento, os formulários e o teste em sala. Acompanhe na <a href="/aluno/">área do aluno</a>.</div></div>
+<section class="pg-sec" id="agenda"><h2 class="pg-h2"><span class="pg-num">01</span>Agenda</h2><p class="pg-txt">Sequência didática prevista. Datas e horários seguem o calendário de cada turma.</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>Aula</th><th>Conteúdo</th><th></th></tr></thead><tbody><tr><td class="pc-mono">01</td><td>Introdução ao curso · Cap. 1 — Sinais digitais e analógicos</td><td></td></tr><tr><td class="pc-mono">02</td><td>Cap. 2 — Álgebra Booleana e Portas Lógicas</td><td></td></tr><tr><td class="pc-mono">03</td><td>Cap. 2 — Álgebra Booleana (cont.)</td><td></td></tr><tr><td class="pc-mono">04</td><td>Cap. 3 — Projeto de circuitos combinacionais</td><td></td></tr><tr><td class="pc-mono">05</td><td>Cap. 3 — Mapa K · Cap. 4 — Somadores</td><td></td></tr><tr><td class="pc-mono">06</td><td>Cap. 4 — Subtratores · Cap. 5 — Comparadores</td><td></td></tr><tr><td class="pc-mono">07</td><td>Revisão geral — Cap. 1 a 5</td><td></td></tr><tr><td class="pc-mono">08</td><td>Aplicação da AP1</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP1</span></td></tr><tr><td class="pc-mono">09</td><td>Mostra dos resultados da AP1 · Cap. 6 — Codificadores/Decodificadores</td><td></td></tr><tr><td class="pc-mono">10</td><td>Cap. 6 — Codificadores/Decodificadores (cont.)</td><td></td></tr><tr><td class="pc-mono">11</td><td>Cap. 7 — Multiplexadores</td><td></td></tr><tr><td class="pc-mono">12</td><td>Cap. 8 — Fundamentos de Máquinas Sequenciais</td><td></td></tr><tr><td class="pc-mono">13</td><td>Cap. 9 — Memória, Células Binárias e Flip-Flops</td><td></td></tr><tr><td class="pc-mono">14</td><td>Teste de AC - Revisão de AP2</td><td><span class="pc-tag pc-tag--scheduled">Teste</span></td></tr><tr><td class="pc-mono">15</td><td>Aplicação da AP2</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP2</span></td></tr><tr><td class="pc-mono">16</td><td>Mostra AP2</td><td></td></tr><tr><td class="pc-mono">17</td><td>Aplicação da AS</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AS</span></td></tr></tbody></table></div></section><section class="pg-sec" id="grid"><h2 class="pg-h2"><span class="pg-num">02</span>Grid da disciplina</h2>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <p class="hero-eyebrow">Ibmec RJ — Engenharia da Computação</p>
-    <h1>Sistemas<br><strong>Digitais</strong></h1>
-    <p class="hero-sub">Prof. Clayton J A Silva · Rev 2026.2 · sextas-feiras, 7h30–11h40</p>
-    <div class="hero-tags">
-      <span class="tag">Álgebra Booleana</span>
-      <span class="tag">Circuitos Combinacionais</span>
-      <span class="tag">Flip-Flops</span>
-      <span class="tag">Máquinas de Estado</span>
-      <span class="tag">Registradores</span>
-      <span class="tag">Contadores</span>
-    </div>
-  </div>
-</section>
-
-<div class="container">
-
-  <!-- AGENDA -->
-  <section class="section" id="agenda">
-    <p class="section-title">01 / agenda — 2026.2 · sextas-feiras, 7h30–11h40</p>
-    <div class="agenda-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Data</th>
-            <th>Conteúdo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>07/08/2026</td><td>Introdução ao curso · Cap. 1 — Sinais digitais e analógicos</td></tr>
-          <tr><td>14/08/2026</td><td>Cap. 2 — Álgebra Booleana e Portas Lógicas</td></tr>
-          <tr><td>21/08/2026</td><td>Cap. 2 — Álgebra Booleana (cont.)</td></tr>
-          <tr><td>28/08/2026</td><td>Cap. 3 — Projeto de circuitos combinacionais</td></tr>
-          <tr><td>04/09/2026</td><td>Cap. 3 — Mapa K · Cap. 4 — Somadores</td></tr>
-          <tr class="row-feriado"><td>07/09/2026</td><td>Feriado — Independência do Brasil (segunda, não afeta a sexta)</td></tr>
-          <tr><td>11/09/2026</td><td>Cap. 4 — Subtratores · Cap. 5 — Comparadores</td></tr>
-          <tr><td>18/09/2026</td><td>Revisão geral — Cap. 1 a 5</td></tr>
-          <tr class="row-ap"><td>25/09/2026</td><td>▶ Aplicação da AP1 (período 24–30/09)</td></tr>
-          <tr><td>02/10/2026</td><td>Mostra dos resultados da AP1 · Cap. 6 — Codificadores/Decodificadores</td></tr>
-          <tr class="row-feriado"><td>12/10/2026</td><td>Feriado — Nossa Senhora Aparecida (segunda, não afeta a sexta)</td></tr>
-          <tr><td>09/10/2026</td><td>Cap. 6 — Codificadores/Decodificadores (cont.)</td></tr>
-          <tr><td>16/10/2026</td><td>Cap. 7 — Multiplexadores</td></tr>
-          <tr><td>23/10/2026</td><td>Cap. 8 — Fundamentos de Máquinas Sequenciais</td></tr>
-          <tr><td>30/10/2026</td><td>Cap. 9 — Memória, Células Binárias e Flip-Flops</td></tr>
-          <tr><td>06/11/2026</td><td>Teste de AC - Revisão de AP2</td></tr>
-          <tr class="row-ap"><td>13/11/2026</td><td>▶ Aplicação da AP2 (período 12–18/11)</td></tr>
-          <tr class="row-feriado"><td>20/11/2026</td><td>Feriado — Consciência Negra (sem aula)</td></tr>
-          <tr><td>27/11/2026</td><td>Mostra AP2</td></tr>
-          <tr class="row-as"><td>04/12/2026</td><td>▶ Aplicação da AS</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:1rem; font-family: var(--font-mono); font-size: 0.78rem;"><a href="https://claytonjasilva.github.io/calendario-academico.html">Ver calendário acadêmico institucional completo →</a></p>
-  </section>
-
-  <!-- GRID -->
-  <section class="section" id="grid">
-    <p class="section-title">grid da disciplina</p>
-    <div class="card" style="max-width:500px;">
-      <h3 style="margin-bottom:0.5rem;">Objetivos, conteúdo programático e referências</h3>
-      <p style="margin-bottom:1rem;">Consulte o grid completo da disciplina, com os 5 objetivos de aprendizagem, os 14 tópicos do conteúdo programático e a bibliografia básica e complementar.</p>
-      <a class="card-link" href="sisdig_aulas/grid.html">Ver grid da disciplina →</a>
-    </div>
-  </section>
-
-  <!-- CONTEÚDO -->
-  <section class="section" id="conteudo">
-    <p class="section-title">02 / conteúdo das aulas</p>
-    <div class="content-grid">
-      <div class="content-card"><span class="content-num">Cap 1</span><a href="sisdig_aulas/cap1.html">Sinais Analógicos e Digitais</a></div>
-      <div class="content-card"><span class="content-num">Cap 2</span><a href="sisdig_aulas/cap2.html">Álgebra Booleana e Portas Lógicas</a></div>
-      <div class="content-card"><span class="content-num">Cap 3</span><a href="sisdig_aulas/cap3.html">Projeto de Circuitos Combinacionais</a></div>
-      <div class="content-card"><span class="content-num">Cap 4</span><a href="sisdig_aulas/cap4.html">Circuitos Aritméticos — Somadores e Subtratores</a></div>
-      <div class="content-card"><span class="content-num">Cap 5</span><a href="sisdig_aulas/cap5.html">Circuitos Lógicos — Comparadores</a></div>
-      <div class="content-card"><span class="content-num">Cap 6</span><a href="sisdig_aulas/cap6.html">Circuitos Codificadores e Decodificadores</a></div>
-      <div class="content-card"><span class="content-num">Cap 7</span><div><a href="sisdig_aulas/cap7.html">Circuitos combinacionais MSI — Mux/Demux</a><br><a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI%20-%20Multiplexadores.pdf" target="_blank" rel="noopener" style="font-size:.8rem;">Slides em PDF</a></div></div>
-      <div class="content-card"><span class="content-num">Cap 8</span><a href="sisdig_aulas/cap8.html">Fundamentos de Máquinas Sequenciais</a></div>
-      <div class="content-card"><span class="content-num">Cap 9</span><a href="sisdig_aulas/cap9.html">Memória — Células de Memória e Flip-Flops</a></div>
-      <div class="content-card"><span class="content-num">Cap 10</span><a href="sisdig_aulas/cap10.html">Aplicações com FF — Registradores</a></div>
-      <div class="content-card"><span class="content-num">Cap 11</span><a href="sisdig_aulas/cap11.html">Aplicações com FF — Divisores de Frequência e Contadores</a></div>
-    </div>
-  </section>
-
-  <!-- PRÁTICAS -->
-  <section class="section" id="praticas">
-    <p class="section-title">04 / práticas de laboratório</p>
-    <div class="card" style="max-width:650px;">
-      <p style="margin-bottom:1rem;">Atividades práticas de análise, simulação e montagem de circuitos digitais.</p>
-      <a class="card-link" href="sisdig_aulas/sisdig_pratica1.html">Prática 1 — Análise, simulação e montagem de circuito lógico →</a>
-      <br>
-      <a class="card-link" href="sisdig_aulas/sisdig_pratica2.html">Prática 2 — Implementação de circuito utilizando somente portas NAND →</a>
-      <br>
-      <a class="card-link" href="sisdig_aulas/sisdig_pratica3.html">Prática 3 — Projeto de um sistema combinacional de segurança →</a>
-      <br>
-      <a class="card-link" href="sisdig_aulas/sisdig_pratica4.html">Prática 4 — Projeto de circuito com condições don't care →</a>
-      <br>
-      <a class="card-link" href="sisdig_aulas/sisdig_pratica5.html">Prática 5 — Projeto de contador assíncrono →</a>
-      
-    </div>
-  </section>
-
-  <!-- EXERCÍCIOS -->
-  <section class="section" id="exercicios">
-    <p class="section-title">banco de exercícios</p>
-    <div class="card" style="max-width:500px;">
-      <h3 style="margin-bottom:0.5rem;">66 exercícios revisados, por área de conhecimento</h3>
-      <p style="margin-bottom:1rem;">Banco filtrável por área, tipo e nível, com roteiro de resolução e marcação de progresso — Conversão A/D, Álgebra Booleana, Portas Lógicas, Combinacionais, Mux, Flip-Flops e mais.</p>
-      <a class="card-link" href="sisdig_aulas/quiz.html">Acessar banco de exercícios →</a>
-    </div>
-  </section>
-
-  <!-- AVALIAÇÕES -->
-  <section class="section" id="avaliacoes">
-    <p class="section-title">05 / avaliações</p>
-    <div class="aval-grid">
-
-      <div class="aval-card ap">
-        <span class="aval-badge badge-ap">AP · 40% cada</span>
-        <h3>Avaliações Bimestrais</h3>
-        <ul class="aval-list">
-          <li><a href="sisdig_aulas/sistemas_digitais_trabalhoap1_26_2.html">Trabalho AP1 — Conferência de carga para inspeção</a></li>
-          <li><a href="https://claytonjasilva.github.io/sisdig_aulas/sisdig_pratica5.html">Trabalho AP2 - Contador Assíncrono</a></li>
-        </ul>
-      </div>
-
-      <div class="aval-card ac">
-        <span class="aval-badge badge-ac">AC · 20%</span>
-        <h3>Avaliação Continuada</h3>
-        <ul class="aval-list">
-          <li><a href="sisdig_aulas/forms/Form 1. Sinais digitais x analógicos. Lógica matemática. - Google Formulários.pdf" target="_blank">Form 1. Sinais digitais x analógicos. Lógica matemática.</a></li>
-          <li><a href="sisdig_aulas/forms/Form 2. Circuitos digitais. Primeiros projetos. - Google Formulários.pdf" target="_blank">Form 2. Circuitos digitais. Primeiros projetos.</a></li>
-          <li><a href="sisdig_aulas/forms/Form 3 - Forma canônica. Mapa K. Projetos de circuitos - Google Formulários.pdf" target="_blank">Form 3. Forma canônica. Mapa K. Projeto de circuitos (com don't care).</a></li>
-          <li><a href="sisdig_aulas/forms/Form 4 - Circuitos combinacionais MSI - Google Formulários.pdf" target="_blank">Form 4 - Circuitos combinacionais MSI</a></li>
-          <li><a href="sisdig_aulas/forms/Form 5 - Fundamentos de máquinas sequenciais - Google Formulários.pdf" target="_blank">Form 5 - Fundamentos de máquinas sequenciais</a></li>
-          <li><a href="sisdig_aulas/forms/Form6-Latch-FF-aplicacoesFF.pdf" target="_blank">Form 6 - Latches, Flip-Flops e aplicações</a></li>
-        </ul>
-      </div>
-
-      <div class="aval-card ap" style="border-color: rgba(0,194,255,0.15);">
-        <span class="aval-badge badge-ap">Sistema de Avaliações</span>
-        <h3>Regras e Pesos</h3>
-        <ul class="aval-list">
-          <li>AC — peso 20% da nota final</li>
-          <li>AP1 — peso 40% da nota final</li>
-          <li>AP2 — peso 40% da nota final</li>
-        </ul>
-        <a href="https://claytonjasilva.github.io/avaliacoes.html" style="font-family:var(--font-mono); font-size:0.78rem; margin-top:0.5rem;">Ver sistema completo →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DATASHEETS -->
-  <section class="section" id="datasheets">
-    <p class="section-title">06 / datasheets de referência</p>
-    <div class="ds-grid">
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD14082BCP_Motorola.pdf" target="_blank">Porta AND — CD14082BCP</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC08N_Philips.pdf" target="_blank">Porta AND — 74HC08N</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC32N_Texas.pdf" target="_blank">Porta OR — SN74HC32N</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4011BE_Texas.pdf" target="_blank">Porta NAND — CD4011BE</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC00N_Philips.pdf" target="_blank">Porta NAND — 74HC00N</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC02N_Texas.pdf" target="_blank">Porta NOR — SN74HC02N</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC04_Philips.pdf" target="_blank">Inversor — SN74HC04</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC151N_Texas.pdf" target="_blank">MUX — SN74HC151N</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4511_Texas.pdf" target="_blank">Coder BCD — CD4511</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4028_Texas.pdf" target="_blank">Decoder BCD-Decimal — CD4018</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC161_Philips.pdf" target="_blank">Counter — 74HC161</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="#7c3aed" stroke-width="1.2" fill="none"/><line x1="5" y1="7" x2="11" y2="7" stroke="#7c3aed" stroke-width="1"/><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="#7c3aed" stroke-width="1"/></svg>
-        <a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74LS283_National.pdf" target="_blank">Adder — 74LS283</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- MATERIAL DE APOIO -->
-  <section class="section" id="ferramentas">
-    <p class="section-title">07 / Material de Apoio</p>
-    <h3 id="slides" style="margin: 0 0 1rem;">Slides</h3>
-    <div class="ds-grid" style="margin-bottom: 2rem;">
-      <div class="ds-item">
-        <a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI.pdf" target="_blank" rel="noopener">Circuitos combinacionais MSI — slides em PDF</a>
-      </div>
-      <div class="ds-item">
-        <a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI%20-%20Multiplexadores.pdf" target="_blank" rel="noopener">Circuitos combinacionais MSI — Mux/Demux — slides em PDF</a>
-      </div>
-      <div class="ds-item">
-        <a href="sisdig_aulas/slides/Circuitos-sequenciais-FF.pdf" target="_blank" rel="noopener">Circuitos sequencias: tipos de Flip-Flops — slides em PDF</a>
-      </div>
-      <div class="ds-item">
-        <a href="sisdig_aulas/slides/Aplicacoes-com-FF.pdf" target="_blank" rel="noopener">Circuitos sequencias: aplicações específicas com Flip-Flops — slides em PDF</a>
-      </div>
-    </div>
-    <h3 id="softwares" style="margin: 0 0 1rem;">Softwares</h3>
-    <p style="color: var(--muted); margin-bottom: 1.5rem; max-width: 600px;">Softwares utilizados para simulação de circuitos digitais, projeto de PCB e programação de microcontroladores ao longo da disciplina.</p>
-    <div class="ds-grid">
-
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="9" rx="1.5" stroke="#00c2ff" stroke-width="1.2"/><line x1="2" y1="6" x2="14" y2="6" stroke="#00c2ff" stroke-width="1"/><circle cx="5" cy="9" r="1" fill="#00c2ff"/><circle cx="9" cy="9" r="1" fill="#00c2ff"/></svg>
-        <a href="https://sourceforge.net/projects/circuit/" target="_blank">Logisim — simulador de circuitos lógicos</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#00c2ff" stroke-width="1.2"/><path d="M5 5h6M5 8h6M5 11h3" stroke="#00c2ff" stroke-width="1"/></svg>
-        <a href="https://easyeda.com/page/download" target="_blank">EasyEDA — projeto de circuitos e PCB</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="#00c2ff" stroke-width="1.2"/><path d="M5 7l2 2-2 2M9 11h2" stroke="#00c2ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <a href="https://www.informer.com/download-atmel-studio/" target="_blank">Atmel Studio 7.0 — IDE para AVR/ATmega</a>
-      </div>
-      <div class="ds-item">
-        <svg class="ds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"/><path d="M8 2v3M8 11v3" stroke="#00c2ff" stroke-width="1.2"/><circle cx="8" cy="8" r="1.5" fill="#00c2ff"/></svg>
-        <a href="https://www.arduino.cc/en/software" target="_blank">Arduino IDE 1.8.15 — programação de microcontroladores</a>
-      </div>
-
-    </div>
-  </section>
-
+<div class="card pg-panel" style="max-width:500px;">
+<h3 style="margin-bottom:0.5rem;">Objetivos, conteúdo programático e referências</h3>
+<p style="margin-bottom:1rem;">Consulte o grid completo da disciplina, com os 5 objetivos de aprendizagem, os 14 tópicos do conteúdo programático e a bibliografia básica e complementar.</p>
+<a class="card-link" href="sisdig_aulas/grid.html">Ver grid da disciplina →</a>
 </div>
+<p class="pg-refnote"><strong>Referências bibliográficas.</strong> As referências básicas e complementares estão no Grid da disciplina, nesta seção.</p></section><section class="pg-sec" id="conteudo"><h2 class="pg-h2"><span class="pg-num">03</span>Conteúdo das aulas</h2>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <p>© 2026 · Prof. Clayton J A Silva · Ibmec RJ</p>
-    <p><a href="https://claytonjasilva.github.io">← voltar para home</a></p>
+<div class="content-grid pg-cards">
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 1</span><a href="sisdig_aulas/cap1.html">Sinais Analógicos e Digitais</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 2</span><a href="sisdig_aulas/cap2.html">Álgebra Booleana e Portas Lógicas</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 3</span><a href="sisdig_aulas/cap3.html">Projeto de Circuitos Combinacionais</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 4</span><a href="sisdig_aulas/cap4.html">Circuitos Aritméticos — Somadores e Subtratores</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 5</span><a href="sisdig_aulas/cap5.html">Circuitos Lógicos — Comparadores</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 6</span><a href="sisdig_aulas/cap6.html">Circuitos Codificadores e Decodificadores</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 7</span><div><a href="sisdig_aulas/cap7.html">Circuitos combinacionais MSI — Mux/Demux</a><br/><a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI%20-%20Multiplexadores.pdf" rel="noopener" style="font-size:.8rem;" target="_blank">Slides em PDF</a></div></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 8</span><a href="sisdig_aulas/cap8.html">Fundamentos de Máquinas Sequenciais</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 9</span><a href="sisdig_aulas/cap9.html">Memória — Células de Memória e Flip-Flops</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 10</span><a href="sisdig_aulas/cap10.html">Aplicações com FF — Registradores</a></div>
+<div class="content-card pc-card"><span class="content-num pc-card__code">Cap 11</span><a href="sisdig_aulas/cap11.html">Aplicações com FF — Divisores de Frequência e Contadores</a></div>
+</div>
+</section><section class="pg-sec" id="praticas"><h2 class="pg-h2"><span class="pg-num">04</span>Práticas de laboratório</h2>
+
+<div class="card pg-panel" style="max-width:650px;">
+<p style="margin-bottom:1rem;">Atividades práticas de análise, simulação e montagem de circuitos digitais. <a href="sisdig_aulas/praticas.html">Ver índice das práticas</a>.</p>
+<a class="card-link" href="sisdig_aulas/sisdig_pratica1.html">Prática 1 — Análise, simulação e montagem de circuito lógico →</a>
+<br/>
+<a class="card-link" href="sisdig_aulas/sisdig_pratica2.html">Prática 2 — Implementação de circuito utilizando somente portas NAND →</a>
+<br/>
+<a class="card-link" href="sisdig_aulas/sisdig_pratica3.html">Prática 3 — Projeto de um sistema combinacional de segurança →</a>
+<br/>
+<a class="card-link" href="sisdig_aulas/sisdig_pratica4.html">Prática 4 — Projeto de circuito com condições don't care →</a>
+<br/>
+<a class="card-link" href="sisdig_aulas/sisdig_pratica5.html">Prática 5 — Projeto de contador assíncrono →</a>
+</div>
+</section><section class="pg-sec" id="avaliacoes"><h2 class="pg-h2"><span class="pg-num">05</span>Avaliações</h2><div class="pg-cards pg-aval">
+<div class="pc-card"><span class="pc-card__code">AP · 40% cada</span><h3>Avaliações bimestrais</h3>
+<p>Cada AP será calculada com base em um trabalho no link abaixo (peso 30%) e uma prova individual (peso 70%).</p>
+<ul class="pg-list"><li><span class="pg-off" data-href="sisdig_aulas/sistemas_digitais_trabalhoap1_26_2.html" aria-disabled="true">Trabalho AP1 — Conferência de carga para inspeção</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li><li><span class="pg-off" data-href="sisdig_aulas/sisdig_pratica5.html" aria-disabled="true">Trabalho AP2 — Contador assíncrono</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li></ul></div>
+<div class="pc-card"><span class="pc-card__code">AC · 20%</span><h3>Avaliação continuada</h3>
+<p>Os formulários de avaliação continuada serão disponibilizados aula a aula, de acordo com o planejamento do semestre, na <a href="/aluno/">área do aluno</a>.</p>
+<p>A nota da AC, de 0 a 10, soma duas partes: 70% vêm da média simples entre o índice de engajamento (tempo de estudo dos capítulos no site) e a média de acertos nos formulários; 30% vêm do teste em sala. O aluno acompanha o índice, os formulários e a nota na área do aluno; o registro oficial é o do sistema acadêmico.</p></div>
+<div class="pc-card"><span class="pc-card__code">Sistema de avaliações</span><h3>Regras e pesos</h3>
+<ul class="pg-list"><li>AC — peso 20% da nota final</li><li>AP1 — peso 40% da nota final</li><li>AP2 — peso 40% da nota final</li><li>Cada AP: trabalho (30%) + prova individual (70%)</li></ul></div>
+</div></section><section class="pg-sec" id="exercicios"><h2 class="pg-h2"><span class="pg-num">06</span>Banco de exercícios</h2>
+
+<div class="card pg-panel" style="max-width:500px;">
+<h3 style="margin-bottom:0.5rem;">66 exercícios revisados, por área de conhecimento</h3>
+<p style="margin-bottom:1rem;">Banco filtrável por área, tipo e nível, com roteiro de resolução e marcação de progresso — Conversão A/D, Álgebra Booleana, Portas Lógicas, Combinacionais, Mux, Flip-Flops e mais.</p>
+<a class="card-link" href="sisdig_aulas/quiz.html">Acessar banco de exercícios →</a>
+</div>
+</section><section class="pg-sec" id="datasheets"><h2 class="pg-h2"><span class="pg-num">07</span>Datasheets de referência</h2>
+
+<div class="ds-grid">
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD14082BCP_Motorola.pdf" target="_blank">Porta AND — CD14082BCP</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC08N_Philips.pdf" target="_blank">Porta AND — 74HC08N</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC32N_Texas.pdf" target="_blank">Porta OR — SN74HC32N</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4011BE_Texas.pdf" target="_blank">Porta NAND — CD4011BE</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC00N_Philips.pdf" target="_blank">Porta NAND — 74HC00N</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC02N_Texas.pdf" target="_blank">Porta NOR — SN74HC02N</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC04_Philips.pdf" target="_blank">Inversor — SN74HC04</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_SN74HC151N_Texas.pdf" target="_blank">MUX — SN74HC151N</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4511_Texas.pdf" target="_blank">Coder BCD — CD4511</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_CD4028_Texas.pdf" target="_blank">Decoder BCD-Decimal — CD4018</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74HC161_Philips.pdf" target="_blank">Counter — 74HC161</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 2h7l3 3v9H3V2z" fill="none" stroke="#7c3aed" stroke-width="1.2"></path><line stroke="#7c3aed" stroke-width="1" x1="5" x2="11" y1="7" y2="7"></line><line stroke="#7c3aed" stroke-width="1" x1="5" x2="9" y1="9.5" y2="9.5"></line></svg>
+<a href="https://github.com/claytonjasilva/claytonjasilva.github.io/blob/main/sisdig_aulas/sistemas_digitais_datasheet_74LS283_National.pdf" target="_blank">Adder — 74LS283</a>
+</div>
+</div>
+</section><section class="pg-sec" id="ferramentas"><h2 class="pg-h2"><span class="pg-num">08</span>Material de apoio</h2>
+
+<h3 class="pg-h3" id="slides" style="margin: 0 0 1rem;">Slides</h3>
+<div class="ds-grid" style="margin-bottom: 2rem;">
+<div class="ds-item">
+<a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI.pdf" rel="noopener" target="_blank">Circuitos combinacionais MSI — slides em PDF</a>
+</div>
+<div class="ds-item">
+<a href="sisdig_aulas/slides/Circuitos%20combinacionais%20MSI%20-%20Multiplexadores.pdf" rel="noopener" target="_blank">Circuitos combinacionais MSI — Mux/Demux — slides em PDF</a>
+</div>
+<div class="ds-item">
+<a href="sisdig_aulas/slides/Circuitos-sequenciais-FF.pdf" rel="noopener" target="_blank">Circuitos sequencias: tipos de Flip-Flops — slides em PDF</a>
+</div>
+<div class="ds-item">
+<a href="sisdig_aulas/slides/Aplicacoes-com-FF.pdf" rel="noopener" target="_blank">Circuitos sequencias: aplicações específicas com Flip-Flops — slides em PDF</a>
+</div>
+</div>
+<h3 class="pg-h3" id="softwares" style="margin: 0 0 1rem;">Softwares</h3>
+<p style="color: var(--muted); margin-bottom: 1.5rem; max-width: 600px;">Softwares utilizados para simulação de circuitos digitais, projeto de PCB e programação de microcontroladores ao longo da disciplina.</p>
+<div class="ds-grid">
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><rect height="9" rx="1.5" stroke="#00c2ff" stroke-width="1.2" width="12" x="2" y="3"></rect><line stroke="#00c2ff" stroke-width="1" x1="2" x2="14" y1="6" y2="6"></line><circle cx="5" cy="9" fill="#00c2ff" r="1"></circle><circle cx="9" cy="9" fill="#00c2ff" r="1"></circle></svg>
+<a href="https://sourceforge.net/projects/circuit/" target="_blank">Logisim — simulador de circuitos lógicos</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><rect height="12" rx="2" stroke="#00c2ff" stroke-width="1.2" width="12" x="2" y="2"></rect><path d="M5 5h6M5 8h6M5 11h3" stroke="#00c2ff" stroke-width="1"></path></svg>
+<a href="https://easyeda.com/page/download" target="_blank">EasyEDA — projeto de circuitos e PCB</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><rect height="10" rx="1.5" stroke="#00c2ff" stroke-width="1.2" width="12" x="2" y="3"></rect><path d="M5 7l2 2-2 2M9 11h2" stroke="#00c2ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path></svg>
+<a href="https://www.informer.com/download-atmel-studio/" target="_blank">Atmel Studio 7.0 — IDE para AVR/ATmega</a>
+</div>
+<div class="ds-item">
+<svg class="ds-icon" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6" stroke="#00c2ff" stroke-width="1.2"></circle><path d="M8 2v3M8 11v3" stroke="#00c2ff" stroke-width="1.2"></path><circle cx="8" cy="8" fill="#00c2ff" r="1.5"></circle></svg>
+<a href="https://www.arduino.cc/en/software" target="_blank">Arduino IDE 1.8.15 — programação de microcontroladores</a>
+</div>
+</div>
+</section>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
   </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
 </footer>
 
 </body>
