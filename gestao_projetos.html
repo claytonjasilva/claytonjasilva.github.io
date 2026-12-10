@@ -1,455 +1,244 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR" data-tema-padrao="dark">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gestão de Projetos — Prof. Clayton J A Silva</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<meta name="description" content="Gestão de Projetos">
 <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
 <script src="/assets/identidade/tema.js"></script>
-<style>
-:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
-
-nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb, var(--page) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
-nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
-.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
-.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
-.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
-.nav-links a:hover{color:var(--text);text-decoration:none}
-
-.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
-.hero .container{position:relative}
-h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
-.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
-
-.section{padding:3rem 0;border-top:1px solid var(--border)}
-.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
-.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
-.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
-.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
-.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
-.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
-
-.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
-.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
-.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
-.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
-.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
-.agenda-wrap td:last-child{color:var(--text)}
-.row-eval{background:color-mix(in srgb, var(--link) 5%, transparent)}
-.row-eval td{color:var(--accent)!important;font-weight:600}
-.row-review{background:color-mix(in srgb, var(--brand) 5%, transparent)}
-.row-holiday{background:color-mix(in srgb, var(--success) 6%, transparent)}
-.row-holiday td{color:var(--green)!important;font-weight:600}
-
-.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
-.card h3{font-size:1rem;margin-bottom:.6rem}
-.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.card-link{font-family:var(--font-mono);font-size:.78rem}
-
-.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
-.content-card:hover{background:var(--sunken)}
-.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:color-mix(in srgb, var(--link) 8%, transparent);border:1px solid color-mix(in srgb, var(--link) 20%, transparent);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
-.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
-.content-card a:hover{color:var(--accent);text-decoration:none}
-.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
-
-.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
-.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
-.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
-.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
-.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
-.support-card.disabled,.practice-card.disabled{opacity:.72}
-.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
-.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
-
-.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
-.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
-.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
-.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
-.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.aval-list li{font-size:.84rem;color:var(--muted)}
-.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
-
-.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
-.aval-formula span{color:var(--accent)}
-.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:color-mix(in srgb, var(--success) 8%, transparent);border:1px solid color-mix(in srgb, var(--success) 30%, transparent);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
-.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.exercise-card{background:var(--surface);border:1px solid color-mix(in srgb, var(--link) 35%, transparent);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb, var(--link) 8%, transparent),0 8px 24px color-mix(in srgb, var(--link) 6%, transparent)}
-.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
-.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
-.exercise-card h3 a{color:var(--text)}
-.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
-.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
-.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
-
-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
-footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
-
-@media(max-width:760px){
-  .container,nav .container{padding-left:1rem;padding-right:1rem}
-  .nav-links{gap:.8rem}
-  .hero{padding:3.5rem 0 2.5rem}
-}
-@media(max-width:560px){
-  .nav-links{display:none}
-  .agenda-wrap table{min-width:760px}
-}
-svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
-</style>
 </head>
-<body>
-<nav>
-<div class="container">
-<a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
-<ul class="nav-links">
-<li><a href="#agenda">agenda</a></li>
-<li><a href="#grid">grid</a></li>
-<li><a href="#conteudo">conteúdo</a></li>
-<li><a href="#praticas">práticas</a></li>
-<li><a href="#avaliacoes">avaliações</a></li>
-<li><a href="#exercicios">exercícios</a></li>
-<li><a href="index.html">← home</a></li>
-</ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
-</div>
-</nav>
-<header class="hero">
-<div class="container">
-<h1>Gestão de Projetos</h1>
-<p class="hero-sub">Prof. Clayton J A Silva - ESPM Rio - 2026.2</p>
-</div>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas" aria-current="page">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
+  </div>
 </header>
-<main>
-<section class="section" id="agenda">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">01</span>Agenda</h2>
-<p class="schedule-time">Quinta-feira, 18h30 às 19h50 e Sexta-feira, 20h10 às 21h30</p>
-<p class="calendar-note">A agenda abaixo se insere na programação do
-      <a href="calendario-academico-espm.html" rel="noopener" target="_blank">Calendário Acadêmico ESPM Rio 2026.2</a>.
-    </p>
-<div class="agenda-wrap">
-<table>
-<thead><tr><th>Data</th><th>Turma</th><th>Conteúdo</th></tr></thead>
-<tbody>
-<tr><td>06/08/2026</td><td>Quinta-feira</td><td>Apresentação da disciplina · Projeto, operação e valor entregue</td></tr>
-<tr><td>07/08/2026</td><td>Sexta-feira</td><td>Fundamentos de Gestão de Projetos · Ciclo de vida e abordagens de desenvolvimento</td></tr>
-<tr><td>13/08/2026</td><td>Quinta-feira</td><td>Fundamentos de Gestão de Projetos · Papéis, competências e artefatos básicos</td></tr>
-<tr><td>14/08/2026</td><td>Sexta-feira</td><td>Governança de projetos · Estratégia, portfólios, programas e projetos</td></tr>
-<tr><td>20/08/2026</td><td>Quinta-feira</td><td>Complexidade em projetos · Incerteza, interfaces e sistemas de sistemas</td></tr>
-<tr><td>21/08/2026</td><td>Sexta-feira</td><td>Maturidade em gestão de projetos · Modelos, capacidades e melhoria organizacional</td></tr>
-<tr><td>27/08/2026</td><td>Quinta-feira</td><td>Gestão do escopo · Necessidades, objetivos e requisitos</td></tr>
-<tr><td>28/08/2026</td><td>Sexta-feira</td><td>Gestão do escopo · Declaração do escopo e critérios de aceitação</td></tr>
-<tr><td>03/09/2026</td><td>Quinta-feira</td><td>Gestão do escopo · Estrutura Analítica do Projeto e dicionário da EAP</td></tr>
-<tr><td>04/09/2026</td><td>Sexta-feira</td><td>Prática de laboratório · Criar Estrutura Analítica de Projeto (EAP)</td></tr>
-<tr><td>10/09/2026</td><td>Quinta-feira</td><td>Gestão do escopo</td></tr>
-<tr><td>11/09/2026</td><td>Sexta-feira</td><td>Prática de laboratório · Criando projeto no MS Project</td></tr>
-<tr><td>17/09/2026</td><td>Quinta-feira</td><td>Gestão do escopo</td></tr>
-<tr><td>18/09/2026</td><td>Sexta-feira</td><td>Prática de laboratório · Matriz de Requisitos</td></tr>
-<tr><td>24/09/2026</td><td>Quinta-feira</td><td>Gestão do tempo</td></tr>
-<tr><td>25/09/2026</td><td>Sexta-feira</td><td>Prática de laboratório · Alocação de recursos com MS Project</td></tr>
-<tr><td>01/10/2026</td><td>Quinta-feira</td><td>Gestão do tempo</td></tr>
-<tr class="row-eval"><td>02/10/2026</td><td>Sexta-feira</td><td>Aplicação da 1ª Avaliação Bimestral</td></tr>
-<tr><td>08/10/2026</td><td>Quinta-feira</td><td>Gestão de pessoas · Competências, liderança e desenvolvimento de equipes</td></tr>
-<tr><td>09/10/2026</td><td>Sexta-feira</td><td>Gestão de pessoas · Comunicação, conflitos e integração da equipe</td></tr>
-<tr class="row-holiday"><td>15/10/2026</td><td>Quinta-feira</td><td>Feriado · Dia do Professor — não haverá aula</td></tr>
-<tr><td>16/10/2026</td><td>Sexta-feira</td><td>Gestão de custos · Estimativas e composição do orçamento</td></tr>
-<tr><td>22/10/2026</td><td>Quinta-feira</td><td>Gestão de custos · Linha de base, reservas e controle</td></tr>
-<tr><td>23/10/2026</td><td>Sexta-feira</td><td>Gestão de custos · Valor agregado e interpretação de desvios</td></tr>
-<tr><td>29/10/2026</td><td>Quinta-feira</td><td>Prática de laboratório · Organizar Orçamento</td></tr>
-<tr><td>30/10/2026</td><td>Sexta-feira</td><td>Gestão de riscos · Identificação, classificação e priorização</td></tr>
-<tr><td>05/11/2026</td><td>Quinta-feira</td><td>Gestão de riscos · Análises qualitativa e quantitativa</td></tr>
-<tr><td>06/11/2026</td><td>Sexta-feira</td><td>Gestão de riscos · Planejamento e acompanhamento das respostas</td></tr>
-<tr><td>12/11/2026</td><td>Quinta-feira</td><td>Prática de laboratório · Identificar, Classificar e Priorizar Riscos</td></tr>
-<tr><td>13/11/2026</td><td>Sexta-feira</td><td>Gestão da qualidade · Planejamento, garantia e controle</td></tr>
-<tr class="row-holiday"><td>19/11/2026</td><td>Quinta-feira</td><td>Não haverá aula · Reposição em data a ser definida</td></tr>
-<tr class="row-holiday"><td>20/11/2026</td><td>Sexta-feira</td><td>Feriado · Dia da Consciência Negra — não haverá aula</td></tr>
-<tr><td>26/11/2026</td><td>Quinta-feira</td><td>Integração de projetos · Mudanças, interfaces e tomada de decisão</td></tr>
-<tr><td>27/11/2026</td><td>Sexta-feira</td><td>Integração de projetos · Engenharia de Sistemas aplicada à gestão de projetos</td></tr>
-<tr class="row-eval"><td>03/12/2026</td><td>Quinta-feira</td><td>2ª Avaliação Bimestral</td></tr>
-<tr><td>04/12/2026</td><td>Sexta-feira</td><td>Estudo de caso integrado · Monitoramento, controle e mudanças</td></tr>
-<tr class="row-review"><td>10/12/2026</td><td>Quinta-feira</td><td>Revisão geral da disciplina</td></tr>
-<tr><td>11/12/2026</td><td>Sexta-feira</td><td>Atividade orientada · Consolidação dos conteúdos e feedback</td></tr>
-<tr class="row-eval"><td>17/12/2026</td><td>Quinta-feira</td><td>Aplicação de Prova Substitutiva</td></tr>
-<tr class="row-review"><td>18/12/2026</td><td>Sexta-feira</td><td>Provas substitutivas / revisão de notas e faltas · Término do período letivo</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section class="section" id="grid">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">02</span>Grid da Disciplina</h2>
-<div class="card">
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#agenda"><span>01</span><span>Agenda</span></a></li><li><a href="#grid"><span>02</span><span>Grid da disciplina</span></a></li><li><a href="#conteudo"><span>03</span><span>Conteúdo das aulas</span></a></li><li><a href="#praticas"><span>04</span><span>Práticas de laboratório</span></a></li><li><a href="#avaliacoes"><span>05</span><span>Avaliações</span></a></li><li><a href="#exercicios"><span>06</span><span>Exercícios</span></a></li></ol></nav><div class="pg-panel pg-side-panel"><span class="pc-eyebrow">Área do aluno</span><a href="/aluno/">Formulários, índice de engajamento e notas</a></div></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / <a href="/#disciplinas">Disciplinas</a> / Gestão de Projetos</span>
+<dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Gestão de Projetos</dd></div><div><dt>Instituição</dt><dd>ESPM Rio</dd></div><div><dt>Documento</dt><dd>Página da disciplina</dd></div><div><dt>Atualizado</dt><dd>09/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Gestão de Projetos</h1><p class="pg-lead">ESPM Rio. Fundamentos, governança e maturidade, escopo, tempo, Scrum, pessoas e equipes, custos e riscos, com práticas de laboratório e aplicação de engenharia de sistemas.</p></div>
+<div class="pc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Avaliação continuada</strong>A nota combina o índice de engajamento, os formulários e o teste em sala. Acompanhe na <a href="/aluno/">área do aluno</a>.</div></div>
+<section class="pg-sec" id="agenda"><h2 class="pg-h2"><span class="pg-num">01</span>Agenda</h2><p class="pg-txt">Sequência didática prevista. Datas e horários seguem o calendário de cada turma.</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>Aula</th><th>Conteúdo</th><th></th></tr></thead><tbody><tr><td class="pc-mono">01</td><td>Apresentação da disciplina · Projeto, operação e valor entregue</td><td></td></tr><tr><td class="pc-mono">02</td><td>Fundamentos de Gestão de Projetos · Ciclo de vida e abordagens de desenvolvimento</td><td></td></tr><tr><td class="pc-mono">03</td><td>Fundamentos de Gestão de Projetos · Papéis, competências e artefatos básicos</td><td></td></tr><tr><td class="pc-mono">04</td><td>Governança de projetos · Estratégia, portfólios, programas e projetos</td><td></td></tr><tr><td class="pc-mono">05</td><td>Complexidade em projetos · Incerteza, interfaces e sistemas de sistemas</td><td></td></tr><tr><td class="pc-mono">06</td><td>Maturidade em gestão de projetos · Modelos, capacidades e melhoria organizacional</td><td></td></tr><tr><td class="pc-mono">07</td><td>Gestão do escopo · Necessidades, objetivos e requisitos</td><td></td></tr><tr><td class="pc-mono">08</td><td>Gestão do escopo · Declaração do escopo e critérios de aceitação</td><td></td></tr><tr><td class="pc-mono">09</td><td>Gestão do escopo · Estrutura Analítica do Projeto e dicionário da EAP</td><td></td></tr><tr><td class="pc-mono">10</td><td>Prática de laboratório · Criar Estrutura Analítica de Projeto (EAP)</td><td></td></tr><tr><td class="pc-mono">11</td><td>Gestão do escopo</td><td></td></tr><tr><td class="pc-mono">12</td><td>Prática de laboratório · Criando projeto no MS Project</td><td></td></tr><tr><td class="pc-mono">13</td><td>Gestão do escopo</td><td></td></tr><tr><td class="pc-mono">14</td><td>Prática de laboratório · Matriz de Requisitos</td><td></td></tr><tr><td class="pc-mono">15</td><td>Gestão do tempo</td><td></td></tr><tr><td class="pc-mono">16</td><td>Prática de laboratório · Alocação de recursos com MS Project</td><td></td></tr><tr><td class="pc-mono">17</td><td>Gestão do tempo</td><td></td></tr><tr><td class="pc-mono">18</td><td>Aplicação da 1ª Avaliação Bimestral</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP1</span></td></tr><tr><td class="pc-mono">19</td><td>Gestão de pessoas · Competências, liderança e desenvolvimento de equipes</td><td></td></tr><tr><td class="pc-mono">20</td><td>Gestão de pessoas · Comunicação, conflitos e integração da equipe</td><td></td></tr><tr><td class="pc-mono">21</td><td>Gestão de custos · Estimativas e composição do orçamento</td><td></td></tr><tr><td class="pc-mono">22</td><td>Gestão de custos · Linha de base, reservas e controle</td><td></td></tr><tr><td class="pc-mono">23</td><td>Gestão de custos · Valor agregado e interpretação de desvios</td><td></td></tr><tr><td class="pc-mono">24</td><td>Prática de laboratório · Organizar Orçamento</td><td></td></tr><tr><td class="pc-mono">25</td><td>Gestão de riscos · Identificação, classificação e priorização</td><td></td></tr><tr><td class="pc-mono">26</td><td>Gestão de riscos · Análises qualitativa e quantitativa</td><td></td></tr><tr><td class="pc-mono">27</td><td>Gestão de riscos · Planejamento e acompanhamento das respostas</td><td></td></tr><tr><td class="pc-mono">28</td><td>Prática de laboratório · Identificar, Classificar e Priorizar Riscos</td><td></td></tr><tr><td class="pc-mono">29</td><td>Gestão da qualidade · Planejamento, garantia e controle</td><td></td></tr><tr><td class="pc-mono">30</td><td>Integração de projetos · Mudanças, interfaces e tomada de decisão</td><td></td></tr><tr><td class="pc-mono">31</td><td>Integração de projetos · Engenharia de Sistemas aplicada à gestão de projetos</td><td></td></tr><tr><td class="pc-mono">32</td><td>2ª Avaliação Bimestral</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP2</span></td></tr><tr><td class="pc-mono">33</td><td>Estudo de caso integrado · Monitoramento, controle e mudanças</td><td></td></tr><tr><td class="pc-mono">34</td><td>Revisão geral da disciplina</td><td></td></tr><tr><td class="pc-mono">35</td><td>Atividade orientada · Consolidação dos conteúdos e feedback</td><td></td></tr><tr><td class="pc-mono">36</td><td>Aplicação de Prova Substitutiva</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AS</span></td></tr><tr><td class="pc-mono">37</td><td>Revisão de notas e faltas</td><td></td></tr></tbody></table></div></section><section class="pg-sec" id="grid"><h2 class="pg-h2"><span class="pg-num">02</span>Grid da disciplina</h2>
+
+
+<div class="card pg-panel">
 <h3>Objetivos, conteúdo programático e referências</h3>
 <p>Consulte o planejamento acadêmico da disciplina, incluindo objetivos, conteúdos, procedimentos de ensino, avaliação e referências.</p>
 <a class="card-link" href="gestao_projetos_aulas/grid_gestao_projetos.html">Ver grid da disciplina →</a>
 </div>
-</div>
-</section>
-<section class="section" id="conteudo">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">03</span>Conteúdo das Aulas</h2>
-<div class="content-grid">
-<article class="content-card">
-<span class="content-num">Cap 01</span>
+
+<p class="pg-refnote"><strong>Referências bibliográficas.</strong> As referências básicas e complementares estão no Grid da disciplina, nesta seção.</p></section><section class="pg-sec" id="conteudo"><h2 class="pg-h2"><span class="pg-num">03</span>Conteúdo das aulas</h2>
+
+
+<div class="content-grid pg-cards">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 01</span>
 <div>
 <a href="gestao_projetos_aulas/unidade1.html">Fundamentos de Gestão de Projetos</a>
 <p>Projeto, operação, valor, ciclo de vida, abordagens e artefatos fundamentais.</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 02</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 02</span>
 <div>
 <a href="gestao_projetos_aulas/unidade2.html">Governança, complexidade e maturidade de projetos</a>
 <p>Estratégia, portfólios, programas, complexidade, capacidades organizacionais e evolução da maturidade.</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 03</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 03</span>
 <div>
 <a href="gestao_projetos_aulas/unidade3.html">Gestão de escopo</a>
 <p>Necessidades, objetivos, requisitos, declaração do escopo, EAP e critérios de aceitação.</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 04</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 04</span>
 <div>
 <a href="gestao_projetos_aulas/unidade4.html">Gestão do tempo</a>
 <p>Atividades, dependências, estimativas, marcos, cronograma e caminho crítico.</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 05</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 05</span>
 <div>
 <a href="gestao_projetos_aulas/unidade5.html">Gestão de escopo e tempo com Scrum</a>
 <p>Princípios e elementos da gestão ágil de projetos com Scrum.</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 06</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 06</span>
 <div>
 <a href="gestao_projetos_aulas/unidade6.html">Gestão de pessoas e equipes de projetos</a>
 <p>Competências e perfis. Estrutura organizacional de projetos. Dimensionamento de equipes. Times do Scrum. </p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 07</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 07</span>
 <div>
 <a href="gestao_projetos_aulas/unidade7.html">Gestão de custos e riscos</a>
 <p>Gestão de custos: processos, artefatos, estimativa de custos e orçamento. Gestão de riscos: processos, artefatos e matriz de importância..</p>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">Cap 08</span>
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">Cap 08</span>
 <div>
 <a href="gestao_projetos_aulas/unidade8.html">Integração de projetos</a>
 <p>Coordenação de impactos, mudanças, interfaces, tomada de decisão e Engenharia de Sistemas.</p>
 </div>
 </article>
 </div>
-<h3 class="subsection-heading">Slides das aulas</h3>
-<div class="support-grid">
-<article class="support-card">
+<h3 class="subsection-heading pg-h3">Slides das aulas</h3>
+<div class="support-grid pg-cards">
+<article class="support-card pc-card">
 <h3>Capítulo 1 · Fundamentos de Gestão de Projetos</h3>
 <p>Slides utilizados nas aulas introdutórias da disciplina.</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap1_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 2 · Governança, complexidade e maturidade de projetos</h3>
 <p>Slides utilizados nas aulas sobre governança, complexidade e maturidade organizacional.</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap2_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 3 · Gestão de escopo</h3>
 <p>Slides utilizados nas aulas sobre necessidades, requisitos, declaração do escopo e EAP.</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap3_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 4 · Gestão do tempo em projetos</h3>
 <p>Slides utilizados nas aulas sobre cronograma e impactos na gestão de projetos.</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap4_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 5 · Gestão do escopo e tempo com Scrum</h3>
 <p>Slides utilizados nas aulas sobre introdução ao Scrum - escopo e tempo.</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap5_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 6 · Gestão de pessoas e equipes</h3>
 <p>Slides utilizados nas aulas sobre gestão de pessoas e equipes..</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap6_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>Capítulo 7 · Gestão de custos e riscos</h3>
 <p>Slides utilizados nas aulas sobre gestão de custos e riscos..</p>
 <a class="card-link" href="gestao_projetos_aulas/slides/cap7_gestao_projetos.pdf" rel="noopener" target="_blank">Abrir slides em PDF →</a>
 </article>
 </div>
-<h3 class="subsection-heading">Textos e exemplos de apoio</h3>
-<div class="support-grid">
-<article class="support-card">
+<h3 class="subsection-heading pg-h3">Textos e exemplos de apoio</h3>
+<div class="support-grid pg-cards">
+<article class="support-card pc-card">
 <h3>Gestão de Projetos com Aplicação de Engenharia de Sistemas</h3>
 <p>Fundamentos, Governança, Escopo, Tempo, Pessoas, Custos, Riscos, Qualidade e Integração a partir da Literatura e da Experiência Profissional.</p>
 <a class="card-link" href="gestao_projetos_aulas/Projetos_Sistemas_Experiencias_rev.0.pdf" rel="noopener" target="_blank">Abrir livro em PDF →</a>
 </article>
-<article aria-disabled="true" class="support-card disabled">
+<article aria-disabled="true" class="support-card disabled pc-card">
 <h3>Estudos de caso e exemplos aplicados</h3>
 <p>Materiais complementares serão disponibilizados progressivamente durante o semestre.</p>
 <span class="disabled-link">Conteúdo em preparação</span>
 </article>
 </div>
-</div>
-</section>
-<section class="section" id="praticas">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">04</span>Práticas de Laboratório</h2>
+
+</section><section class="pg-sec" id="praticas"><h2 class="pg-h2"><span class="pg-num">04</span>Práticas de laboratório</h2>
+
+
 <p class="section-intro">Atividades orientadas para a elaboração e análise dos principais artefatos de gestão de projetos.</p>
-<div class="practice-grid">
-
-
-
-
-
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<div class="practice-grid pg-cards">
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/praticas_eap.html">Criar Estrutura Analítica de Projeto (EAP)</a>
 <p>Roteiro para construção da EAP e estudos de caso com aplicação no GanttPRO.</p>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/praticas_crono.html">Criar Cronograma de Projeto</a>
 <p>Roteiro para sequenciamento de atividades, definição de durações, marcos, gráfico de Gantt e identificação do caminho crítico.</p>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/praticas_caminho-critico.html">Analisar o Caminho Crítico do Projeto</a>
 <p>Exercício orientado para análise de predecessoras, relações término–início, atividades paralelas, datas de início e término e caminho crítico.</p>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/pratica4.html">Avaliação de Maturidade - MMGP</a>
 <a class="card-link" href="gestao_projetos_aulas/maturidade/pratica4_questionario-aplicacao.html" rel="noopener" target="_blank">Aplicação Web: avaliação de maturidade</a>
 <p>Aplicação do modelo Prado-MMGP para avaliação de nível de maturidade de gestão de projetos</p>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/pratica5.html">Definindo e refinando requisitos</a>
 <a class="card-link" href="gestao_projetos_aulas/requisitos/index.html" rel="noopener" target="_blank">Aplicação Web: definição de requisitos</a>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/pratica6.html">Alocando recursos ao projeto</a>
 <p>Roteiro para construção da EAP, cronograma e alocação de recursos usando o MS Project.</p>
 </article>
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <p>Treinando conceitos de Scrum com um game.</p>
 <a class="card-link" href="gestao_projetos_aulas/scrum_game/index.html" rel="noopener" target="_blank">Game Web: Gerenciando Projetos com Scrum</a>
 </article>
-
-
-<article class="practice-card">
-<span class="practice-label">Prática de laboratório</span>
+<article class="practice-card pc-card">
+<span class="practice-label pc-card__code">Prática de laboratório</span>
 <a class="disabled-link" href="gestao_projetos_aulas/pratica_custos_riscos_bdi.html">Planejando custos e riscos do projeto.</a>
 <p>Treinando planejamento de custos, análise de riscos e orçamento.</p>
 </article>
+</div>
+
+</section><section class="pg-sec" id="avaliacoes"><h2 class="pg-h2"><span class="pg-num">05</span>Avaliações</h2><div class="pg-cards pg-aval">
+<div class="pc-card"><span class="pc-card__code">AP · 40% cada</span><h3>Avaliações bimestrais</h3>
+<p>Cada AP será calculada com base em um trabalho no link abaixo (peso 30%) e uma prova individual (peso 70%).</p>
+<ul class="pg-list"><li><span class="pg-off" aria-disabled="true">Trabalho AP1</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li><li><span class="pg-off" aria-disabled="true">Trabalho AP2</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li></ul></div>
+<div class="pc-card"><span class="pc-card__code">AC · 20%</span><h3>Avaliação continuada</h3>
+<p>Os formulários de avaliação continuada serão disponibilizados aula a aula, de acordo com o planejamento do semestre, na <a href="/aluno/">área do aluno</a>.</p>
+<p>A nota da AC, de 0 a 10, soma duas partes: 70% vêm da média simples entre o índice de engajamento (tempo de estudo dos capítulos no site) e a média de acertos nos formulários; 30% vêm do teste em sala. O aluno acompanha o índice, os formulários e a nota na área do aluno; o registro oficial é o do sistema acadêmico.</p></div>
+<div class="pc-card"><span class="pc-card__code">Sistema de avaliações</span><h3>Regras e pesos</h3>
+<ul class="pg-list"><li>AC — peso 20% da nota final</li><li>AP1 — peso 40% da nota final</li><li>AP2 — peso 40% da nota final</li><li>Cada AP: trabalho (30%) + prova individual (70%)</li></ul></div>
+</div></section><section class="pg-sec" id="exercicios"><h2 class="pg-h2"><span class="pg-num">06</span>Exercícios</h2>
 
 
-</div>
-</div>
-</section>
-<section class="section" id="avaliacoes">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">05</span>Avaliações</h2>
-<div class="aval-grid">
-<article class="aval-card">
-<span class="aval-badge">Avaliações Bimestrais</span>
-<h3>1ª e 2ª Avaliações Bimestrais <span class="aval-weight">20% cada</span></h3>
-<ul class="aval-list">
-<li>Cada Avaliação Bimestral representa 20% da nota final.</li>
-<li>Cada Avaliação Bimestral será composta por uma prova individual (60%) e um trabalho em grupo (40%).</li>
-<li>1ª Avaliação Bimestral: 02/10/2026.</li>
-<li>2ª Avaliação Bimestral: 03/12/2026.</li>
-</ul>
-</article>
-<article class="aval-card">
-<span class="aval-badge">Projeto Extensionista</span>
-<h3>Avaliação de Maturidade <span class="aval-weight">50%</span></h3>
-<ul class="aval-list">
-<li>A nota do Projeto Extensionista perfaz 50% da nota final.</li>
-<li>Consiste no trabalho de Avaliação de Maturidade em gestão de projetos, conforme a <a href="https://claytonjasilva.github.io/gestao_projetos_aulas/pratica4.html" rel="noopener" target="_blank">Prática 4 – Avaliação de Maturidade (MMGP) →</a></li>
-<li>Os grupos constituídos devem fazer a apresentação dos artefatos, como detalhado na prática.</li>
-</ul>
-</article>
-<article class="aval-card">
-<span class="aval-badge">Avaliação Continuada</span>
-<h3>Atividades ao longo do semestre <span class="aval-weight">até 10%</span></h3>
-<ul class="aval-list">
-<li>Pode constituir até 10% da nota final, condicionada à entrega dos formulários e à participação nas aulas de correção.</li>
-<li>Exercícios propostos ao longo das aulas.</li>
-<li>Práticas de laboratório e estudos de caso.</li>
-<li><a href="gestao_projetos_aulas/forms/form_1_fundamentos_de_gestao_de_projetos_google_formularios.pdf" rel="noopener" target="_blank">📝 Formulário 1 – Fundamentos de Gestão de Projetos →</a></li>
-<li><a href="gestao_projetos_aulas/forms/Form%202%20-%20Governan%C3%A7a%2C%20complexidade%20e%20maturidade%20de%20projetos.pdf" rel="noopener" target="_blank">📝 Formulário 2 – Governança, maturidade e complexidade de projetos →</a></li>
-<li><a href="gestao_projetos_aulas/forms/Form 3 - Gestao de escopo - Google Formularios.pdf" rel="noopener" target="_blank">📝 Formulário 3 - Gestão de escopo →</a></li>
-<li><a href="https://forms.gle/op2F4HePQ8ay7aJw6" rel="noopener" target="_blank">📝 Formulário 4 - Gestão de tempo. Gestão do escopo e tempo com Scrum. →</a></li>
-<li><a href="https://forms.gle/4MrCDFqLjwcuwBKd8" rel="noopener" target="_blank">📝 Formulário 5 - Gestão de pessoas e equipes. →</a></li>
-</ul>
-</article>
-<article class="aval-card">
-<span class="aval-badge">Sistema de Avaliações</span>
-<h3>Composição da nota final</h3>
-<p class="aval-formula">NF = <span>0,20</span> × AB1 + <span>0,20</span> × AB2 + <span>0,50</span> × PE + <span>0,10</span> × AC</p>
-<ul class="aval-list">
-<li>AB1 · 1ª Avaliação Bimestral: 20%.</li>
-<li>AB2 · 2ª Avaliação Bimestral: 20%.</li>
-<li>PE · Projeto Extensionista (Avaliação de Maturidade): 50%.</li>
-<li>AC · Avaliação Continuada: até 10%, condicionada à entrega dos formulários e à participação nas aulas de correção.</li>
-</ul>
-</article>
-</div>
-</div>
-</section>
-<section class="section" id="exercicios">
-<div class="container">
-<h2 class="section-heading"><span class="section-number">06</span>Exercícios</h2>
-<div class="exercise-grid">
-<article class="exercise-card">
-<span class="exercise-flag">1ª Avaliação Bimestral · 02/10</span>
-<h3><a href="gestao_projetos_aulas/orientacao_1a_avaliacao.html">Orientações para a 1ª Avaliação Bimestral - dia 2/10</a></h3>
+<div class="exercise-grid pg-cards">
+<article class="exercise-card pc-card">
+<span class="exercise-flag pc-card__code">1ª Avaliação Bimestral</span>
+<h3><a href="gestao_projetos_aulas/orientacao_1a_avaliacao.html">Orientações para a 1ª Avaliação Bimestral</a></h3>
 <p>Lista de exercícios com questões conceituais (Capítulos 1 a 4) e questões aplicadas sobre EAP, cronograma e matriz de rastreabilidade de requisitos, com correção interativa e gabarito.</p>
 <a class="card-link" href="gestao_projetos_aulas/orientacao_1a_avaliacao.html">Abrir lista de exercícios →</a>
 </article>
-
-<article class="exercise-card">
-<span class="exercise-flag">2ª Avaliação Bimestral · 02/10</span>
-<h3><a href="gestao_projetos_aulas/orientacao_2a_avaliacao.html">Orientações para a 2ª Avaliação Bimestral - dia 3/12</a></h3>
+<article class="exercise-card pc-card">
+<span class="exercise-flag pc-card__code">2ª Avaliação Bimestral</span>
+<h3><a href="gestao_projetos_aulas/orientacao_2a_avaliacao.html">Orientações para a 2ª Avaliação Bimestral</a></h3>
 <p>Lista de exercícios com questões conceituais (Capítulos 5 a 7) e questões aplicadas sobre gestão de escopo e equipe com Scrum, gestão de pessoas e equipes e gestão de custos e riscos, com correção interativa e gabarito.</p>
 <a class="card-link" href="gestao_projetos_aulas/orientacao_2a_avaliacao.html">Abrir lista de exercícios →</a>
 </article>
+</div>
 
-</div>
-</div>
 </section>
-</main>
-<footer>
-<div class="container">
-<p>© 2026 · Prof. Clayton J A Silva</p>
-<p><a href="index.html">← voltar para home</a></p>
-</div>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
+  </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
 </footer>
+
 </body>
 </html>

@@ -1,326 +1,56 @@
-<!-- Descrição geral: página inicial da disciplina de Geometria Analítica e Álgebra Linear para Computação.
-Data de criação: 02/12/2026 | Versão: 2.0 | Copyright: Prof. Clayton J A Silva -->
 <!DOCTYPE html>
-
 <html lang="pt-BR" data-tema-padrao="dark">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Geometria Analítica e Álgebra Linear para Computação — Prof. Clayton J A Silva</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<meta name="description" content="Geometria Analítica e Álgebra Linear para Computação">
 <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
 <script src="/assets/identidade/tema.js"></script>
-<style>
-
-:root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
-
-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: color-mix(in srgb, var(--page) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 1rem 0;
-}
-nav .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.nav-brand { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
-.nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
-.nav-links a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); transition: color 0.2s; }
-.nav-links a:hover { color: var(--text); text-decoration: none; }
-
-.hero { padding: 5rem 0 3.5rem; position: relative; overflow: hidden; }
-.hero::before {
-  content: ''; position: absolute; inset: 0;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px; opacity: 0.3;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
-}
-.hero-eyebrow {
-  font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
-  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
-  display: flex; align-items: center; gap: 0.75rem;
-}
-.hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
-h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-h1 strong { font-weight: 600; color: var(--accent); }
-.hero-sub { font-size: 0.88rem; color: var(--muted); font-family: var(--font-mono); margin-bottom: 2rem; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tag {
-  font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
-  background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
-  border-radius: 4px; padding: 0.25rem 0.6rem;
-}
-
-.section { padding: 3rem 0; border-top: 1px solid var(--border); }
-.section-title {
-  font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent);
-  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
-  display: flex; align-items: center; gap: 0.75rem;
-}
-.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; }
-h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.9rem; color: var(--text); }
-
-.card {
-  border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
-  background: var(--surface);
-}
-.card-link { font-family: var(--font-mono); font-size: 0.78rem; }
-
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.content-card {
-  background: var(--surface);
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  transition: background 0.2s;
-  min-height: 120px;
-}
-.content-card:hover { background: var(--sunken); }
-.content-num {
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
-  background: color-mix(in srgb, var(--link) 8%, transparent); border: 1px solid color-mix(in srgb, var(--link) 20%, transparent);
-  border-radius: 3px; padding: 0.2rem 0.5rem; white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem;
-}
-.content-card a { font-size: 0.9rem; color: var(--text); font-weight: 600; line-height: 1.35; }
-.content-card a:hover { color: var(--accent); text-decoration: none; }
-.content-card p { color: var(--muted); font-size: 0.78rem; margin-top: 0.35rem; line-height: 1.45; }
-
-.lab-index-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.8rem;
-}
-.lab-index-card {
-  background:var(--surface); border:1px solid var(--border); border-radius:8px;
-  padding:1.1rem 1.2rem; position:relative; overflow:hidden; transition:border-color .2s, background .2s;
-}
-.lab-index-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-.lab-index-card:hover{border-color:var(--accent);background:var(--sunken);}
-.lab-index-card .lab-num{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2);display:block;margin-bottom:.45rem;}
-.lab-index-card a{font-size:.9rem;color:var(--text);font-weight:600;}
-.lab-index-card a:hover{color:var(--accent);text-decoration:none;}
-.lab-index-card p{font-size:.76rem;color:var(--muted);margin:.35rem 0 0;}
-
-.aval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
-.aval-card {
-  border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
-  background: var(--surface); display: flex; flex-direction: column; gap: 0.75rem;
-  position: relative; overflow: hidden;
-}
-.aval-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
-.aval-card.ap::before { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--link) 30%, transparent)); }
-.aval-card.ac::before { background: linear-gradient(90deg, var(--accent2), color-mix(in srgb, var(--brand) 30%, transparent)); }
-.aval-badge {
-  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-  padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; width: fit-content;
-}
-.badge-ap { background: color-mix(in srgb, var(--link) 10%, transparent); border: 1px solid color-mix(in srgb, var(--link) 25%, transparent); color: var(--accent); }
-.badge-ac { background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); color: var(--accent2); }
-.aval-card h3 { font-size: 0.95rem; font-weight: 600; margin: 0; }
-.aval-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-.aval-list li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.5rem; }
-.aval-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
-.aval-list li.indisponivel { color: var(--ink-subtle); font-style: italic; }
-
-.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.6rem; }
-.ds-item {
-  background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px;
-  padding: 0.85rem 1rem; display: flex; gap: 0.75rem; align-items: center;
-  transition: border-color 0.2s;
-}
-.ds-item:hover { border-color: var(--accent); }
-.ds-icon { flex-shrink: 0; }
-.ds-item a { font-size: 0.82rem; color: var(--text); font-family: var(--font-mono); }
-.ds-item a:hover { color: var(--accent); text-decoration: none; }
-
-.note {
-  background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px;
-  padding: .9rem 1.1rem; margin-top: 1rem; font-size: .82rem; color: var(--muted);
-}
-
-footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
-footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-footer p { font-size: 0.82rem; color: var(--muted); font-family: var(--font-mono); }
-
-@media (max-width: 600px) {
-  .hero { padding: 3.5rem 0 2.5rem; }
-  h1 { font-size: 1.8rem; }
-}
-
-  
-/* ── AGENDA ── */
-.agenda-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; margin-bottom:.5rem; }
-.agenda-wrap table { width:100%; border-collapse:collapse; font-size:.875rem; }
-.agenda-wrap thead tr { background:var(--tag-bg); border-bottom:1px solid var(--border); }
-.agenda-wrap thead th { padding:.75rem 1rem; text-align:left; font-family:var(--font-mono); font-size:.72rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; font-weight:400; }
-.agenda-wrap tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
-.agenda-wrap tbody tr:last-child { border-bottom:none; }
-.agenda-wrap tbody tr:hover { background:color-mix(in srgb, var(--ink) 2%, transparent); }
-.agenda-wrap tbody td { padding:.75rem 1rem; color:var(--muted); }
-.agenda-wrap tbody td:first-child { font-family:var(--font-mono); font-size:.78rem; white-space:nowrap; }
-.agenda-wrap tbody td:last-child { color:var(--text); }
-.row-ap { background:color-mix(in srgb, var(--link) 4%, transparent); }
-.row-ap td { color:var(--accent)!important; font-weight:600; }
-.row-as { background:color-mix(in srgb, var(--brand) 6%, transparent); }
-.row-as td { color:var(--accent2)!important; font-weight:600; }
-
-/* ── AJUSTES DE HIERARQUIA VISUAL ── */
-.section-heading {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  margin-bottom: 1.35rem;
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.section-heading::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.section-number {
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  color: var(--accent);
-  letter-spacing: .12em;
-  white-space: nowrap;
-}
-.section-intro {
-  color: var(--muted);
-  margin: -.45rem 0 1.4rem;
-  max-width: 780px;
-}
-.schedule-time {
-  font-family: var(--font-mono);
-  color: var(--text);
-  font-size: .95rem;
-  margin: -.35rem 0 .55rem;
-}
-.calendar-note {
-  color: var(--muted);
-  font-size: .86rem;
-  margin: 0 0 1.2rem;
-}
-.subsection-heading {
-  font-family: var(--font-mono);
-  font-size: .9rem;
-  color: var(--text);
-  margin: 2rem 0 1rem;
-  font-weight: 600;
-}
-.lab-index-card.disabled {
-  opacity: .68;
-  cursor: default;
-}
-.lab-index-card.disabled:hover {
-  border-color: var(--border);
-  background: var(--surface);
-}
-.lab-index-card.disabled a {
-  color: var(--muted);
-  pointer-events: none;
-}
-
-
-/* ===== Ajuste do cabeçalho GitHub Pages ===== */
-nav .container{
-  max-width:1100px;
-  margin:0 auto;
-  padding-left:2rem;
-  padding-right:2rem;
-  box-sizing:border-box;
-}
-
-.nav-brand{
-  display:inline-block;
-  padding:.2rem 0;
-}
-
-@media (max-width:640px){
-  nav .container{
-    padding-left:1rem;
-    padding-right:1rem;
-  }
-  .nav-brand{
-    margin-bottom:.35rem;
-  }
-}
-
-.support-stack{display:flex;flex-direction:column;gap:.85rem}
-.support-group{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.support-group[open]{border-color:color-mix(in srgb, var(--link) 45%, transparent)}
-.support-group summary{list-style:none;cursor:pointer;padding:1rem 1.15rem;font-family:var(--font-mono);font-size:.82rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--tag-bg)}
-.support-group summary::-webkit-details-marker{display:none}
-.support-group summary::after{content:'+';color:var(--accent);font-size:1.1rem}
-.support-group[open] summary::after{content:'−'}
-.support-content{padding:1rem 1.15rem 1.15rem;display:grid;gap:.7rem}
-.support-link{display:block;background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.85rem 1rem;transition:.2s}
-.support-link:hover{border-color:var(--accent);background:var(--sunken);text-decoration:none}
-.support-link strong{display:block;color:var(--text);font-size:.88rem;margin-bottom:.25rem}
-.support-link span{display:block;color:var(--muted);font-size:.78rem;line-height:1.45}
-.row-block-start{border-top:2px solid var(--accent2)!important}
-.row-review{background:color-mix(in srgb, var(--brand) 3.5%, transparent)}
-.row-review td{color:var(--brand)!important}
-
-/* Materiais futuros: caminhos reservados, sem links quebrados. */
-.pending{font-weight:600;color:var(--text);font-size:.9rem}.hero .container{position:relative}.section{scroll-margin-top:120px} .calendar-note,.section-intro,.content-card p,.lab-index-card p,.support-link span,.aval-list li{color:var(--ink-muted)} @media(max-width:600px){.container{padding:0 1rem}.content-grid,.aval-grid,.lab-index-grid,.ds-grid{grid-template-columns:minmax(0,1fr)}nav .nav-links{gap:.5rem 1rem}nav{position:static}.section{scroll-margin-top:0}.content-card{min-height:0}.agenda-wrap table{min-width:420px}}
-svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
-</style>
 </head>
-<body>
-<nav>
-<div class="container">
-<a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
-<ul class="nav-links"><li><a href="#agenda">agenda</a></li><li><a href="#grid">grid</a></li><li><a href="#conteudo">conteúdo</a></li><li><a href="#apoio">vídeos e textos</a></li><li><a href="#praticas">práticas</a></li><li><a href="#avaliacoes">avaliações</a></li><li><a href="#complementares">ferramentas complementares</a></li><li><a href="index.html">← home</a></li></ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
-</div>
-</nav>
-<section class="hero">
-<div class="container">
-<h1>Geometria Analítica e Álgebra Linear para Computação</h1>
-<p class="hero-sub">Prof. Clayton J A Silva · Semestre, instituição e turma a definir</p>
-</div>
-</section>
-<div class="container">
-<section class="section" id="agenda"><h2 class="section-heading"><span class="section-number">01</span>Agenda</h2><p class="schedule-time">Horário e calendário a definir</p><p class="calendar-note">Sequência didática preliminar, sem datas ou carga horária confirmadas.</p><div class="agenda-wrap"><table><thead><tr><th>Data</th><th>Conteúdo</th></tr></thead><tbody><tr><td>A definir</td><td>Cap. 1 — Introdução à Álgebra Linear e à Geometria Analítica</td></tr><tr><td>A definir</td><td>Cap. 2 — Vetores e operações vetoriais</td></tr><tr><td>A definir</td><td>Cap. 3 — Produtos escalar, vetorial e misto</td></tr><tr><td>A definir</td><td>Cap. 4 — Retas e planos</td></tr><tr><td>A definir</td><td>Cap. 5 — Distâncias, ângulos e projeções</td></tr><tr><td>A definir</td><td>Cap. 6 — Cônicas e quádricas</td></tr><tr><td>A definir</td><td>Cap. 7 — Matrizes e determinantes</td></tr><tr><td>A definir</td><td>Cap. 8 — Sistemas de equações lineares</td></tr><tr><td>A definir</td><td>Cap. 9 — Espaços vetoriais, bases e dimensão</td></tr><tr><td>A definir</td><td>Cap. 10 — Transformações lineares</td></tr><tr><td>A definir</td><td>Cap. 11 — Ortogonalidade e mínimos quadrados</td></tr><tr><td>A definir</td><td>Cap. 12 — Autovalores, autovetores e diagonalização</td></tr></tbody></table></div></section><section class="section" id="grid"><h2 class="section-heading"><span class="section-number">02</span>Grid da Disciplina</h2><div class="card"><h3 style="margin-top:0">Objetivos, conteúdo programático e referências</h3><p>Desenvolver a capacidade de representar, interpretar e resolver problemas geométricos e algébricos, articulando raciocínio matemático, algoritmos e aplicações em computação.</p><p class="note">Grid oficial, carga horária e critérios de avaliação a definir.</p><span class="pending" data-href="gaal/grid_gaal.html" title="Material em preparação">Grid completo — em preparação</span></div></section>
-<section class="section" id="conteudo"><h2 class="section-heading">
-<span class="section-number">03</span>Conteúdo das Aulas
-  </h2><h3 class="subsection-heading">Bloco I — Fundamentos e Geometria Analítica</h3><div class="content-grid"><div class="content-card"><span class="content-num">Cap 1</span><div><a href="gaal/cap1.html">Introdução à Álgebra Linear e à Geometria Analítica</a><p>Investigação inicial (Poole, seção 1.0, pp. 1–3), coordenadas, vetores e modelos computacionais. <a href="gaal/jogo_pista_corrida.html">Jogo da pista de corrida</a>.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.0, pp. 1–3.</p></div><div class="content-card"><span class="content-num">Cap 2</span><div><a href="gaal/cap2.html">Vetores e operações vetoriais</a><p>Componentes, norma, soma, multiplicação por escalar; deslocamentos e robótica.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.1, pp. 3–17.</p></div><div class="content-card"><span class="content-num">Cap 3</span><div><a href="gaal/cap3.html">Produtos escalar, vetorial e misto</a><p>Ângulos, orientação, áreas, volumes e iluminação em computação gráfica.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.2, pp. 18–31; investigação, p. 48.</p></div><div class="content-card"><span class="content-num">Cap 4</span><div><a href="gaal/cap4.html">Retas e planos</a><p>Equações paramétricas e cartesianas, posições relativas, interseções e colisões.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.3, pp. 34–47; investigação, p. 48.</p></div><div class="content-card"><span class="content-num">Cap 5</span><div><a href="gaal/cap5.html">Distâncias, ângulos e projeções</a><p>Distâncias entre pontos, retas e planos; projeções e similaridade de dados.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.2, pp. 18–31; 1.3, pp. 34–47; 7.0 e 7.2, pp. 529–530 e 552–567.</p></div><div class="content-card"><span class="content-num">Cap 6</span><div><a href="gaal/cap6.html">Cônicas e quádricas</a><p>Circunferências, elipses, parábolas, hipérboles e superfícies 3D.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 5.5, pp. 408–424.</p></div></div><h3 class="subsection-heading">Bloco II — Álgebra Linear e aplicações</h3><div class="content-grid"><div class="content-card"><span class="content-num">Cap 7</span><div><a href="gaal/cap7.html">Matrizes e determinantes</a><p>Operações, inversa, determinantes e representação de imagens e dados.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 3.0–3.3, pp. 136–179; 4.2, pp. 263–291.</p></div><div class="content-card"><span class="content-num">Cap 8</span><div><a href="gaal/cap8.html">Sistemas de equações lineares</a><p>Eliminação de Gauss, escalonamento, posto e classificação de soluções.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 2.0–2.5, pp. 57–133; investigação, pp. 83–85.</p></div><div class="content-card"><span class="content-num">Cap 9</span><div><a href="gaal/cap9.html">Espaços vetoriais, bases e dimensão</a><p>Subespaços, combinação linear, independência, bases e coordenadas.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 2.3, pp. 88–98; 3.5, pp. 191–210; 6.0–6.3, pp. 427–471.</p></div><div class="content-card"><span class="content-num">Cap 10</span><div><a href="gaal/cap10.html">Transformações lineares</a><p>Núcleo, imagem, representação matricial, mudança de base, rotação e escala.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 3.6, pp. 211–225; 6.4–6.6, pp. 472–514.</p></div><div class="content-card"><span class="content-num">Cap 11</span><div><a href="gaal/cap11.html">Ortogonalidade e mínimos quadrados</a><p>Bases ortonormais, Gram-Schmidt, projeções e regressão linear.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 5.0–5.3, pp. 366–399; 7.3, pp. 568–589.</p></div><div class="content-card"><span class="content-num">Cap 12</span><div><a href="gaal/cap12.html">Autovalores, autovetores e diagonalização</a><p>Decomposição espectral, sistemas dinâmicos, PageRank e PCA.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 4.0–4.1, pp. 253–262; 4.3–4.6, pp. 292–363; 5.4, pp. 400–407; 7.4, pp. 590–609.</p></div></div></section>
-<section class="section" id="apoio"><h2 class="section-heading"><span class="section-number">04</span>Vídeos e Textos de Apoio</h2><p>Roteiro de leitura: as seções e páginas impressas de Poole são indicadas em cada capítulo. As investigações e exemplos computacionais são materiais autorais; Strang e Camargo/Boulos permanecem complementares.</p><div class="support-stack"><details class="support-group" open=""><summary>Bibliografia principal e complementar</summary><div class="support-content"><a class="support-link" rel="noopener" target="_blank"><strong>POOLE, David. Álgebra linear: uma introdução moderna. 2. ed. brasileira (4. ed. norte-americana). São Paulo: Cengage Learning, 2016.</strong><span>Referência principal · abordagem geométrica e investigativa.</span></a><div class="support-link"><strong>STRANG, Gilbert. Introduction to Linear Algebra. 6. ed. Wellesley-Cambridge Press, 2023.</strong><span>Fundamentos de álgebra linear e aplicações.</span></div><div class="support-link"><strong>CAMARGO, Ivan de; BOULOS, Paulo. Geometria Analítica: um tratamento vetorial. 3. ed. Pearson Prentice Hall, 2005.</strong><span>Vetores e geometria analítica no plano e no espaço.</span></div></div></details><details class="support-group"><summary>Vídeos de apoio</summary><div class="support-content"><a class="support-link" href="https://www.3blue1brown.com/topics/linear-algebra" rel="noopener" target="_blank"><strong>Essence of Linear Algebra — 3Blue1Brown</strong><span>Intuição visual (em inglês).</span></a><a class="support-link" href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener" target="_blank"><strong>MIT OpenCourseWare — Linear Algebra</strong><span>Aulas de Gilbert Strang (em inglês).</span></a></div></details><details class="support-group"><summary>Textos e exercícios</summary><div class="support-content">Listas de exercícios, slides e materiais próprios em preparação.</div></details></div></section>
-<section class="section" id="praticas"><h2 class="section-heading"><span class="section-number">05</span>Práticas Computacionais</h2><h3 class="subsection-heading">// práticas propostas</h3><div class="lab-index-grid"><div class="lab-index-card"><span class="lab-num">Prática 01</span><a href="gaal/praticas/pratica1.html">Da representação matemática à computacional</a><p>Coordenadas, deslocamentos, pixels, matrizes e Python.</p><p>Disponível · Capítulo 1</p><p>Investigação: Movimento na pista.</p></div><div class="lab-index-card"><span class="lab-num">Prática 02</span><a href="gaal/praticas/pratica2.html">Navegação vetorial de um robô</a><p>Norma, normalização, velocidade e combinação de deslocamentos.</p><p>Disponível · Capítulo 2</p><p>Investigação: Geometria e álgebra de vetores.</p></div><div class="lab-index-card"><span class="lab-num">Prática 03</span><a href="gaal/praticas/pratica3.html">Operações vetoriais em computação</a><p>Similaridade, iluminação de superfícies e volumes.</p><p>Disponível · Capítulo 3</p><p>Investigação: Alinhamento e orientação.</p></div><div class="lab-index-card"><span class="lab-num">Prática 04</span><a href="gaal/praticas/pratica4.html">Trajetórias e detecção de colisões</a><p>Interseções entre retas, reta e plano, e planos.</p><p>Disponível · Capítulo 4</p><p>Investigação: Interseção de uma trajetória com um plano.</p></div><div class="lab-index-card"><span class="lab-num">Prática 05</span><a href="gaal/praticas/pratica5.html">Proximidade e classificação computacional</a><p>Distâncias, projeções, desvio de trajetória e KNN.</p><p>Disponível · Capítulo 5</p><p>Investigação: Distâncias e aproximação.</p></div><div class="lab-index-card"><span class="lab-num">Prática 06</span><a href="gaal/praticas/pratica6.html">Modelagem computacional de curvas e superfícies</a><p>Cônicas, colisões e seções de quádricas.</p><p>Disponível · Capítulo 6</p><p>Investigação: Formas quadráticas.</p></div><div class="lab-index-card"><span class="lab-num">Prática 07</span><a href="gaal/praticas/pratica7.html">Processamento matricial de informações</a><p>Imagens digitais, produtos matriciais e transformações geométricas.</p><p>Disponível · Capítulo 7</p><p>Investigação: Matrizes em ação.</p></div><div class="lab-index-card"><span class="lab-num">Prática 08</span><a href="gaal/praticas/pratica8.html">Solução computacional de sistemas lineares</a><p>Interseções, escalonamento e cargas de servidores.</p><p>Disponível · Capítulo 8</p><p>Investigação: Três perspectivas de um sistema.</p></div><div class="lab-index-card"><span class="lab-num">Prática 09</span><a href="gaal/praticas/pratica9.html">Representação vetorial de informações</a><p>Combinações lineares, bases e padrões de imagens.</p><p>Disponível · Capítulo 9</p><p>Investigação: Geração e dependência.</p></div><div class="lab-index-card"><span class="lab-num">Prática 10</span><a href="gaal/praticas/pratica10.html">Transformações geométricas computacionais</a><p>Figuras, composição e robótica.</p><p>Disponível · Capítulo 10</p><p>Investigação: Transformações e suas imagens.</p></div><div class="lab-index-card"><span class="lab-num">Prática 11</span><a href="gaal/praticas/pratica11.html">Aproximação matemática e análise de dados</a><p>Gram-Schmidt, projeções e ajuste de reta.</p><p>Disponível · Capítulo 11</p><p>Investigação: Sombras e melhor aproximação.</p></div><div class="lab-index-card"><span class="lab-num">Prática 12</span><a href="gaal/praticas/pratica12.html">Aplicações espectrais em computação</a><p>Direções próprias, PageRank e PCA.</p><p>Disponível · Capítulo 12</p><p>Investigação: Modos de evolução.</p></div></div><h3 class="subsection-heading">// ferramentas básicas de apoio</h3><div class="lab-index-grid"><div class="lab-index-card"><a href="https://www.geogebra.org/3d" rel="noopener" target="_blank">GeoGebra 3D</a><p>Visualização geométrica.</p></div><div class="lab-index-card"><a href="https://colab.research.google.com/" rel="noopener" target="_blank">Google Colab</a><p>Experimentação com Python.</p></div></div></section>
-<section class="section" id="avaliacoes"><h2 class="section-heading"><span class="section-number">06</span>Avaliações</h2><div class="aval-grid"><div class="aval-card ap"><h3>Avaliações individuais</h3><p>Datas, conteúdos e orientações a definir.</p></div><div class="aval-card ac"><h3>Atividades de acompanhamento</h3><ul class="aval-list"><li>Listas de exercícios.</li><li>Práticas computacionais.</li><li>Questionários e projetos aplicados.</li></ul></div><div class="aval-card ap"><h3>Sistema de avaliações</h3><p>Regras, pesos e critérios serão publicados posteriormente.</p></div></div></section>
-<section class="section" id="complementares"><h2 class="section-heading"><span class="section-number">07</span>Ferramentas Complementares</h2><div class="ds-grid"><div class="ds-item"><a href="https://numpy.org/doc/stable/reference/routines.linalg.html" rel="noopener" target="_blank">NumPy — álgebra linear</a></div><div class="ds-item"><a href="https://docs.scipy.org/doc/scipy/reference/linalg.html" rel="noopener" target="_blank">SciPy — álgebra linear</a></div><div class="ds-item"><a href="https://matplotlib.org/stable/" rel="noopener" target="_blank">Matplotlib — visualização</a></div><div class="ds-item"><a href="https://docs.sympy.org/latest/tutorials/intro-tutorial/matrices.html" rel="noopener" target="_blank">SymPy — matrizes</a></div><div class="ds-item"><a href="https://scikit-learn.org/stable/modules/decomposition.html#pca" rel="noopener" target="_blank">scikit-learn — PCA</a></div></div></section>
-</div>
-<footer>
-<div class="container">
-<p>© 2026 · Prof. Clayton J A Silva</p>
-<p><a href="https://claytonjasilva.github.io">← voltar para home</a></p>
-</div>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas" aria-current="page">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
+  </div>
+</header>
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#agenda"><span>01</span><span>Agenda</span></a></li><li><a href="#grid"><span>02</span><span>Grid da disciplina</span></a></li><li><a href="#conteudo"><span>03</span><span>Conteúdo das aulas</span></a></li><li><a href="#praticas"><span>04</span><span>Práticas computacionais</span></a></li><li><a href="#avaliacoes"><span>05</span><span>Avaliações</span></a></li><li><a href="#apoio"><span>06</span><span>Vídeos e textos de apoio</span></a></li><li><a href="#complementares"><span>07</span><span>Ferramentas complementares</span></a></li></ol></nav><div class="pg-panel pg-side-panel"><span class="pc-eyebrow">Área do aluno</span><a href="/aluno/">Formulários, índice de engajamento e notas</a></div></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / <a href="/#disciplinas">Disciplinas</a> / Geometria Analítica e Álgebra Linear para Computação</span>
+<dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Geometria Analítica e Álgebra Linear para Computação</dd></div><div><dt>Instituição</dt><dd>A definir</dd></div><div><dt>Documento</dt><dd>Página da disciplina</dd></div><div><dt>Atualizado</dt><dd>09/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Geometria Analítica e Álgebra Linear para Computação</h1><p class="pg-lead">Vetores, retas e planos, cônicas e quádricas, matrizes, sistemas lineares, espaços vetoriais, transformações lineares e autovalores, com aplicações em computação. Instituição e turma a definir.</p></div>
+<div class="pc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Avaliação continuada</strong>A nota combina o índice de engajamento, os formulários e o teste em sala. Acompanhe na <a href="/aluno/">área do aluno</a>.</div></div>
+<section class="pg-sec" id="agenda"><h2 class="pg-h2"><span class="pg-num">01</span>Agenda</h2><p class="pg-txt">Sequência didática prevista. Datas e horários seguem o calendário de cada turma.</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>Aula</th><th>Conteúdo</th><th></th></tr></thead><tbody><tr><td class="pc-mono">01</td><td>Cap. 1 — Introdução à Álgebra Linear e à Geometria Analítica</td><td></td></tr><tr><td class="pc-mono">02</td><td>Cap. 2 — Vetores e operações vetoriais</td><td></td></tr><tr><td class="pc-mono">03</td><td>Cap. 3 — Produtos escalar, vetorial e misto</td><td></td></tr><tr><td class="pc-mono">04</td><td>Cap. 4 — Retas e planos</td><td></td></tr><tr><td class="pc-mono">05</td><td>Cap. 5 — Distâncias, ângulos e projeções</td><td></td></tr><tr><td class="pc-mono">06</td><td>Cap. 6 — Cônicas e quádricas</td><td></td></tr><tr><td class="pc-mono">07</td><td>Cap. 7 — Matrizes e determinantes</td><td></td></tr><tr><td class="pc-mono">08</td><td>Cap. 8 — Sistemas de equações lineares</td><td></td></tr><tr><td class="pc-mono">09</td><td>Cap. 9 — Espaços vetoriais, bases e dimensão</td><td></td></tr><tr><td class="pc-mono">10</td><td>Cap. 10 — Transformações lineares</td><td></td></tr><tr><td class="pc-mono">11</td><td>Cap. 11 — Ortogonalidade e mínimos quadrados</td><td></td></tr><tr><td class="pc-mono">12</td><td>Cap. 12 — Autovalores, autovetores e diagonalização</td><td></td></tr></tbody></table></div></section><section class="pg-sec" id="grid"><h2 class="pg-h2"><span class="pg-num">02</span>Grid da disciplina</h2><div class="card pg-panel"><h3 style="margin-top:0">Objetivos, conteúdo programático e referências</h3><p>Desenvolver a capacidade de representar, interpretar e resolver problemas geométricos e algébricos, articulando raciocínio matemático, algoritmos e aplicações em computação.</p><p class="note">Grid oficial e carga horária a definir.</p><span class="pending" data-href="gaal/grid_gaal.html" title="Material em preparação">Grid completo — em preparação</span></div><h3 class="pg-h3">Referências bibliográficas</h3><ul class="pg-list pg-refs"><li>POOLE, David. Álgebra linear: uma introdução moderna. 2. ed. brasileira (4. ed. norte-americana). São Paulo: Cengage Learning, 2016. <span class="pg-muted">Referência principal · abordagem geométrica e investigativa.</span></li><li>STRANG, Gilbert. Introduction to Linear Algebra. 6. ed. Wellesley-Cambridge Press, 2023. <span class="pg-muted">Fundamentos de álgebra linear e aplicações.</span></li><li>CAMARGO, Ivan de; BOULOS, Paulo. Geometria Analítica: um tratamento vetorial. 3. ed. Pearson Prentice Hall, 2005. <span class="pg-muted">Vetores e geometria analítica no plano e no espaço.</span></li></ul></section><section class="pg-sec" id="conteudo"><h2 class="pg-h2"><span class="pg-num">03</span>Conteúdo das aulas</h2><h3 class="subsection-heading pg-h3">Bloco I — Fundamentos e Geometria Analítica</h3><div class="content-grid pg-cards"><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 1</span><div><a href="gaal/cap1.html">Introdução à Álgebra Linear e à Geometria Analítica</a><p>Investigação inicial (Poole, seção 1.0, pp. 1–3), coordenadas, vetores e modelos computacionais. <a href="gaal/jogo_pista_corrida.html">Jogo da pista de corrida</a>.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.0, pp. 1–3.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 2</span><div><a href="gaal/cap2.html">Vetores e operações vetoriais</a><p>Componentes, norma, soma, multiplicação por escalar; deslocamentos e robótica.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.1, pp. 3–17.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 3</span><div><a href="gaal/cap3.html">Produtos escalar, vetorial e misto</a><p>Ângulos, orientação, áreas, volumes e iluminação em computação gráfica.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.2, pp. 18–31; investigação, p. 48.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 4</span><div><a href="gaal/cap4.html">Retas e planos</a><p>Equações paramétricas e cartesianas, posições relativas, interseções e colisões.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.3, pp. 34–47; investigação, p. 48.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 5</span><div><a href="gaal/cap5.html">Distâncias, ângulos e projeções</a><p>Distâncias entre pontos, retas e planos; projeções e similaridade de dados.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 1.2, pp. 18–31; 1.3, pp. 34–47; 7.0 e 7.2, pp. 529–530 e 552–567.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 6</span><div><a href="gaal/cap6.html">Cônicas e quádricas</a><p>Circunferências, elipses, parábolas, hipérboles e superfícies 3D.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 5.5, pp. 408–424.</p></div></div><h3 class="subsection-heading pg-h3">Bloco II — Álgebra Linear e aplicações</h3><div class="content-grid pg-cards"><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 7</span><div><a href="gaal/cap7.html">Matrizes e determinantes</a><p>Operações, inversa, determinantes e representação de imagens e dados.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 3.0–3.3, pp. 136–179; 4.2, pp. 263–291.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 8</span><div><a href="gaal/cap8.html">Sistemas de equações lineares</a><p>Eliminação de Gauss, escalonamento, posto e classificação de soluções.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 2.0–2.5, pp. 57–133; investigação, pp. 83–85.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 9</span><div><a href="gaal/cap9.html">Espaços vetoriais, bases e dimensão</a><p>Subespaços, combinação linear, independência, bases e coordenadas.</p><p>Material disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 2.3, pp. 88–98; 3.5, pp. 191–210; 6.0–6.3, pp. 427–471.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 10</span><div><a href="gaal/cap10.html">Transformações lineares</a><p>Núcleo, imagem, representação matricial, mudança de base, rotação e escala.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 3.6, pp. 211–225; 6.4–6.6, pp. 472–514.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 11</span><div><a href="gaal/cap11.html">Ortogonalidade e mínimos quadrados</a><p>Bases ortonormais, Gram-Schmidt, projeções e regressão linear.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 5.0–5.3, pp. 366–399; 7.3, pp. 568–589.</p></div><div class="content-card pc-card"><span class="content-num pc-card__code">Cap 12</span><div><a href="gaal/cap12.html">Autovalores, autovetores e diagonalização</a><p>Decomposição espectral, sistemas dinâmicos, PageRank e PCA.</p><p>Disponível · texto e exercícios comentados</p></div><p>Leitura Poole: 4.0–4.1, pp. 253–262; 4.3–4.6, pp. 292–363; 5.4, pp. 400–407; 7.4, pp. 590–609.</p></div></div></section><section class="pg-sec" id="praticas"><h2 class="pg-h2"><span class="pg-num">04</span>Práticas computacionais</h2><h3 class="subsection-heading pg-h3">Práticas propostas</h3><div class="lab-index-grid pg-cards"><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 01</span><a href="gaal/praticas/pratica1.html">Da representação matemática à computacional</a><p>Coordenadas, deslocamentos, pixels, matrizes e Python.</p><p>Disponível · Capítulo 1</p><p>Investigação: Movimento na pista.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 02</span><a href="gaal/praticas/pratica2.html">Navegação vetorial de um robô</a><p>Norma, normalização, velocidade e combinação de deslocamentos.</p><p>Disponível · Capítulo 2</p><p>Investigação: Geometria e álgebra de vetores.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 03</span><a href="gaal/praticas/pratica3.html">Operações vetoriais em computação</a><p>Similaridade, iluminação de superfícies e volumes.</p><p>Disponível · Capítulo 3</p><p>Investigação: Alinhamento e orientação.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 04</span><a href="gaal/praticas/pratica4.html">Trajetórias e detecção de colisões</a><p>Interseções entre retas, reta e plano, e planos.</p><p>Disponível · Capítulo 4</p><p>Investigação: Interseção de uma trajetória com um plano.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 05</span><a href="gaal/praticas/pratica5.html">Proximidade e classificação computacional</a><p>Distâncias, projeções, desvio de trajetória e KNN.</p><p>Disponível · Capítulo 5</p><p>Investigação: Distâncias e aproximação.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 06</span><a href="gaal/praticas/pratica6.html">Modelagem computacional de curvas e superfícies</a><p>Cônicas, colisões e seções de quádricas.</p><p>Disponível · Capítulo 6</p><p>Investigação: Formas quadráticas.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 07</span><a href="gaal/praticas/pratica7.html">Processamento matricial de informações</a><p>Imagens digitais, produtos matriciais e transformações geométricas.</p><p>Disponível · Capítulo 7</p><p>Investigação: Matrizes em ação.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 08</span><a href="gaal/praticas/pratica8.html">Solução computacional de sistemas lineares</a><p>Interseções, escalonamento e cargas de servidores.</p><p>Disponível · Capítulo 8</p><p>Investigação: Três perspectivas de um sistema.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 09</span><a href="gaal/praticas/pratica9.html">Representação vetorial de informações</a><p>Combinações lineares, bases e padrões de imagens.</p><p>Disponível · Capítulo 9</p><p>Investigação: Geração e dependência.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 10</span><a href="gaal/praticas/pratica10.html">Transformações geométricas computacionais</a><p>Figuras, composição e robótica.</p><p>Disponível · Capítulo 10</p><p>Investigação: Transformações e suas imagens.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 11</span><a href="gaal/praticas/pratica11.html">Aproximação matemática e análise de dados</a><p>Gram-Schmidt, projeções e ajuste de reta.</p><p>Disponível · Capítulo 11</p><p>Investigação: Sombras e melhor aproximação.</p></div><div class="lab-index-card pc-card"><span class="lab-num pc-card__code">Prática 12</span><a href="gaal/praticas/pratica12.html">Aplicações espectrais em computação</a><p>Direções próprias, PageRank e PCA.</p><p>Disponível · Capítulo 12</p><p>Investigação: Modos de evolução.</p></div></div><h3 class="subsection-heading pg-h3">Ferramentas básicas de apoio</h3><div class="lab-index-grid pg-cards"><div class="lab-index-card pc-card"><a href="https://www.geogebra.org/3d" rel="noopener" target="_blank">GeoGebra 3D</a><p>Visualização geométrica.</p></div><div class="lab-index-card pc-card"><a href="https://colab.research.google.com/" rel="noopener" target="_blank">Google Colab</a><p>Experimentação com Python.</p></div></div></section><section class="pg-sec" id="avaliacoes"><h2 class="pg-h2"><span class="pg-num">05</span>Avaliações</h2><div class="pg-cards pg-aval">
+<div class="pc-card"><span class="pc-card__code">AP · 40% cada</span><h3>Avaliações bimestrais</h3>
+<p>Cada AP será calculada com base em um trabalho no link abaixo (peso 30%) e uma prova individual (peso 70%).</p>
+<ul class="pg-list"><li><span class="pg-off" aria-disabled="true">Trabalho AP1</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li><li><span class="pg-off" aria-disabled="true">Trabalho AP2</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li></ul></div>
+<div class="pc-card"><span class="pc-card__code">AC · 20%</span><h3>Avaliação continuada</h3>
+<p>Os formulários de avaliação continuada serão disponibilizados aula a aula, de acordo com o planejamento do semestre, na <a href="/aluno/">área do aluno</a>.</p>
+<p>A nota da AC, de 0 a 10, soma duas partes: 70% vêm da média simples entre o índice de engajamento (tempo de estudo dos capítulos no site) e a média de acertos nos formulários; 30% vêm do teste em sala. O aluno acompanha o índice, os formulários e a nota na área do aluno; o registro oficial é o do sistema acadêmico.</p></div>
+<div class="pc-card"><span class="pc-card__code">Sistema de avaliações</span><h3>Regras e pesos</h3>
+<ul class="pg-list"><li>AC — peso 20% da nota final</li><li>AP1 — peso 40% da nota final</li><li>AP2 — peso 40% da nota final</li><li>Cada AP: trabalho (30%) + prova individual (70%)</li></ul></div>
+</div></section><section class="pg-sec" id="apoio"><h2 class="pg-h2"><span class="pg-num">06</span>Vídeos e textos de apoio</h2><p>Roteiro de leitura: as seções e páginas impressas de Poole são indicadas em cada capítulo. As investigações e exemplos computacionais são materiais autorais; Strang e Camargo/Boulos permanecem complementares.</p><div class="support-stack"><details class="support-group"><summary>Vídeos de apoio</summary><div class="support-content"><a class="support-link" href="https://www.3blue1brown.com/topics/linear-algebra" rel="noopener" target="_blank"><strong>Essence of Linear Algebra — 3Blue1Brown</strong><span>Intuição visual (em inglês).</span></a><a class="support-link" href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener" target="_blank"><strong>MIT OpenCourseWare — Linear Algebra</strong><span>Aulas de Gilbert Strang (em inglês).</span></a></div></details><details class="support-group"><summary>Textos e exercícios</summary><div class="support-content">Listas de exercícios, slides e materiais próprios em preparação.</div></details></div></section><section class="pg-sec" id="complementares"><h2 class="pg-h2"><span class="pg-num">07</span>Ferramentas complementares</h2><div class="ds-grid"><div class="ds-item"><a href="https://numpy.org/doc/stable/reference/routines.linalg.html" rel="noopener" target="_blank">NumPy — álgebra linear</a></div><div class="ds-item"><a href="https://docs.scipy.org/doc/scipy/reference/linalg.html" rel="noopener" target="_blank">SciPy — álgebra linear</a></div><div class="ds-item"><a href="https://matplotlib.org/stable/" rel="noopener" target="_blank">Matplotlib — visualização</a></div><div class="ds-item"><a href="https://docs.sympy.org/latest/tutorials/intro-tutorial/matrices.html" rel="noopener" target="_blank">SymPy — matrizes</a></div><div class="ds-item"><a href="https://scikit-learn.org/stable/modules/decomposition.html#pca" rel="noopener" target="_blank">scikit-learn — PCA</a></div></div></section>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
+  </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
 </footer>
+
 </body>
 </html>

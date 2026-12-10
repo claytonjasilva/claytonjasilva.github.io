@@ -1,190 +1,41 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR" data-tema-padrao="dark">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>
-   Gestão de Processos — Prof. Clayton J A Silva
-  </title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão de Processos — Prof. Clayton J A Silva</title>
+<meta name="description" content="Gestão de Processos">
 <link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
 <script src="/assets/identidade/tema.js"></script>
-<style>
-   :root,[data-theme]{--bg:var(--page);--border:var(--line);--accent:var(--link);--accent2:var(--brand);--green:var(--success);--text:var(--ink);--muted:var(--ink-muted);--tag-bg:var(--sunken);--surface2:var(--sunken)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;min-height:100vh}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{width:100%;max-width:1060px;margin:0 auto;padding:0 2rem}
-
-nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb, var(--page) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 0}
-nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1100px}
-.nav-brand{display:inline-block;padding:.2rem 0;font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
-.nav-links{display:flex;gap:1.25rem;list-style:none;flex-wrap:wrap}
-.nav-links a{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
-.nav-links a:hover{color:var(--text);text-decoration:none}
-
-.hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
-.hero .container{position:relative}
-h1{font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
-.hero-sub{font-size:.88rem;color:var(--muted);font-family:var(--font-mono)}
-
-.section{padding:3rem 0;border-top:1px solid var(--border)}
-.section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
-.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
-.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
-.section-intro{color:var(--muted);margin:-.45rem 0 1.4rem;max-width:820px}
-.schedule-time{font-family:var(--font-mono);color:var(--text);font-size:.95rem;margin:-.35rem 0 .55rem}
-.calendar-note{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem}
-
-.agenda-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
-.agenda-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
-.agenda-wrap th{padding:.75rem 1rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:var(--tag-bg)}
-.agenda-wrap td{padding:.72rem 1rem;border-top:1px solid var(--border);color:var(--muted);vertical-align:top}
-.agenda-wrap td:first-child{font-family:var(--font-mono);white-space:nowrap}
-.agenda-wrap td:last-child{color:var(--text)}
-.row-eval{background:color-mix(in srgb, var(--link) 5%, transparent)}
-.row-eval td{color:var(--accent)!important;font-weight:600}
-.row-review{background:color-mix(in srgb, var(--brand) 5%, transparent)}
-.row-holiday{background:color-mix(in srgb, var(--success) 6%, transparent)}
-.row-holiday td{color:var(--green)!important;font-weight:600}
-
-.card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);max-width:620px}
-.card h3{font-size:1rem;margin-bottom:.6rem}
-.card p{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.card-link{font-family:var(--font-mono);font-size:.78rem}
-
-.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.content-card{background:var(--surface);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;min-height:125px}
-.content-card:hover{background:var(--sunken)}
-.content-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:color-mix(in srgb, var(--link) 8%, transparent);border:1px solid color-mix(in srgb, var(--link) 20%, transparent);border-radius:3px;padding:.2rem .5rem;white-space:nowrap}
-.content-card a{font-size:.92rem;color:var(--text);font-weight:600;line-height:1.35}
-.content-card a:hover{color:var(--accent);text-decoration:none}
-.content-card p{color:var(--muted);font-size:.78rem;margin-top:.35rem}
-
-.subsection-heading{font-family:var(--font-mono);font-size:.92rem;color:var(--text);margin:2.2rem 0 1rem}
-.support-grid,.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
-.support-card,.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem}
-.support-card h3{font-size:.96rem;line-height:1.35;margin-bottom:.55rem}
-.support-card p,.practice-card p{color:var(--muted);font-size:.8rem}
-.support-card.disabled,.practice-card.disabled{opacity:.72}
-.disabled-link{display:block;color:var(--muted);font-weight:600;line-height:1.35;margin:.35rem 0}
-.practice-label{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2)}
-
-.aval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:1rem}
-.aval-card{border:1px solid var(--border);border-radius:8px;padding:1.5rem;background:var(--surface);position:relative;overflow:hidden}
-.aval-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.aval-badge{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);display:inline-block;margin-bottom:.7rem}
-.aval-card h3{font-size:.98rem;margin-bottom:.55rem}
-.aval-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.aval-list li{font-size:.84rem;color:var(--muted)}
-.aval-list li::before{content:'·';color:var(--accent);margin-right:.45rem}
-
-.aval-formula{font-family:var(--font-mono);font-size:.82rem;color:var(--text);background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;margin:.2rem 0 .9rem;line-height:1.7}
-.aval-formula span{color:var(--accent)}
-.aval-weight{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:color-mix(in srgb, var(--success) 8%, transparent);border:1px solid color-mix(in srgb, var(--success) 30%, transparent);border-radius:3px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
-.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.exercise-card{background:var(--surface);border:1px solid color-mix(in srgb, var(--link) 35%, transparent);border-radius:8px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb, var(--link) 8%, transparent),0 8px 24px color-mix(in srgb, var(--link) 6%, transparent)}
-.exercise-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.exercise-card .exercise-flag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;color:var(--bg);background:var(--accent);border-radius:3px;padding:.15rem .5rem;margin-bottom:.75rem;letter-spacing:.04em}
-.exercise-card h3{font-size:1.02rem;line-height:1.35;margin-bottom:.5rem}
-.exercise-card h3 a{color:var(--text)}
-.exercise-card h3 a:hover{color:var(--accent);text-decoration:none}
-.exercise-card p{color:var(--muted);font-size:.82rem;margin-bottom:.9rem}
-.exercise-note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem;color:var(--muted)}
-
-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem}
-footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
-
-@media(max-width:760px){
-  .container,nav .container{padding-left:1rem;padding-right:1rem}
-  .nav-links{gap:.8rem}
-  .hero{padding:3.5rem 0 2.5rem}
-}
-@media(max-width:560px){
-  .nav-links{display:none}
-  .agenda-wrap table{min-width:760px}
-}
-
-.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.support-grid,.practice-grid,.exercise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.section{scroll-margin-top:7rem}.reference-list{padding-left:1.3rem;display:grid;gap:1rem}.reference-list li{overflow-wrap:anywhere}.legacy{display:block;margin-top:.5rem;font-size:.75rem!important;color:var(--accent)!important;font-weight:400!important}
-@media(max-width:560px){.nav-links{display:flex;gap:.45rem .8rem}nav{position:static}.section{scroll-margin-top:0}}
-  svg [stroke="#00c2ff"]{stroke:var(--link)} svg [fill="#00c2ff"]{fill:var(--link)} svg [stroke="#7c3aed"]{stroke:var(--brand)} svg [fill="#7c3aed"]{fill:var(--brand)} nav .pc-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-family:var(--font-sans);text-decoration:none} nav .pc-brand .pc-mark{width:28px;height:28px}
-</style>
 </head>
-<body>
-<nav>
-<div class="container">
-<a class="nav-brand pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg><span>Prof. Clayton Silva</span></a>
-<ul class="nav-links">
-<li>
-<a href="#agenda">
-       agenda
-      </a>
-</li>
-<li>
-<a href="#grid">
-       grid
-      </a>
-</li>
-<li>
-<a href="#conteudo">
-       conteúdo
-      </a>
-</li>
-<li>
-<a href="#praticas">
-       práticas
-      </a>
-</li>
-<li><a href="#casos">estudos de caso</a></li><li>
-<a href="#avaliacoes">
-       avaliações
-      </a>
-</li>
-<li>
-<a href="#exercicios">
-       exercícios
-      </a>
-</li>
-<li>
-<a href="#referencias">
-       referências
-      </a>
-</li>
-<li>
-<a href="index.html">
-       ← home
-      </a>
-</li>
-</ul><button class="pc-theme" type="button" aria-label="Alternar tema"></button>
-</div>
-</nav>
-<header class="hero">
-<div class="container">
-<h1>
-     Gestão de Processos
-    </h1>
-<p class="hero-sub">
-     Prof. Clayton J A Silva · Período letivo a definir
-    </p>
-</div>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas" aria-current="page">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
+  </div>
 </header>
-<main>
-<section class="section" id="agenda">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">01</span>
-      Agenda
-     </h2>
-<article class="card">
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#agenda"><span>01</span><span>Agenda</span></a></li><li><a href="#grid"><span>02</span><span>Grid da disciplina</span></a></li><li><a href="#conteudo"><span>03</span><span>Conteúdo das aulas</span></a></li><li><a href="#praticas"><span>04</span><span>Práticas de laboratório</span></a></li><li><a href="#avaliacoes"><span>05</span><span>Avaliações</span></a></li><li><a href="#casos"><span>06</span><span>Estudos de caso e discussões orientadas</span></a></li><li><a href="#exercicios"><span>07</span><span>Exercícios complementares</span></a></li></ol></nav><div class="pg-panel pg-side-panel"><span class="pc-eyebrow">Área do aluno</span><a href="/aluno/">Formulários, índice de engajamento e notas</a></div></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / <a href="/#disciplinas">Disciplinas</a> / Gestão de Processos</span>
+<dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Gestão de Processos</dd></div><div><dt>Instituição</dt><dd>A definir</dd></div><div><dt>Documento</dt><dd>Página da disciplina</dd></div><div><dt>Atualizado</dt><dd>09/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Gestão de Processos</h1><p class="pg-lead">Gestão de processos de negócio (BPM): identificação, modelagem em BPMN, descoberta, análise qualitativa e quantitativa, redesenho e automação. Período letivo a definir.</p></div>
+<div class="pc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Avaliação continuada</strong>A nota combina o índice de engajamento, os formulários e o teste em sala. Acompanhe na <a href="/aluno/">área do aluno</a>.</div></div>
+<section class="pg-sec" id="agenda"><h2 class="pg-h2"><span class="pg-num">01</span>Agenda</h2>
+
+
+<article class="card pg-panel">
 <h3>
        Calendário da disciplina
       </h3>
@@ -195,15 +46,11 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
        Consultar agenda anterior – 2025.1 →
       </a>
 </article>
-</div>
-</section>
-<section class="section" id="grid">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">02</span>
-      Grid da Disciplina
-     </h2>
-<article class="card">
+
+</section><section class="pg-sec" id="grid"><h2 class="pg-h2"><span class="pg-num">02</span>Grid da disciplina</h2>
+
+
+<article class="card pg-panel">
 <h3>
        Planejamento acadêmico
       </h3>
@@ -214,20 +61,16 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
        Ver grid da disciplina →
       </a>
 </article>
-</div>
-</section>
-<section class="section" id="conteudo">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">03</span>
-      Conteúdo das Aulas
-     </h2>
+
+<p class="pg-refnote"><strong>Referências bibliográficas.</strong> As referências básicas e complementares estão no Grid da disciplina, nesta seção.</p></section><section class="pg-sec" id="conteudo"><h2 class="pg-h2"><span class="pg-num">03</span>Conteúdo das aulas</h2>
+
+
 <p class="section-intro">
       Os dez capítulos serão atualizados progressivamente. Os textos originais continuam acessíveis.
      </p>
-<div class="content-grid">
-<article class="content-card">
-<span class="content-num">
+<div class="content-grid pg-cards">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 01
        </span>
 <div>
@@ -240,8 +83,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 02
        </span>
 <div>
@@ -256,8 +99,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 03
        </span>
 <div>
@@ -272,8 +115,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 04
        </span>
 <div>
@@ -286,8 +129,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 05
        </span>
 <div>
@@ -298,8 +141,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 06
        </span>
 <div>
@@ -310,8 +153,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 07
        </span>
 <div>
@@ -322,8 +165,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 08
        </span>
 <div>
@@ -334,8 +177,8 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         </a>
 </div>
 </article>
-<article class="content-card">
-<span class="content-num">
+<article class="content-card pc-card">
+<span class="content-num pc-card__code">
         Cap 09
        </span>
 <div>
@@ -347,11 +190,11 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
 </div>
 </article>
 </div>
-<h3 class="subsection-heading">
+<h3 class="subsection-heading pg-h3">
       Slides das aulas
      </h3>
-<div class="support-grid">
-<article class="support-card">
+<div class="support-grid pg-cards">
+<article class="support-card pc-card">
 <h3>
         Capítulo 1 · Conceitos iniciais
        </h3>
@@ -362,7 +205,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir slides em PDF →
        </a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>
         Capítulo 2 · Identificação de processos
        </h3>
@@ -373,7 +216,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir slides em PDF →
        </a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>
         Capítulo 3 · Modelagem de processos – Parte I
        </h3>
@@ -384,7 +227,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir slides em PDF →
        </a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>
         Capítulo 5 · Descoberta de processos
        </h3>
@@ -395,7 +238,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir slides em PDF →
        </a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>
         Capítulo 6 · Análise qualitativa de processos
        </h3>
@@ -406,7 +249,7 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir slides em PDF →
        </a>
 </article>
-<article class="support-card">
+<article class="support-card pc-card">
 <h3>
         Capítulo 7 · Análise quantitativa de processos
        </h3>
@@ -422,11 +265,11 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
        </a>
 </article>
 </div>
-<h3 class="subsection-heading">
+<h3 class="subsection-heading pg-h3">
       Textos e materiais de apoio
      </h3>
-<div class="support-grid">
-<article class="support-card">
+<div class="support-grid pg-cards">
+<article class="support-card pc-card">
 <h3>
         Manual BPMN
        </h3>
@@ -442,18 +285,14 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
        </a>
 </article>
 </div>
-</div>
-</section>
-<section class="section" id="praticas">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">04</span>
-      Práticas de Laboratório
-     </h2>
-<div class="practice-grid"><article class="practice-card"><span class="practice-label">Prática 01 · Capítulo 1</span><h3>Reconhecendo processos de negócio</h3><p>Estudo de caso interativo, 20 questões, correção comentada e pontuação.</p><a class="card-link" href="gestao_processos_aulas/pratica1.html">Iniciar prática →</a></article>
-<article class="practice-card"><span class="practice-label">Prática 02 · Capítulo 2</span><h3>Construindo uma arquitetura de processos</h3><p>Matriz caso × função, diretrizes, maturidade e priorização IDV.</p><a class="card-link" href="gestao_processos_aulas/pratica2.html">Iniciar prática →</a></article>
-<article class="practice-card"><span class="practice-label">Prática 03 · Capítulo 3</span><h3>Modelagem essencial com BPMN</h3><p>Gateways, tokens, diagnóstico de erros e modelagem no Bizagi.</p><a class="card-link" href="gestao_processos_aulas/pratica3.html">Iniciar prática →</a></article><article class="practice-card"><span class="practice-label">Prática 04 · Capítulo 4</span><h3>Modelagem avançada com BPMN</h3><p>Eventos, múltiplas instâncias, exceções, compensação e Bizagi.</p><a class="card-link" href="gestao_processos_aulas/pratica4.html">Iniciar prática →</a></article>
-<article class="practice-card">
+
+</section><section class="pg-sec" id="praticas"><h2 class="pg-h2"><span class="pg-num">04</span>Práticas de laboratório</h2>
+
+
+<div class="practice-grid pg-cards"><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 01 · Capítulo 1</span><h3>Reconhecendo processos de negócio</h3><p>Estudo de caso interativo, 20 questões, correção comentada e pontuação.</p><a class="card-link" href="gestao_processos_aulas/pratica1.html">Iniciar prática →</a></article>
+<article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 02 · Capítulo 2</span><h3>Construindo uma arquitetura de processos</h3><p>Matriz caso × função, diretrizes, maturidade e priorização IDV.</p><a class="card-link" href="gestao_processos_aulas/pratica2.html">Iniciar prática →</a></article>
+<article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 03 · Capítulo 3</span><h3>Modelagem essencial com BPMN</h3><p>Gateways, tokens, diagnóstico de erros e modelagem no Bizagi.</p><a class="card-link" href="gestao_processos_aulas/pratica3.html">Iniciar prática →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 04 · Capítulo 4</span><h3>Modelagem avançada com BPMN</h3><p>Eventos, múltiplas instâncias, exceções, compensação e Bizagi.</p><a class="card-link" href="gestao_processos_aulas/pratica4.html">Iniciar prática →</a></article>
+<article class="practice-card pc-card">
 <h3>
         Utilizando o Bizagi Modeler
        </h3>
@@ -464,70 +303,22 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Consultar documentação →
        </a>
 </article>
+<article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 05 · Capítulo 5</span><h3>Descoberta de processos</h3><p>Planejar a descoberta, coletar evidências, construir e validar o AS-IS.</p><a class="card-link" href="gestao_processos_aulas/pratica5.html">Iniciar prática →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 06 · Capítulo 6</span><h3>Análise qualitativa de processos</h3><p>Classificar valor, identificar desperdícios e priorizar causas e problemas.</p><a class="card-link" href="gestao_processos_aulas/pratica6.html">Iniciar prática →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 07 · Capítulo 7</span><h3>Análise quantitativa e indicadores</h3><p>Definir KPIs, calcular desempenho e interpretar filas e simulação.</p><a class="card-link" href="gestao_processos_aulas/pratica7.html">Iniciar prática →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 08 · Capítulo 8</span><h3>Redesenho de processos</h3><p>Aplicar heurísticas, comparar alternativas e construir o TO-BE.</p><a class="card-link" href="gestao_processos_aulas/pratica8.html">Iniciar prática →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Prática 09 · Capítulo 9</span><h3>Automação, implementação e monitoramento</h3><p>Preparar modelos executáveis, integrar serviços e monitorar resultados.</p><a class="card-link" href="gestao_processos_aulas/pratica9.html">Iniciar prática →</a></article></div>
 
-<article class="practice-card"><span class="practice-label">Prática 05 · Capítulo 5</span><h3>Descoberta de processos</h3><p>Planejar a descoberta, coletar evidências, construir e validar o AS-IS.</p><a class="card-link" href="gestao_processos_aulas/pratica5.html">Iniciar prática →</a></article><article class="practice-card"><span class="practice-label">Prática 06 · Capítulo 6</span><h3>Análise qualitativa de processos</h3><p>Classificar valor, identificar desperdícios e priorizar causas e problemas.</p><a class="card-link" href="gestao_processos_aulas/pratica6.html">Iniciar prática →</a></article><article class="practice-card"><span class="practice-label">Prática 07 · Capítulo 7</span><h3>Análise quantitativa e indicadores</h3><p>Definir KPIs, calcular desempenho e interpretar filas e simulação.</p><a class="card-link" href="gestao_processos_aulas/pratica7.html">Iniciar prática →</a></article><article class="practice-card"><span class="practice-label">Prática 08 · Capítulo 8</span><h3>Redesenho de processos</h3><p>Aplicar heurísticas, comparar alternativas e construir o TO-BE.</p><a class="card-link" href="gestao_processos_aulas/pratica8.html">Iniciar prática →</a></article><article class="practice-card"><span class="practice-label">Prática 09 · Capítulo 9</span><h3>Automação, implementação e monitoramento</h3><p>Preparar modelos executáveis, integrar serviços e monitorar resultados.</p><a class="card-link" href="gestao_processos_aulas/pratica9.html">Iniciar prática →</a></article></div>
-</div>
-</section>
-<section class="section" id="casos"><div class="container"><h2 class="section-heading"><span class="section-number">05</span> Estudos de Caso e Discussões Orientadas</h2><p class="section-intro">Aplicação integrada dos conceitos em situações organizacionais. Consulte o guia para organizar a discussão e os entregáveis.</p><div class="practice-grid"><article class="practice-card"><span class="practice-label">Caso 01 · Capítulos 1, 2, 3 e 5</span><h3>TechSolutions — Desenvolvimento de software</h3><p>Identificar estrutura, processos, recursos e desvios; modelar o AS-IS.</p><a class="card-link" href="gestao_processos_aulas/caso1.html">Abrir estudo de caso →</a></article><article class="practice-card"><span class="practice-label">Caso 02 · Capítulos 2, 3, 4 e 5</span><h3>LogPro — Operações logísticas</h3><p>Priorizar processos por importância, disfunção e viabilidade; modelar transporte ou armazenagem.</p><a class="card-link" href="gestao_processos_aulas/caso2.html">Abrir estudo de caso →</a></article><article class="practice-card"><span class="practice-label">Caso 03 · Capítulos 1 a 5</span><h3>FinBank — Arquitetura de processos</h3><p>Classificar os dez processos, construir arquitetura e modelar um fluxo detalhado.</p><a class="card-link" href="gestao_processos_aulas/caso3.html">Abrir estudo de caso →</a></article><article class="practice-card"><span class="practice-label">Caso 04 · Capítulos 6 e 8</span><h3>Educa Mais — Matrícula</h3><p>Classificar valor agregado, justificar melhorias e modelar o TO-BE.</p><a class="card-link" href="gestao_processos_aulas/caso4.html">Abrir estudo de caso →</a></article><article class="practice-card"><span class="practice-label">Caso 05 · Capítulos 6 e 8</span><h3>Educa Mais — Atendimento</h3><p>Classificar problemas, investigar causas com 6M+E e avaliar importância relativa.</p><a class="card-link" href="gestao_processos_aulas/caso5.html">Abrir estudo de caso →</a></article><article class="practice-card"><span class="practice-label">Caso 06 · Capítulos 7 e 9</span><h3>Abertura de conta — Indicadores</h3><p>Calcular médias das 20 observações de cada indicador, comparar com metas e propor monitoramento.</p><a class="card-link" href="gestao_processos_aulas/caso6.html">Abrir estudo de caso →</a></article><article class="practice-card"><h3>Guia de discussão e avaliação</h3><p>Papéis, roteiro de análise, apresentação, entregáveis e critérios de avaliação.</p><a class="card-link" href="gestao_processos_aulas/guia_casos.html">Consultar guia →</a></article></div></div></section><section class="section" id="avaliacoes">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">06</span>
-      Avaliações
-     </h2>
-<div class="aval-grid">
-<article class="aval-card">
-<h3>
-        Avaliações Bimestrais
-       </h3>
-<p>
-        Trabalhos previstos no material original.
-       </p>
-<a class="card-link" href="gestao_processos_aulas/gestao_processos_trabalhoAP1.md">
-        Trabalho AP1 →
-       </a>
-<p>
-        Trabalho AP2 – material a disponibilizar.
-       </p>
-</article>
-<article class="aval-card">
-<h3>
-        Avaliação Continuada
-       </h3>
-<p>
-        Os instrumentos serão disponibilizados à medida que as aulas forem ministradas.
-       </p>
-<a class="card-link" href="gestao_processos_aulas/gestao_processos_form1_2025.md">
-        Form 1 – enunciados das questões →
-       </a>
-<br/>
-<a class="card-link" href="gestao_processos_aulas/gestao_processos_form2_2025.md">
-        Form 2 – enunciados das questões →
-       </a>
-<br/>
-<a class="card-link" href="https://forms.gle/5YTC9wjQ8EJTuwEj8">
-        Form 3 →
-       </a>
-</article>
-<article class="aval-card">
-<h3>
-        Sistema de Avaliações
-       </h3>
-<p>
-        Critérios e datas do novo período a confirmar.
-       </p>
-<a class="card-link" href="avaliacoes.md">
-        Consultar sistema de avaliações original →
-       </a>
-</article>
-</div>
-</div>
-</section>
-<section class="section" id="exercicios">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">07</span> Exercícios complementares </h2>
-<div class="exercise-grid">
-<article class="exercise-card">
+</section><section class="pg-sec" id="avaliacoes"><h2 class="pg-h2"><span class="pg-num">05</span>Avaliações</h2><div class="pg-cards pg-aval">
+<div class="pc-card"><span class="pc-card__code">AP · 40% cada</span><h3>Avaliações bimestrais</h3>
+<p>Cada AP será calculada com base em um trabalho no link abaixo (peso 30%) e uma prova individual (peso 70%).</p>
+<ul class="pg-list"><li><span class="pg-off" data-href="gestao_processos_aulas/gestao_processos_trabalhoAP1.md" aria-disabled="true">Trabalho AP1</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li><li><span class="pg-off" aria-disabled="true">Trabalho AP2</span> <span class="pg-off-note">(o link será habilitado oportunamente)</span></li></ul></div>
+<div class="pc-card"><span class="pc-card__code">AC · 20%</span><h3>Avaliação continuada</h3>
+<p>Os formulários de avaliação continuada serão disponibilizados aula a aula, de acordo com o planejamento do semestre, na <a href="/aluno/">área do aluno</a>.</p>
+<p>A nota da AC, de 0 a 10, soma duas partes: 70% vêm da média simples entre o índice de engajamento (tempo de estudo dos capítulos no site) e a média de acertos nos formulários; 30% vêm do teste em sala. O aluno acompanha o índice, os formulários e a nota na área do aluno; o registro oficial é o do sistema acadêmico.</p></div>
+<div class="pc-card"><span class="pc-card__code">Sistema de avaliações</span><h3>Regras e pesos</h3>
+<ul class="pg-list"><li>AC — peso 20% da nota final</li><li>AP1 — peso 40% da nota final</li><li>AP2 — peso 40% da nota final</li><li>Cada AP: trabalho (30%) + prova individual (70%)</li></ul></div>
+</div></section><section class="pg-sec" id="casos"><h2 class="pg-h2"><span class="pg-num">06</span>Estudos de caso e discussões orientadas</h2><p class="section-intro">Aplicação integrada dos conceitos em situações organizacionais. Consulte o guia para organizar a discussão e os entregáveis.</p><div class="practice-grid pg-cards"><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 01 · Capítulos 1, 2, 3 e 5</span><h3>TechSolutions — Desenvolvimento de software</h3><p>Identificar estrutura, processos, recursos e desvios; modelar o AS-IS.</p><a class="card-link" href="gestao_processos_aulas/caso1.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 02 · Capítulos 2, 3, 4 e 5</span><h3>LogPro — Operações logísticas</h3><p>Priorizar processos por importância, disfunção e viabilidade; modelar transporte ou armazenagem.</p><a class="card-link" href="gestao_processos_aulas/caso2.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 03 · Capítulos 1 a 5</span><h3>FinBank — Arquitetura de processos</h3><p>Classificar os dez processos, construir arquitetura e modelar um fluxo detalhado.</p><a class="card-link" href="gestao_processos_aulas/caso3.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 04 · Capítulos 6 e 8</span><h3>Educa Mais — Matrícula</h3><p>Classificar valor agregado, justificar melhorias e modelar o TO-BE.</p><a class="card-link" href="gestao_processos_aulas/caso4.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 05 · Capítulos 6 e 8</span><h3>Educa Mais — Atendimento</h3><p>Classificar problemas, investigar causas com 6M+E e avaliar importância relativa.</p><a class="card-link" href="gestao_processos_aulas/caso5.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><span class="practice-label pc-card__code">Caso 06 · Capítulos 7 e 9</span><h3>Abertura de conta — Indicadores</h3><p>Calcular médias das 20 observações de cada indicador, comparar com metas e propor monitoramento.</p><a class="card-link" href="gestao_processos_aulas/caso6.html">Abrir estudo de caso →</a></article><article class="practice-card pc-card"><h3>Guia de discussão e avaliação</h3><p>Papéis, roteiro de análise, apresentação, entregáveis e critérios de avaliação.</p><a class="card-link" href="gestao_processos_aulas/guia_casos.html">Consultar guia →</a></article></div></section><section class="pg-sec" id="exercicios"><h2 class="pg-h2"><span class="pg-num">07</span>Exercícios complementares</h2>
+
+
+<div class="exercise-grid pg-cards">
+<article class="exercise-card pc-card">
 <h3>Exemplo complementar — Pagamento</h3>
 <p>
         Material original em PDF.
@@ -536,73 +327,18 @@ footer p{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
         Abrir estudo de caso →
        </a>
 </article>
+</div>
 
-</div>
-</div>
 </section>
-<section class="section" id="referencias">
-<div class="container">
-<h2 class="section-heading">
-<span class="section-number">08</span>
-      Referências Bibliográficas
-     </h2>
-<ol class="reference-list">
-<li>
-       DUMAS, MARLON; ROSA, M. L.
-       <i>
-        Fundamentals of Business Process Management.
-       </i>
-       London: Springer, 2013.
-      </li>
-<li>
-       ABPMP.
-       <i>
-        Guia para o Gerenciamento de Processos de Negócio CBOK V3.0.
-       </i>
-       ABPMP Brasil, 2013.
-      </li>
-<li>
-       OMG.
-       <i>
-        Business Process Model and Notation (BPMN).
-       </i>
-       OMG, 2011.
-      </li>
-<li>
-       LAGE JÚNIOR, Murís.
-       <i>
-        Mapeamento de processos de gestão empresarial.
-       </i>
-       Curitiba-PR: InterSaberes, 2016.
-       <a class="card-link" href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/42174/pdf">
-        Consultar obra →
-       </a>
-</li>
-<li>
-       WILDAUER, Egon Walter; WILDAUER, Laila Del Bem Seleme.
-       <i>
-        Mapeamento de processos: Conceitos, Técnicas e Ferramentas.
-       </i>
-       Curitiba-PR: InterSaberes, 2015.
-       <a class="card-link" href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/31406/pdf">
-        Consultar obra →
-       </a>
-</li>
-</ol>
-</div>
-</section>
-</main>
-<footer>
-<div class="container">
-<p>
-     © 2026 · Prof. Clayton J A Silva
-    </p>
-<p>
-<a href="index.html">
-      ← voltar para home
-     </a>
-</p>
-</div>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
+  </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 09/12/2026</span></div>
 </footer>
+
 </body>
 </html>
