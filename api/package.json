@@ -4,6 +4,7 @@
   "private": true,
   "main": "src/functions/*.js",
   "dependencies": {
+    "@azure/communication-email": "^1.1.0",
     "@azure/functions": "^4.5.0",
     "mssql": "^11.0.1"
   }
