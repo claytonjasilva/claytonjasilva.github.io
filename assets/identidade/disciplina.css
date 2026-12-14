@@ -92,3 +92,9 @@ a.support-link:hover { border-left-color: var(--brand); }
 .pg-sec .pg-panel > br { display: none; }
 .pg-sec .pg-panel > .card-link { display: block; }
 .pg-sec a:not(.pc-card):not(.apoio-item):not(.support-link) { color: var(--link); }
+
+/* Agenda com datas (2027.1) */
+.pg-agenda td.pg-data { white-space: nowrap; color: var(--ink); width: 6.5em; }
+.pg-agenda tr.pg-av td { background: color-mix(in srgb, var(--danger) 10%, transparent) !important; color: var(--ink); font-weight: 500; }
+.pg-agenda tr.pg-feriado td { background: color-mix(in srgb, var(--warning) 12%, transparent) !important; color: var(--ink-muted); font-style: italic; }
+.pg-agenda tr.pg-extra td { color: var(--ink-muted); }
