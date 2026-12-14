@@ -64,8 +64,10 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
       <select id="p-inst" name="instituicao" required></select>
       <label for="p-mat">Matrícula</label>
       <input id="p-mat" name="matricula" autocomplete="username" required>
-      <label for="p-email">E-mail informado ao professor</label>
-      <input id="p-email" name="email" type="email" autocomplete="email" required>
+      <label for="p-nome">Seu nome (primeiro e último, como na lista da turma)</label>
+      <input id="p-nome" name="nome" autocomplete="name" required>
+      <label for="p-email">E-mail (opcional)</label>
+      <input id="p-email" name="email" type="email" autocomplete="email">
       <label for="p-senha">Crie uma senha</label>
       <input id="p-senha" name="senha" type="password" autocomplete="new-password" minlength="10" required>
       <p class="dica">Mínimo de 10 caracteres.</p>
@@ -76,13 +78,13 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem}
     </form>
 
     <form id="f-esqueci" novalidate hidden>
-      <p class="dica" style="margin-top:0">O pedido vai para o professor. Quando ele liberar, volte aqui e use a aba “Primeiro acesso” com o mesmo e-mail para criar a nova senha.</p>
+      <p class="dica" style="margin-top:0">O pedido vai para o professor. Quando ele liberar, volte aqui e use a aba “Primeiro acesso” para criar a nova senha.</p>
       <label for="x-inst">Instituição</label>
       <select id="x-inst" name="instituicao" required></select>
       <label for="x-mat">Matrícula</label>
       <input id="x-mat" name="matricula" autocomplete="username" required>
-      <label for="x-email">E-mail informado ao professor</label>
-      <input id="x-email" name="email" type="email" autocomplete="email" required>
+      <label for="x-nome">Seu nome (primeiro e último, como na lista da turma)</label>
+      <input id="x-nome" name="nome" autocomplete="name" required>
       <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <button class="principal" type="submit">Pedir nova senha</button>
       <p class="msg" role="status"></p>
@@ -103,13 +105,13 @@ if (volta) $('#aviso-trava').hidden = false;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // O banco gratuito "dorme" quando fica sem uso; a 1ª chamada pode falhar enquanto ele acorda.
 async function chamar(url, opcoes, aoEsperar) {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 15; i++) {
     try {
       const r = await fetch(url, opcoes);
       if (r.status < 500) return r;
     } catch (_) {}
     if (aoEsperar) aoEsperar();
-    await espera(5000);
+    await espera(2000);
   }
   return fetch(url, opcoes);
 }
@@ -120,17 +122,27 @@ document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () =>
   $('#f-esqueci').hidden = b.dataset.aba !== 'esqueci';
 }));
 
-async function carregarInstituicoes() {
-  try {
-    $('#e-inst').innerHTML = $('#p-inst').innerHTML = $('#x-inst').innerHTML = '<option value="">Carregando…</option>';
-    const r = await chamar('/api/instituicoes', {}, () => { $('#e-inst').innerHTML = $('#p-inst').innerHTML = $('#x-inst').innerHTML = '<option value="">Conectando ao servidor…</option>'; });
-    const lista = await r.json();
-    const opts = '<option value="">Selecione…</option>' +
-      lista.map(i => `<option value="${i.sigla}">${i.nome}</option>`).join('');
-    $('#e-inst').innerHTML = opts; $('#p-inst').innerHTML = opts; $('#x-inst').innerHTML = opts;
-  } catch { $('#e-inst').innerHTML = $('#p-inst').innerHTML = $('#x-inst').innerHTML = '<option value="">Indisponível</option>'; }
+// A lista de instituições fica guardada no navegador: a tela aparece pronta na hora, e a consulta ao
+// servidor (que também "acorda" o banco enquanto o aluno digita) só atualiza a lista.
+function preencherInstituicoes(lista) {
+  const sel = ['#e-inst', '#p-inst', '#x-inst'].map(x => $(x));
+  const atual = sel[0].value || localStorage.getItem('inst-escolhida') || '';
+  const opts = (lista.length === 1 ? '' : '<option value="">Selecione…</option>') +
+    lista.map(i => `<option value="${i.sigla}">${i.nome}</option>`).join('');
+  sel.forEach(s => { s.innerHTML = opts; if (atual && lista.some(i => i.sigla === atual)) s.value = atual; });
 }
-
+async function carregarInstituicoes() {
+  let cache = [];
+  try { cache = JSON.parse(localStorage.getItem('instituicoes') || '[]'); } catch (_) {}
+  if (cache.length) preencherInstituicoes(cache);
+  else ['#e-inst', '#p-inst', '#x-inst'].forEach(x => $(x).innerHTML = '<option value="">Carregando…</option>');
+  try {
+    const r = await chamar('/api/instituicoes', {}, () => { if (!cache.length) ['#e-inst', '#p-inst', '#x-inst'].forEach(x => $(x).innerHTML = '<option value="">Conectando ao servidor…</option>'); });
+    const lista = await r.json();
+    if (Array.isArray(lista) && lista.length) { localStorage.setItem('instituicoes', JSON.stringify(lista)); preencherInstituicoes(lista); }
+  } catch { if (!cache.length) ['#e-inst', '#p-inst', '#x-inst'].forEach(x => $(x).innerHTML = '<option value="">Indisponível</option>'); }
+}
+['#e-inst', '#p-inst', '#x-inst'].forEach(x => $(x).addEventListener('change', e => { try { localStorage.setItem('inst-escolhida', e.target.value); } catch (_) {} }));
 async function enviar(form, url, dados) {
   const msg = $('.msg', form), btn = $('button', form);
   msg.className = 'msg'; msg.textContent = ''; btn.disabled = true;
@@ -152,17 +164,18 @@ $('#f-primeiro').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, msg = $('.msg', f);
   if (f.senha.value.length < 10) { msg.className = 'msg erro'; msg.textContent = 'A senha deve ter pelo menos 10 caracteres.'; return; }
   if (f.senha.value !== $('#p-senha2').value) { msg.className = 'msg erro'; msg.textContent = 'As senhas não conferem.'; return; }
-  enviar(f, '/api/auth/primeiro-acesso', { instituicao: f.instituicao.value, matricula: f.matricula.value, email: f.email.value, senha: f.senha.value });
+  if (f.nome.value.trim().split(/\s+/).length < 2) { msg.className = 'msg erro'; msg.textContent = 'Informe o primeiro e o último nome, como na lista da turma.'; return; }
+  enviar(f, '/api/auth/primeiro-acesso', { instituicao: f.instituicao.value, matricula: f.matricula.value, nome: f.nome.value, email: f.email.value, senha: f.senha.value });
 });
 $('#f-esqueci').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, msg = $('.msg', f), btn = $('button', f);
-  if (!f.instituicao.value || !f.matricula.value.trim() || !f.email.value.trim()) {
-    msg.className = 'msg erro'; msg.textContent = 'Preencha a instituição, a matrícula e o e-mail.'; return;
+  if (!f.instituicao.value || !f.matricula.value.trim() || f.nome.value.trim().split(/\s+/).length < 2) {
+    msg.className = 'msg erro'; msg.textContent = 'Preencha a instituição, a matrícula e o nome (primeiro e último).'; return;
   }
   msg.className = 'msg'; msg.textContent = ''; btn.disabled = true;
   try {
     const r = await chamar('/api/auth/esqueci', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ instituicao: f.instituicao.value, matricula: f.matricula.value, email: f.email.value, site: f.site.value }) },
+      body: JSON.stringify({ instituicao: f.instituicao.value, matricula: f.matricula.value, nome: f.nome.value, site: f.site.value }) },
       () => { msg.className = 'msg'; msg.textContent = 'Conectando ao servidor… aguarde alguns segundos.'; });
     const j = await r.json().catch(() => ({}));
     msg.className = r.ok ? 'msg ok' : 'msg erro';

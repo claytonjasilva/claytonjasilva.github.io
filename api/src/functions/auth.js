@@ -33,6 +33,16 @@ function confereSenha(senha, armazenado) {
 
 const sha256 = (t) => crypto.createHash('sha256').update(t).digest('hex');
 
+// Confere o nome digitado com o da lista da turma: sem acentos, sem maiúsculas, primeiro e último nomes iguais.
+const normaliza = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+function nomeConfere(digitado, cadastrado) {
+  const a = normaliza(digitado), b = normaliza(cadastrado);
+  if (a.length < 2 || b.length < 2) return false;
+  return a[0] === b[0] && a[a.length - 1] === b[b.length - 1];
+}
+const emailValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
 function lerCookie(request, nome) {
   const c = request.headers.get('cookie') || '';
   const m = c.split(';').map((s) => s.trim()).find((s) => s.startsWith(nome + '='));
@@ -99,7 +109,8 @@ app.http('instituicoes', {
 });
 
 // ---------- POST /api/auth/primeiro-acesso ----------
-// Na prova de conceito, o aluno confirma a identidade com o e-mail que consta na lista da turma.
+// O aluno confirma a identidade com a instituição, a matrícula e o nome como consta na lista da turma
+// (primeiro e último nomes). O e-mail é opcional: se informado, fica guardado no cadastro.
 app.http('primeiroAcesso', {
   methods: ['POST'], authLevel: 'anonymous', route: 'auth/primeiro-acesso',
   handler: async (request, context) => {
@@ -107,18 +118,20 @@ app.http('primeiroAcesso', {
       const b = await request.json().catch(() => ({}));
       const senha = String(b.senha || '');
       if (senha.length < 10) return resposta(400, { erro: 'A senha deve ter pelo menos 10 caracteres.' });
+      const email = String(b.email || '').trim().toLowerCase();
+      if (email && (!emailValido(email) || email.length > 254)) return resposta(400, { erro: 'E-mail inválido. Ele é opcional: pode deixar em branco.' });
       const pool = await getPool();
       const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
-      const emailOk = aluno && aluno.email &&
-        aluno.email.trim().toLowerCase() === String(b.email || '').trim().toLowerCase();
-      if (!aluno || !emailOk || aluno.status !== 'pendente') {
-        return resposta(400, { erro: 'Não encontramos um primeiro acesso pendente com esses dados. Confira a instituição, a matrícula e o e-mail informado ao professor.' });
+      if (!aluno || aluno.status !== 'pendente' || !nomeConfere(b.nome, aluno.nome)) {
+        return resposta(400, { erro: 'Não encontramos um primeiro acesso pendente com esses dados. Confira a instituição, a matrícula e o nome (primeiro e último) como consta na lista da turma.' });
       }
       await pool.request()
         .input('id', sql.Int, aluno.id)
         .input('h', sql.VarChar(255), hashSenha(senha))
+        .input('e', sql.VarChar(254), email || null)
         .query(`UPDATE dbo.aluno SET senha_hash = @h, senha_definida_em = SYSUTCDATETIME(),
-                status = 'ativo', tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @id`);
+                status = 'ativo', tentativas_falhas = 0, bloqueado_ate = NULL,
+                email = ISNULL(@e, email) WHERE id = @id`);
       const cookie = await criarSessao(pool, aluno.id);
       return resposta(200, { ok: true, nome: aluno.nome }, { cookies: [cookie, marcador(true)] });
     } catch (err) { return erroInterno(context, err); }
@@ -166,13 +179,12 @@ const ASSUNTO_SENHA = 'Redefinição de senha';
 app.http('esqueciSenha', {
   methods: ['POST'], authLevel: 'anonymous', route: 'auth/esqueci',
   handler: async (request, context) => {
-    const ok = resposta(200, { ok: true, mensagem: 'Pedido registrado. Se os dados conferirem com a lista da turma, o professor recebe o pedido. Quando ele liberar, use a aba "Primeiro acesso" com o mesmo e-mail para criar a nova senha.' });
+    const ok = resposta(200, { ok: true, mensagem: 'Pedido registrado. Se os dados conferirem com a lista da turma, o professor recebe o pedido. Quando ele liberar, use a aba "Primeiro acesso" para criar a nova senha.' });
     try {
       const b = await request.json().catch(() => ({}));
       if (b.site) return ok;                                    // campo invisível: robô
-      const email = String(b.email || '').trim().toLowerCase();
-      if (!b.instituicao || !b.matricula || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return resposta(400, { erro: 'Informe a instituição, a matrícula e o e-mail informado ao professor.' });
+      if (!b.instituicao || !b.matricula || normaliza(b.nome).length < 2) {
+        return resposta(400, { erro: 'Informe a instituição, a matrícula e o seu nome (primeiro e último).' });
       }
       const pool = await getPool();
       const lim = await pool.request().input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
@@ -180,13 +192,13 @@ SELECT COUNT(*) AS n FROM dbo.mensagem
 WHERE origem = 'aluno' AND assunto = @s AND criado_em > DATEADD(HOUR, -1, SYSUTCDATETIME())`);
       if (lim.recordset[0].n >= 20) return resposta(429, { erro: 'Muitos pedidos em pouco tempo. Tente novamente mais tarde.' });
       const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
-      const confere = aluno && aluno.email && aluno.email.trim().toLowerCase() === email && aluno.status === 'ativo';
+      const confere = aluno && aluno.status === 'ativo' && nomeConfere(b.nome, aluno.nome);
       if (!confere) return ok;
       await pool.request().input('a', sql.Int, aluno.id).input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
 IF NOT EXISTS (SELECT 1 FROM dbo.mensagem WHERE origem = 'aluno' AND aluno_id = @a AND assunto = @s
                AND status IN ('nova', 'lida') AND criado_em > DATEADD(DAY, -1, SYSUTCDATETIME()))
   INSERT INTO dbo.mensagem (origem, aluno_id, assunto, texto)
-  VALUES ('aluno', @a, @s, N'Pedido feito na página de login; instituição, matrícula e e-mail conferem com a lista da turma.');`);
+  VALUES ('aluno', @a, @s, N'Pedido feito na página de login; instituição, matrícula e nome conferem com a lista da turma.');`);
       return ok;
     } catch (err) { return erroInterno(context, err); }
   },
@@ -224,6 +236,59 @@ app.http('alunoMe', {
                 JOIN dbo.disciplina d ON d.id = t.disciplina_id
                 WHERE mt.aluno_id = @a AND t.ativa = 1 ORDER BY d.nome`);
       return resposta(200, { ...aluno, turmas: t.recordset });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// ---------- Perfil do aluno: nome social, e-mail (opcional) e foto ----------
+// POST /api/aluno/perfil  { nome_social, email }
+app.http('alunoPerfil', {
+  methods: ['POST'], authLevel: 'anonymous', route: 'aluno/perfil',
+  handler: async (request, context) => {
+    try {
+      const aluno = await alunoDaSessao(request);
+      if (!aluno) return resposta(401, { erro: 'Sessão expirada. Entre novamente.' });
+      const b = await request.json().catch(() => ({}));
+      const social = String(b.nome_social || '').trim().replace(/\s+/g, ' ');
+      const email = String(b.email || '').trim().toLowerCase();
+      if (social.length > 150) return resposta(400, { erro: 'Nome social com até 150 caracteres.' });
+      if (email && (!emailValido(email) || email.length > 254)) return resposta(400, { erro: 'E-mail inválido.' });
+      const pool = await getPool();
+      await pool.request().input('a', sql.Int, aluno.id)
+        .input('s', sql.NVarChar(150), social || null).input('e', sql.VarChar(254), email || null)
+        .query('UPDATE dbo.aluno SET nome_social = @s, email = @e WHERE id = @a');
+      return resposta(200, { ok: true });
+    } catch (err) { return erroInterno(context, err); }
+  },
+});
+
+// GET /api/aluno/foto — foto do próprio aluno; POST envia { imagem: "data:image/jpeg;base64,..." }; DELETE remove
+const FOTO_MAX = 150 * 1024;
+app.http('alunoFoto', {
+  methods: ['GET', 'POST', 'DELETE'], authLevel: 'anonymous', route: 'aluno/foto',
+  handler: async (request, context) => {
+    try {
+      const aluno = await alunoDaSessao(request);
+      if (!aluno) return resposta(401, { erro: 'Sessão expirada. Entre novamente.' });
+      const pool = await getPool();
+      if (request.method === 'GET') {
+        const r = await pool.request().input('a', sql.Int, aluno.id).query('SELECT foto, foto_tipo FROM dbo.aluno WHERE id = @a');
+        const x = r.recordset[0];
+        if (!x || !x.foto) return { status: 404, headers: { 'Cache-Control': 'no-store' } };
+        return { status: 200, body: x.foto, headers: { 'Content-Type': x.foto_tipo || 'image/jpeg', 'Cache-Control': 'private, no-store' } };
+      }
+      if (request.method === 'DELETE') {
+        await pool.request().input('a', sql.Int, aluno.id).query('UPDATE dbo.aluno SET foto = NULL, foto_tipo = NULL WHERE id = @a');
+        return resposta(200, { ok: true });
+      }
+      const b = await request.json().catch(() => ({}));
+      const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.imagem || ''));
+      if (!m) return resposta(400, { erro: 'Envie uma imagem JPEG, PNG ou WebP.' });
+      const buf = Buffer.from(m[2], 'base64');
+      if (buf.length > FOTO_MAX) return resposta(400, { erro: 'Imagem grande demais (máximo de 150 KB depois de reduzida).' });
+      await pool.request().input('a', sql.Int, aluno.id).input('f', sql.VarBinary(sql.MAX), buf).input('t', sql.VarChar(20), m[1])
+        .query('UPDATE dbo.aluno SET foto = @f, foto_tipo = @t WHERE id = @a');
+      return resposta(200, { ok: true });
     } catch (err) { return erroInterno(context, err); }
   },
 });

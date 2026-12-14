@@ -68,7 +68,8 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
   </section>
 
   <section id="painel" hidden>
-    <p style="margin-bottom:1.5rem"><a class="btn" href="/professor/formularios.html">Formulários e notas da avaliação continuada →</a></p>
+    <p style="margin-bottom:1.5rem" class="acoes"><a class="btn" href="/professor/formularios.html">Formulários e notas da avaliação continuada →</a> <a class="btn" href="#disciplinas-sec">Material das disciplinas →</a></p>
+    <p class="dica" style="margin:-1rem 0 1.5rem">Com este painel aberto, você navega por todo o material do site (disciplinas e capítulos) sem a trava dos alunos; o seu tempo não é registrado no engajamento.</p>
     <h2 style="margin-top:0">Mensagens <span class="tag" id="n-novas"></span></h2>
     <div class="filtros"><button data-filtro="abertas" class="on">Abertas</button><button data-filtro="novas">Novas</button><button data-filtro="todas">Todas</button></div>
     <div id="mensagens"></div>
@@ -76,7 +77,7 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
     <h2>Turmas</h2>
     <div class="card rolar">
       <table>
-        <thead><tr><th>Disciplina</th><th>Instituição</th><th>Semestre</th><th>Turma</th><th class="num">Alunos</th><th class="num">Ativos</th><th class="num">Pendentes</th><th class="num">Índice médio</th><th></th></tr></thead>
+        <thead><tr><th>Disciplina</th><th>Instituição</th><th>Semestre</th><th>Turma</th><th>Dia e turno</th><th class="num">Alunos</th><th class="num">Ativos</th><th class="num">Pendentes</th><th class="num">Índice médio</th><th></th></tr></thead>
         <tbody id="turmas"></tbody>
       </table>
     </div>
@@ -87,7 +88,8 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
         <div><label for="t-disc">Disciplina</label><select id="t-disc" name="disciplina_id" required></select></div>
         <div><label for="t-inst">Instituição</label><select id="t-inst" name="instituicao_id" required></select></div>
         <div><label for="t-sem">Semestre</label><input id="t-sem" name="semestre" placeholder="2027.1" required></div>
-        <div><label for="t-nome">Nome da turma</label><input id="t-nome" name="nome" placeholder="Turma A — noite" required></div>
+        <div><label for="t-nome">Nome da turma</label><input id="t-nome" name="nome" placeholder="8001" required></div>
+        <div><label for="t-hor">Dia e turno</label><input id="t-hor" name="horario" placeholder="Terça-feira · manhã"></div>
         <div><label for="t-ini">Início</label><input id="t-ini" name="inicio" type="date"></div>
         <div><label for="t-fim">Fim</label><input id="t-fim" name="fim" type="date"></div>
         <div><label for="t-bonus">Bônus máximo (pontos)</label><input id="t-bonus" name="bonus_maximo" type="number" min="0" max="10" step="0.1" placeholder="0"></div>
@@ -96,7 +98,25 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
       <p class="msg" role="status"></p>
     </form>
 
-    <h2>Disciplinas e conteúdos</h2>
+    <h2>Instituições parceiras</h2>
+    <div class="card rolar">
+      <table>
+        <thead><tr><th>Sigla</th><th>Nome</th><th class="num">Turmas</th><th class="num">Alunos</th><th></th></tr></thead>
+        <tbody id="instituicoes"></tbody>
+      </table>
+      <p class="dica">A instituição aparece na tela de entrada dos alunos. Só pode ser excluída sem turmas e sem alunos cadastrados.</p>
+    </div>
+    <form id="f-inst" class="card" style="margin-top:1rem">
+      <input type="hidden" name="id">
+      <div class="grade">
+        <div><label for="in-sigla">Sigla</label><input id="in-sigla" name="sigla" placeholder="Ibmec RJ" required></div>
+        <div style="grid-column:span 2"><label for="in-nome">Nome</label><input id="in-nome" name="nome" placeholder="Ibmec RJ" required></div>
+      </div>
+      <div class="linha"><button class="principal" type="submit" id="in-botao">Incluir instituição</button><button type="button" id="in-cancelar" hidden>Cancelar edição</button></div>
+      <p class="msg" role="status"></p>
+    </form>
+
+    <h2 id="disciplinas-sec">Disciplinas e conteúdos</h2>
     <div class="card rolar">
       <table>
         <thead><tr><th>Código</th><th>Disciplina</th><th>Página</th><th class="num">Conteúdos</th><th class="num">Minutos estimados</th></tr></thead>
@@ -124,10 +144,26 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
 
     <section id="detalhe" hidden>
       <h2 id="d-titulo"></h2>
+      <form id="f-editar" class="card" style="margin-bottom:1rem">
+        <h3 style="font-size:1rem;margin-bottom:.6rem">Editar turma</h3>
+        <div class="grade">
+          <div><label for="e-disc">Disciplina</label><select id="e-disc" name="disciplina_id" required></select></div>
+          <div><label for="e-inst">Instituição</label><select id="e-inst" name="instituicao_id" required></select></div>
+          <div><label for="e-sem">Semestre</label><input id="e-sem" name="semestre" required></div>
+          <div><label for="e-nome">Nome da turma</label><input id="e-nome" name="nome" required></div>
+          <div><label for="e-hor">Dia e turno</label><input id="e-hor" name="horario"></div>
+          <div><label for="e-ini">Início</label><input id="e-ini" name="inicio" type="date"></div>
+          <div><label for="e-fim">Fim</label><input id="e-fim" name="fim" type="date"></div>
+          <div><label for="e-bonus">Bônus máximo</label><input id="e-bonus" name="bonus_maximo" type="number" min="0" max="10" step="0.1"></div>
+          <div><label for="e-ativa">Situação</label><select id="e-ativa" name="ativa"><option value="1">Ativa</option><option value="0">Encerrada</option></select></div>
+        </div>
+        <div class="linha"><button class="principal" type="submit">Salvar alterações</button></div>
+        <p class="msg" role="status"></p>
+      </form>
       <div class="card">
-        <label for="d-linhas">Importar alunos — cole uma linha por aluno: matrícula; nome; e-mail</label>
-        <textarea id="d-linhas" placeholder="202701234;Maria da Silva;maria@exemplo.com&#10;202705678;João Souza;joao@exemplo.com"></textarea>
-        <p class="dica">Aceita ponto e vírgula, vírgula ou colunas copiadas da planilha. Aluno já cadastrado tem nome e e-mail atualizados. Cada aluno cria a própria senha em “Primeiro acesso”, conferindo o e-mail desta lista.</p>
+        <label for="d-linhas">Incluir alunos — cole uma linha por aluno: matrícula; nome</label>
+        <textarea id="d-linhas" placeholder="202701234;Maria da Silva&#10;202705678;João Souza"></textarea>
+        <p class="dica">Aceita ponto e vírgula, vírgula ou colunas copiadas da planilha. Uma terceira coluna com e-mail é opcional. Aluno já cadastrado tem o nome atualizado. Cada aluno cria a própria senha em “Primeiro acesso”, conferindo a matrícula e o nome (primeiro e último) desta lista.</p>
         <div class="linha"><button class="principal" id="d-importar">Importar</button><a class="btn" id="d-csv" href="#">Baixar planilha (CSV)</a></div>
         <p class="msg" id="d-msg" role="status"></p>
       </div>
@@ -138,7 +174,7 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
       </div>
       <div class="card rolar" style="margin-top:1rem">
         <table>
-          <thead><tr><th>Matrícula</th><th>Nome</th><th>E-mail</th><th>Situação</th><th class="num">Índice</th><th class="num">Min. 7 dias</th><th class="num">Min. total</th><th class="num">Conteúdos</th><th>Último acesso</th><th></th></tr></thead>
+          <thead><tr><th>Matrícula</th><th>Nome</th><th>E-mail (opcional)</th><th>Situação</th><th class="num">Índice</th><th class="num">Min. 7 dias</th><th class="num">Min. total</th><th class="num">Conteúdos</th><th>Último acesso</th><th></th></tr></thead>
           <tbody id="alunos"></tbody>
         </table>
       </div>
@@ -164,15 +200,18 @@ let turmaAtual = null;
 
 async function iniciar() {
   const me = await (await fetch('/api/prof/me', { cache: 'no-store' })).json().catch(() => ({}));
-  if (me.logado) $('#quem').innerHTML = `${esc(me.usuario)} · <a href="/.auth/logout?post_logout_redirect_uri=/">Sair</a>`;
+  if (me.logado) $('#quem').innerHTML = `${esc(me.usuario)} · <a href="/.auth/logout?post_logout_redirect_uri=/" onclick="document.cookie='prof=; path=/; max-age=0; Secure'">Sair</a>`;
   if (!me.professor) {
+    document.cookie = 'prof=; path=/; max-age=0; Secure';
     $('#estado').textContent = '';
     $('#entrar').hidden = false;
     if (me.logado) $('#sem-acesso').textContent = `A conta ${me.usuario} não tem acesso a este painel. Use “Sair” e entre com a conta do professor.`;
     return;
   }
+  // Marcador para a trava de navegação: com ele o professor abre todo o material das disciplinas.
+  document.cookie = 'prof=1; path=/; max-age=' + 8 * 3600 + '; Secure; SameSite=Lax';
   $('#painel').hidden = false;
-  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens(), carregarDisciplinas()]);
+  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens(), carregarDisciplinas(), carregarInstituicoes()]);
 }
 
 let filtroMsg = 'abertas';
@@ -202,7 +241,7 @@ async function carregarMensagens() {
     b.disabled = true; await postar(`/api/prof/mensagens/${b.dataset.id}/status`, { status: b.dataset.st }); carregarMensagens();
   });
   document.querySelectorAll('[data-liberar]').forEach(b => b.onclick = async () => {
-    if (!confirm(`Liberar nova senha para ${b.dataset.nome}? A senha atual deixa de valer e o aluno cria outra em “Primeiro acesso”, conferindo o e-mail da lista.`)) return;
+    if (!confirm(`Liberar nova senha para ${b.dataset.nome}? A senha atual deixa de valer e o aluno cria outra em “Primeiro acesso”, conferindo a matrícula e o nome da lista.`)) return;
     b.disabled = true;
     const r = await postar(`/api/prof/alunos/${b.dataset.aluno}/acao`, { acao: 'redefinir' });
     if (!r.ok) { alert('Não foi possível liberar.'); b.disabled = false; return; }
@@ -238,11 +277,12 @@ async function carregarTurmas() {
   $('#estado').textContent = `${turmas.length} turma(s) cadastrada(s).`;
   $('#turmas').innerHTML = turmas.map(t => `
     <tr data-id="${t.id}" class="${turmaAtual && turmaAtual.id === t.id ? 'sel' : ''}">
-      <td>${esc(t.disciplina)}</td><td>${esc(t.instituicao)}</td><td>${esc(t.semestre)}</td><td>${esc(t.nome)}${t.ativa ? '' : ' <span class="tag">encerrada</span>'}</td>
+      <td>${esc(t.disciplina)}</td><td>${esc(t.instituicao)}</td><td>${esc(t.semestre)}</td><td>${esc(t.nome)}${t.ativa ? '' : ' <span class="tag">encerrada</span>'}</td><td>${esc(t.horario || '—')}</td>
       <td class="num">${t.alunos}</td><td class="num">${t.ativos ?? 0}</td><td class="num">${t.pendentes ?? 0}</td>
       <td class="num">${t.indice_medio == null ? '—' : Number(t.indice_medio).toFixed(1)}</td>
-      <td><button data-ver="${t.id}">Ver alunos</button></td></tr>`).join('') ||
-    '<tr><td colspan="9" style="color:var(--muted)">Nenhuma turma ainda. Crie a primeira abaixo.</td></tr>';
+      <td><button data-ver="${t.id}">Abrir e editar</button></td></tr>`).join('') ||
+    '<tr><td colspan="10" style="color:var(--muted)">Nenhuma turma ainda. Crie a primeira abaixo.</td></tr>';
+  window.__turmas = turmas;
   document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => abrirTurma(turmas.find(t => t.id === Number(b.dataset.ver))));
 }
 
@@ -251,6 +291,12 @@ async function abrirTurma(t) {
   document.querySelectorAll('#turmas tr').forEach(tr => tr.classList.toggle('sel', Number(tr.dataset.id) === t.id));
   $('#detalhe').hidden = false;
   $('#d-titulo').textContent = `${t.disciplina} · ${t.instituicao} · ${t.semestre} · ${t.nome}`;
+  const fe = $('#f-editar'); $('.msg', fe).textContent = '';
+  $('#e-disc').innerHTML = $('#t-disc').innerHTML; $('#e-inst').innerHTML = $('#t-inst').innerHTML;
+  const dia = v => v ? String(v).slice(0, 10) : '';
+  fe.disciplina_id.value = t.disciplina_id; fe.instituicao_id.value = t.instituicao_id; fe.semestre.value = t.semestre;
+  fe.nome.value = t.nome; fe.horario.value = t.horario || ''; fe.inicio.value = dia(t.inicio); fe.fim.value = dia(t.fim);
+  fe.bonus_maximo.value = t.bonus_maximo ?? 0; fe.ativa.value = t.ativa ? '1' : '0';
   $('#d-csv').href = `/api/prof/turmas/${t.id}/csv`;
   $('#d-msg').textContent = '';
   await carregarAlunos();
@@ -290,22 +336,41 @@ async function carregarAlunos(comAlertas = true) {
   if (!r.ok) { $('#alunos').innerHTML = '<tr><td colspan="10">Não foi possível carregar.</td></tr>'; return; }
   const { alunos } = await r.json();
   $('#alunos').innerHTML = alunos.map(a => `
-    <tr><td>${esc(a.matricula)}</td><td>${esc(a.nome)}</td><td>${esc(a.email)}</td>
+    <tr><td>${esc(a.matricula)}</td><td>${esc(a.nome)}${a.nome_social ? `<br><span class="dica">Nome social: ${esc(a.nome_social)}</span>` : ''}</td><td>${esc(a.email || '—')}</td>
       <td><span class="tag ${esc(a.status)}">${esc(a.status)}</span>${a.bloqueado ? ' <span class="tag inativo">bloqueado</span>' : ''}${alertasPorAluno[a.id] ? ` <span class="tag pendente">${alertasPorAluno[a.id]} alerta(s)</span>` : ''}</td>
       <td class="num">${Number(a.indice).toFixed(1)}</td><td class="num">${a.minutos_7dias}</td><td class="num">${a.minutos_total}</td>
       <td class="num">${a.conteudos_acessados}</td><td>${data(a.ultimo_acesso)}</td>
       <td><div class="acoes">
         ${a.status === 'inativo' ? `<button data-acao="reativar" data-id="${a.id}">Reativar</button>` : `<button data-acao="inativar" data-id="${a.id}">Inativar</button>`}
         ${a.status === 'ativo' || a.bloqueado ? `<button data-acao="redefinir" data-id="${a.id}" data-nome="${esc(a.nome)}">Redefinir senha</button>` : ''}
+        <button data-editar='${esc(JSON.stringify({ id: a.id, nome: a.nome, matricula: a.matricula, email: a.email || '' }))}'>Editar</button>
+        <button data-remover="${a.id}" data-nome="${esc(a.nome)}">Remover da turma</button>
       </div></td></tr>`).join('') ||
     '<tr><td colspan="10" style="color:var(--muted)">Nenhum aluno nesta turma. Importe a lista acima.</td></tr>';
   document.querySelectorAll('[data-acao]').forEach(b => b.onclick = () => agir(b));
+  document.querySelectorAll('[data-editar]').forEach(b => b.onclick = async () => {
+    const a = JSON.parse(b.dataset.editar);
+    const nome = prompt('Nome do aluno:', a.nome); if (nome == null) return;
+    const matricula = prompt('Matrícula:', a.matricula); if (matricula == null) return;
+    const email = prompt('E-mail (opcional; deixe em branco para nenhum):', a.email); if (email == null) return;
+    const r = await postar(`/api/prof/alunos/${a.id}/editar`, { nome, matricula, email });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(j.erro || 'Não foi possível salvar.'); return; }
+    carregarAlunos(false);
+  });
+  document.querySelectorAll('[data-remover]').forEach(b => b.onclick = async () => {
+    if (!confirm(`Remover ${b.dataset.nome} desta turma? O cadastro do aluno e o histórico continuam guardados; ele só deixa de constar na turma.`)) return;
+    b.disabled = true;
+    const r = await postar(`/api/prof/turmas/${turmaAtual.id}/remover`, { aluno_id: Number(b.dataset.remover) });
+    if (!r.ok) { alert('Não foi possível remover.'); b.disabled = false; return; }
+    await Promise.all([carregarAlunos(), carregarTurmas()]);
+  });
 }
 
 async function agir(b) {
   const textos = {
     inativar: 'Inativar este aluno? Ele deixa de entrar no site, mas o histórico de engajamento fica guardado.',
-    redefinir: `Redefinir a senha de ${b.dataset.nome || 'este aluno'}? Ele volta ao “Primeiro acesso” e cria uma nova senha conferindo o e-mail da lista.`,
+    redefinir: `Redefinir a senha de ${b.dataset.nome || 'este aluno'}? Ele volta ao “Primeiro acesso” e cria uma nova senha conferindo a matrícula e o nome da lista.`,
   };
   if (textos[b.dataset.acao] && !confirm(textos[b.dataset.acao])) return;
   b.disabled = true;
@@ -322,7 +387,7 @@ $('#d-importar').onclick = async () => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível importar.'; return; }
     msg.className = j.erros.length ? 'msg erro' : 'msg ok';
-    msg.textContent = `${j.novos} aluno(s) novo(s), ${j.atualizados} atualizado(s), ${j.matriculados} matriculado(s) nesta turma.` +
+    msg.textContent = `${j.novos} aluno(s) novo(s), ${j.atualizados} já cadastrado(s), ${j.matriculados} incluído(s) nesta turma.` +
       (j.erros.length ? `\n${j.erros.join('\n')}` : '');
     if (!j.erros.length) $('#d-linhas').value = '';
     await Promise.all([carregarAlunos(), carregarTurmas()]);
@@ -373,6 +438,53 @@ $('#f-turma').addEventListener('submit', async e => {
   if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível criar a turma.'; return; }
   msg.className = 'msg ok'; msg.textContent = 'Turma criada.'; f.reset();
   await carregarTurmas();
+});
+
+async function carregarInstituicoes() {
+  const r = await chamar('/api/prof/instituicoes'); if (!r.ok) return;
+  const { instituicoes } = await r.json();
+  $('#instituicoes').innerHTML = instituicoes.map(i => `<tr><td>${esc(i.sigla)}</td><td>${esc(i.nome)}</td><td class="num">${i.turmas}</td><td class="num">${i.alunos}</td>
+    <td><div class="acoes"><button data-inst-ed='${esc(JSON.stringify(i))}'>Editar</button>
+    <button data-inst-ex="${i.id}" data-nome="${esc(i.nome)}" ${i.turmas || i.alunos ? 'title="Tem turmas ou alunos cadastrados"' : ''}>Excluir</button></div></td></tr>`).join('')
+    || '<tr><td colspan="5" style="color:var(--muted)">Nenhuma instituição cadastrada.</td></tr>';
+  document.querySelectorAll('[data-inst-ed]').forEach(b => b.onclick = () => {
+    const i = JSON.parse(b.dataset.instEd), f = $('#f-inst');
+    f.id.value = i.id; f.sigla.value = i.sigla; f.nome.value = i.nome;
+    $('#in-botao').textContent = 'Salvar instituição'; $('#in-cancelar').hidden = false; f.sigla.focus();
+  });
+  document.querySelectorAll('[data-inst-ex]').forEach(b => b.onclick = async () => {
+    if (!confirm(`Excluir a instituição ${b.dataset.nome}? Ela deixa de aparecer na entrada dos alunos.`)) return;
+    b.disabled = true;
+    const r = await postar(`/api/prof/instituicoes/${b.dataset.instEx}/excluir`, {});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(j.erro || 'Não foi possível excluir.'); b.disabled = false; return; }
+    await Promise.all([carregarInstituicoes(), carregarOpcoes()]);
+  });
+}
+function limparInst() { const f = $('#f-inst'); f.reset(); f.id.value = ''; $('#in-botao').textContent = 'Incluir instituição'; $('#in-cancelar').hidden = true; }
+$('#in-cancelar').onclick = limparInst;
+$('#f-inst').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('.msg', f);
+  msg.className = 'msg'; msg.textContent = '';
+  const r = await postar('/api/prof/instituicoes/salvar', Object.fromEntries(new FormData(f)));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+  msg.className = 'msg ok'; msg.textContent = f.id.value ? 'Instituição atualizada.' : 'Instituição incluída.'; limparInst();
+  await Promise.all([carregarInstituicoes(), carregarOpcoes()]);
+});
+
+$('#f-editar').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('.msg', f);
+  msg.className = 'msg'; msg.textContent = 'Salvando…';
+  const r = await postar(`/api/prof/turmas/${turmaAtual.id}/editar`, Object.fromEntries(new FormData(f)));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+  msg.className = 'msg ok'; msg.textContent = 'Turma atualizada.';
+  await carregarTurmas();
+  const t = (window.__turmas || []).find(x => x.id === turmaAtual.id);
+  if (t) { turmaAtual = t; $('#d-titulo').textContent = `${t.disciplina} · ${t.instituicao} · ${t.semestre} · ${t.nome}`; }
 });
 
 iniciar();

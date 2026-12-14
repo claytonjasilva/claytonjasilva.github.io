@@ -222,3 +222,10 @@ header.pc-app { display: flex; align-items: center; gap: var(--space-4); backgro
 header.pc-app .pc-brand { margin-right: auto; font-family: var(--font-sans); }
 header.pc-app .pc-theme { flex: none; width: 36px; height: 36px; min-width: 36px; padding: 0; margin: 0; border-radius: 999px; background: transparent; border: 1px solid var(--line); color: var(--ink-muted); }
 header.pc-app .pc-theme svg { width: 18px; height: 18px; }
+
+/* Tabelas do portfólio (página inicial) e notas de rodapé de seção */
+.pg-portfolio td:first-child { font-weight: 500; min-width: 12em; vertical-align: top; }
+.pg-portfolio td { vertical-align: top; color: var(--ink-muted); }
+.pg-portfolio td:first-child, .pg-portfolio td a { color: var(--ink); }
+.pg-nota { margin: var(--space-3) 0 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.pg-portfolio td:last-child a { white-space: nowrap; }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grid da Disciplina — Geometria Analítica e Álgebra Linear | Ibmec RJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0a0e17;
+  --surface:   #111827;
+  --border:    #1e2d40;
+  --accent:    #00c2ff;
+  --accent2:   #7c3aed;
+  --text:      #e2e8f0;
+  --muted:     #64748b;
+  --tag-bg:    #0f172a;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.65;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.container{max-width:980px;margin:0 auto;padding:0 2rem;}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 0;}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.nav-brand{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;list-style:none;flex-wrap:wrap;}
+.nav-links a{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);}
+.nav-links a:hover{color:var(--text);text-decoration:none;}
+
+.hero{padding:4rem 0 2.5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);}
+.hero-eyebrow{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
+.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--accent);}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin-bottom:.6rem;}
+h1 strong{font-weight:600;color:var(--accent);}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.2rem;}
+.meta-item{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);}
+.meta-item strong{color:var(--text);}
+
+.section{padding:2.5rem 0;border-top:1px solid var(--border);}
+.section-label{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+h2{font-size:1.4rem;font-weight:600;letter-spacing:-.01em;margin-bottom:1rem;}
+p{margin-bottom:1rem;color:#cbd5e1;}
+strong{color:var(--text);font-weight:600;}
+
+.obj-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;}
+.obj-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.3rem;}
+.obj-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;display:block;}
+.obj-item p{margin:0;font-size:.9rem;color:#cbd5e1;}
+
+.content-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.content-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.8rem 1.1rem;display:flex;gap:.8rem;align-items:flex-start;}
+.content-num{font-family:var(--font-mono);font-size:.72rem;color:var(--accent2);background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:4px;padding:.15rem .5rem;flex-shrink:0;min-width:24px;text-align:center;}
+.content-item p{margin:0;font-size:.85rem;color:#cbd5e1;}
+
+.ref-card{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:.8rem;}
+.ref-card .ref-tag{font-family:var(--font-mono);font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;display:block;}
+.ref-card p{margin:0;font-size:.88rem;}
+
+.ref-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.ref-item{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;font-size:.85rem;color:var(--muted);}
+.ref-item strong{color:var(--text);}
+
+.note{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:1.2rem;font-size:.82rem;color:var(--muted);}
+
+.chapter-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;}
+.chapter-nav a{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.3rem;font-size:.85rem;transition:.2s;}
+.chapter-nav a:hover{border-color:var(--accent);text-decoration:none;}
+.chapter-nav .dir{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.3rem;}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem;}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer p{font-size:.8rem;color:var(--muted);font-family:var(--font-mono);}
+
+@media(max-width:640px){.nav-links{display:none;}.hero{padding:2.5rem 0 2rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="nav-brand">gaal · grid</span>
+    <ul class="nav-links">
+      <li><a href="#ementa">Ementa</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#conteudo">Conteúdo</a></li>
+      <li><a href="#referencias">Referências</a></li>
+      <li><a href="../gaal.html">← disciplina</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Engenharia · Ibmec RJ</p>
+    <h1>Grid da disciplina<br><strong>Geometria Analítica e Álgebra Linear</strong></h1>
+    <div class="hero-meta">
+      <span class="meta-item"><strong>Código:</strong> IBM0472</span>
+      <span class="meta-item"><strong>Período:</strong> 2027.1</span>
+      <span class="meta-item"><strong>Turmas:</strong> Barra e Botafogo</span>
+      <span class="meta-item"><strong>Professor:</strong> Clayton Jones Alves da Silva, MSc</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- EMENTA -->
+  <section class="section" id="ementa">
+    <p class="section-label">I / ementa</p>
+    <h2>Ementa</h2>
+    <p>Ao término da disciplina, o aluno estará apto a solucionar problemas relacionados a fenômenos físicos, aplicando as propriedades e cálculos de vetores no plano e no espaço; identificar retas e planos no espaço, utilizando o cálculo vetorial como ferramenta de dedução, para aplicação na modelagem de problemas; obter as equações paramétricas e reduzidas das cônicas e das quádricas, utilizando mudanças de referenciais, para identificação de curvas no plano e de superfícies; resolver sistemas de equações lineares algébricas, utilizando o cálculo matricial, para realização de operações algébricas entre elementos de um espaço vetorial <em>n</em>-dimensional; e determinar autovalores e autovetores de um operador linear, utilizando a representação matricial adequada, para análise do comportamento de funções vetoriais.</p>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section class="section" id="objetivos">
+    <p class="section-label">II / objetivos</p>
+    <h2>Objetivos da disciplina</h2>
+    <ul class="obj-list">
+      <li class="obj-item">
+        <span class="obj-num">Objetivo 1</span>
+        <p>Solucionar problemas relacionados a fenômenos físicos, aplicando as propriedades e cálculos de vetores no plano e no espaço.</p>
+      </li>
+      <li class="obj-item">
+        <span class="obj-num">Objetivo 2</span>
+        <p>Identificar retas e planos no espaço, utilizando o cálculo vetorial como ferramenta de dedução, para aplicação na modelagem de problemas.</p>
+      </li>
+      <li class="obj-item">
+        <span class="obj-num">Objetivo 3</span>
+        <p>Obter as equações paramétricas e reduzidas das cônicas e das quádricas, utilizando mudanças de referenciais, para identificação de curvas no plano e de superfícies.</p>
+      </li>
+      <li class="obj-item">
+        <span class="obj-num">Objetivo 4</span>
+        <p>Resolver sistemas de equações lineares algébricas, utilizando o cálculo matricial, para realização de operações algébricas entre elementos de um espaço vetorial <em>n</em>-dimensional.</p>
+      </li>
+      <li class="obj-item">
+        <span class="obj-num">Objetivo 5</span>
+        <p>Determinar autovalores e autovetores de um operador linear, utilizando a representação matricial adequada, para análise do comportamento de funções vetoriais.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <section class="section" id="conteudo">
+    <p class="section-label">III / conteúdo programático</p>
+    <h2>Conteúdo</h2>
+    <ul class="content-list">
+      <li class="content-item"><span class="content-num">1</span><p>Vetores no plano e no espaço: conceito; representação segundo coordenadas; representação em termos dos versores dos eixos coordenados; operações e propriedades; condição de paralelismo e condição de colinearidade entre dois vetores.</p></li>
+      <li class="content-item"><span class="content-num">2</span><p>Produto escalar entre vetores: conceito; interpretação geométrica; determinação da expressão segundo coordenadas; ângulo entre dois vetores; condição de perpendicularismo; determinação do vetor projeção.</p></li>
+      <li class="content-item"><span class="content-num">3</span><p>Produto vetorial e produto misto: conceito, propriedades e interpretação geométrica; determinação da expressão segundo coordenadas; condição de coplanaridade entre vetores; cálculo de área e de volume de figuras geométricas.</p></li>
+      <li class="content-item"><span class="content-num">4</span><p>Reta no espaço e plano: conceito e formas (vetorial, simétrica, paramétricas e reduzidas); equações geral, vetorial e paramétricas de um plano; ângulos e distâncias entre retas e planos.</p></li>
+      <li class="content-item"><span class="content-num">5</span><p>Cônicas e quádricas: conceito; formas reduzidas e paramétricas de parábola, elipse e hipérbole; cônicas não centradas; formas reduzidas e paramétricas do paraboloide, hiperboloide, elipsoide, cilindro, cone e esfera; quádricas não centradas.</p></li>
+      <li class="content-item"><span class="content-num">6</span><p>Sistemas de equações lineares algébricas: forma matricial do sistema linear; tipos de soluções; operações elementares; forma escalonada de uma matriz; método de eliminação de Gauss; Teorema de Rouché-Capelli.</p></li>
+      <li class="content-item"><span class="content-num">7</span><p>Determinante e matriz inversa: conceitos; desenvolvimento de Laplace; matriz adjunta; matriz inversa; regra de Cramer; matrizes elementares; procedimento para a inversão de matrizes e cálculo do posto de uma matriz por determinante.</p></li>
+      <li class="content-item"><span class="content-num">8</span><p>Espaço vetorial real: conceito; operações entre vetores <em>n</em>-dimensionais; subespaço de um espaço vetorial; determinação do subespaço soma e do subespaço interseção de dois subespaços; teoremas e aplicações.</p></li>
+      <li class="content-item"><span class="content-num">9</span><p>Espaço vetorial gerado por um conjunto de vetores: conceito; combinação linear; determinação de um conjunto gerador de vetores de um subespaço vetorial; dependência e independência linear; propriedades e teoremas.</p></li>
+      <li class="content-item"><span class="content-num">10</span><p>Base de um espaço vetorial: conceito e teoremas; dimensão de um espaço vetorial; determinação de uma base para a soma e a interseção de dois subespaços; coordenadas de um vetor em relação a uma base e determinação da matriz mudança de base.</p></li>
+      <li class="content-item"><span class="content-num">11</span><p>Transformações lineares: conceito e propriedades; transformações do plano no plano; imagem e núcleo; teorema do núcleo e da imagem; aplicações lineares e matrizes; operador linear; aplicações à Física (óptica).</p></li>
+      <li class="content-item"><span class="content-num">12</span><p>Autovalores e autovetores de um operador linear: conceito; autovalores e autovetores de uma matriz; método do polinômio característico; autoespaço e multiplicidades algébrica e geométrica dos autovalores.</p></li>
+      <li class="content-item"><span class="content-num">13</span><p>Diagonalização de um operador linear: conceito; condição para a existência de uma base de autovetores; determinação do polinômio minimal; Teorema de Cayley-Hamilton; aplicação da diagonalização ao estudo de vibrações.</p></li>
+      <li class="content-item"><span class="content-num">14</span><p>Operadores lineares: conceito; tipos especiais; operadores autoadjuntos e ortogonais; diagonalização de operadores autoadjuntos; caracterização dos operadores ortogonais e determinação de uma base ortonormal de autovetores.</p></li>
+    </ul>
+  </section>
+
+  <!-- AVALIAÇÃO -->
+  <section class="section" id="metodologia">
+    <p class="section-label">IV / ensino e avaliação</p>
+    <h2>Procedimentos de ensino e de avaliação</h2>
+    <p>Aprendizagem significativa, com metodologias problematizadoras, práticas, investigativas e participativas: aulas expositivas dialogadas, estudos de caso, debates e seminários sobre temas definidos previamente. Na disciplina, combinam-se aulas expositivas dialogadas e aulas práticas.</p>
+    <p>A avaliação da aprendizagem é feita por provas, trabalhos e acompanhamento da participação do aluno nas atividades programadas, observando as normas institucionais. O sistema de avaliação da turma (AC, AP1 e AP2) está na seção Avaliações da <a href="../gaal.html#avaliacoes">página da disciplina</a>.</p>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section class="section" id="referencias">
+    <p class="section-label">V / referências</p>
+    <h2>Referências</h2>
+
+    <div class="note">Referências da ementa institucional, em formato ABNT. O acesso aos livros digitais requer conta na Biblioteca Virtual do Ibmec.</div>
+
+    <h3 style="font-size:1rem;margin-bottom:.8rem;color:var(--accent)">Referências básicas</h3>
+    <ul class="ref-list">
+      <li class="ref-item">BOLDRINI, José Luiz; COSTA, Sueli I. Rodrigues; FIGUEIREDO, Vera Lúcia; WETZLER, Henry G. <strong>Álgebra linear</strong>. São Paulo: Harbra, 1980.</li>
+      <li class="ref-item">POOLE, David. <strong>Álgebra linear</strong>. São Paulo: Pioneira Thomson Learning, 2012.</li>
+      <li class="ref-item">STEINBRUCH, Alfredo; WINTERLE, Paulo. <strong>Geometria analítica</strong>. São Paulo: Makron Books, 1994.</li>
+    </ul>
+
+    <h3 style="font-size:1rem;margin:1.5rem 0 .8rem;color:var(--accent)">Referências complementares</h3>
+    <ul class="ref-list">
+      <li class="ref-item">ANTON, Howard; RORRES, Chris. <strong>Álgebra linear com aplicações</strong>. Porto Alegre: Bookman, 2012.</li>
+      <li class="ref-item">KOLMAN, Bernard; HILL, David R. <strong>Introdução à álgebra linear com aplicações</strong>. Rio de Janeiro: LTC, 2013.</li>
+      <li class="ref-item">LEON, Steven J. <strong>Álgebra linear com aplicações</strong>. Rio de Janeiro: LTC, 2013.</li>
+      <li class="ref-item">LIMA, Elon Lages. <strong>Geometria analítica e álgebra linear</strong>. 2. ed. Rio de Janeiro: IMPA, 2013.</li>
+      <li class="ref-item">LIPSCHUTZ, Seymour; LIPSON, Marc. <strong>Álgebra linear</strong>. Porto Alegre: Bookman, 2011. (Coleção Schaum).</li>
+    </ul>
+  </section>
+
+  <!-- CHAPTER NAV -->
+  <div class="chapter-nav">
+    <a href="../gaal.html"><span class="dir">← voltar</span>Página da disciplina — Geometria Analítica e Álgebra Linear</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 · Prof. Clayton J A Silva · Ibmec RJ</p>
+    <p><a href="https://www.professorclaytonsilva.com.br">professorclaytonsilva.com.br</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
