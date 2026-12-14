@@ -479,6 +479,62 @@ COMMIT;`);
   return resposta(200, r.recordset[0]);
 });
 
+// POST /api/prof/disciplinas/{id}/editar  { codigo, nome, pagina } — edita a disciplina (inclusive o código)
+rota('profDisciplinaEditar', ['POST'], 'prof/disciplinas/{id}/editar', async (request) => {
+  const id = Number(request.params.id);
+  const b = await request.json().catch(() => ({}));
+  const codigo = String(b.codigo || '').trim().toUpperCase();
+  const nome = String(b.nome || '').trim();
+  const pagina = String(b.pagina || '').trim();
+  if (!/^[A-Z0-9_-]{2,30}$/.test(codigo)) return resposta(400, { erro: 'Código de 2 a 30 caracteres (letras, números, - ou _).' });
+  if (!nome || nome.length > 150) return resposta(400, { erro: 'Informe o nome da disciplina (até 150 caracteres).' });
+  if (pagina && !/^\/[^\s]{1,199}$/.test(pagina)) return resposta(400, { erro: 'A página deve começar com / (ex.: /gaal.html).' });
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, id).input('c', sql.VarChar(30), codigo).input('n', sql.NVarChar(150), nome)
+    .input('p', sql.VarChar(200), pagina || null).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+IF NOT EXISTS (SELECT 1 FROM dbo.disciplina WHERE id = @id) BEGIN ROLLBACK; SELECT 'nao' AS r; RETURN; END
+IF EXISTS (SELECT 1 FROM dbo.disciplina WITH (UPDLOCK, HOLDLOCK) WHERE codigo = @c AND id <> @id) BEGIN ROLLBACK; SELECT 'dup' AS r; RETURN; END
+UPDATE dbo.disciplina SET codigo = @c, nome = @n, pagina = @p WHERE id = @id;
+COMMIT; SELECT 'ok' AS r;`);
+  const x = r.recordset[0].r;
+  if (x === 'nao') return resposta(404, { erro: 'Disciplina não encontrada.' });
+  if (x === 'dup') return resposta(400, { erro: 'Já existe outra disciplina com esse código.' });
+  return resposta(200, { ok: true });
+});
+
+// GET /api/prof/disciplinas/{id}/conteudos — lista os conteúdos da disciplina
+rota('profConteudosListar', ['GET'], 'prof/disciplinas/{id}/lista', async (request) => {
+  const pool = await getPool();
+  const r = await pool.request().input('d', sql.Int, Number(request.params.id)).query(`
+SELECT id, caminho, titulo, tempo_estimado_min FROM dbo.conteudo WHERE disciplina_id = @d ORDER BY caminho`);
+  return resposta(200, { conteudos: r.recordset });
+});
+
+// POST /api/prof/conteudos/{id}/editar  { caminho, titulo, minutos } — edita um conteúdo cadastrado
+rota('profConteudoEditar', ['POST'], 'prof/conteudos/{id}/editar', async (request) => {
+  const id = Number(request.params.id);
+  const b = await request.json().catch(() => ({}));
+  const caminho = String(b.caminho || '').trim().replace(/^https?:\/\/[^/]+/i, '');
+  const titulo = String(b.titulo || '').trim();
+  const minutos = Number(b.minutos);
+  if (!/^\/[^\s?#]{1,299}$/.test(caminho)) return resposta(400, { erro: 'Caminho inválido (comece com /).' });
+  if (!titulo || titulo.length > 200) return resposta(400, { erro: 'Título vazio ou longo demais (até 200 caracteres).' });
+  if (!(minutos >= 5 && minutos <= 300)) return resposta(400, { erro: 'Tempo estimado entre 5 e 300 minutos.' });
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, id).input('c', sql.VarChar(300), caminho)
+    .input('t', sql.NVarChar(200), titulo).input('m', sql.SmallInt, minutos).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+IF NOT EXISTS (SELECT 1 FROM dbo.conteudo WHERE id = @id) BEGIN ROLLBACK; SELECT 'nao' AS r; RETURN; END
+IF EXISTS (SELECT 1 FROM dbo.conteudo WITH (UPDLOCK, HOLDLOCK) WHERE caminho = @c AND id <> @id) BEGIN ROLLBACK; SELECT 'dup' AS r; RETURN; END
+UPDATE dbo.conteudo SET caminho = @c, titulo = @t, tempo_estimado_min = @m WHERE id = @id;
+COMMIT; SELECT 'ok' AS r;`);
+  const x = r.recordset[0].r;
+  if (x === 'nao') return resposta(404, { erro: 'Conteúdo não encontrado.' });
+  if (x === 'dup') return resposta(400, { erro: 'Esse caminho já está cadastrado em outro conteúdo.' });
+  return resposta(200, { ok: true });
+});
+
 // POST /api/prof/disciplinas/{id}/conteudos  { linhas: "caminho;título;minutos" } — cria ou atualiza pelo caminho
 rota('profConteudos', ['POST'], 'prof/disciplinas/{id}/conteudos', async (request) => {
   const id = Number(request.params.id);

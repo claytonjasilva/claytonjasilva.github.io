@@ -119,20 +119,30 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
     <h2 id="disciplinas-sec">Disciplinas e conteúdos</h2>
     <div class="card rolar">
       <table>
-        <thead><tr><th>Código</th><th>Disciplina</th><th>Página</th><th class="num">Conteúdos</th><th class="num">Minutos estimados</th></tr></thead>
+        <thead><tr><th>Código</th><th>Disciplina</th><th>Página</th><th class="num">Conteúdos</th><th class="num">Minutos estimados</th><th></th></tr></thead>
         <tbody id="disciplinas"></tbody>
       </table>
     </div>
     <form id="f-disc" class="card" style="margin-top:1rem">
+      <h3 id="dc-titulo" style="font-size:1rem;margin-bottom:.6rem">Nova disciplina</h3>
+      <input type="hidden" id="dc-id">
       <div class="grade">
         <div><label for="dc-cod">Código</label><input id="dc-cod" name="codigo" placeholder="GAAL" required></div>
         <div style="grid-column:span 2"><label for="dc-nome">Nome</label><input id="dc-nome" name="nome" placeholder="Geometria Analítica e Álgebra Linear" required></div>
         <div><label for="dc-pag">Página</label><input id="dc-pag" name="pagina" placeholder="/gaal.html"></div>
       </div>
-      <p class="dica">Código já existente atualiza o nome e a página.</p>
-      <div class="linha"><button class="principal" type="submit">Salvar disciplina</button></div>
+      <p class="dica" id="dc-dica">Para alterar uma disciplina existente, use “Editar” na tabela acima.</p>
+      <div class="linha"><button class="principal" type="submit" id="dc-salvar">Salvar disciplina</button> <button type="button" id="dc-cancelar" hidden>Cancelar edição</button></div>
       <p class="msg" role="status"></p>
     </form>
+    <div class="card" id="ct-lista-card" style="margin-top:1rem" hidden>
+      <h3 id="ct-lista-titulo" style="font-size:1rem;margin-bottom:.6rem"></h3>
+      <div class="rolar"><table>
+        <thead><tr><th>Caminho</th><th>Título</th><th class="num">Minutos</th><th></th></tr></thead>
+        <tbody id="ct-lista"></tbody>
+      </table></div>
+      <p class="msg" id="ct-lista-msg" role="status"></p>
+    </div>
     <div class="card" style="margin-top:1rem">
       <label for="ct-disc">Conteúdos que contam para o engajamento</label>
       <select id="ct-disc"></select>
@@ -397,21 +407,64 @@ $('#d-importar').onclick = async () => {
 async function carregarDisciplinas() {
   const r = await chamar('/api/prof/disciplinas'); if (!r.ok) return;
   const { disciplinas } = await r.json();
+  listaDisc = disciplinas;
   $('#disciplinas').innerHTML = disciplinas.map(d => `<tr><td>${esc(d.codigo)}</td><td>${esc(d.nome)}</td>
-    <td>${d.pagina ? `<a href="${esc(d.pagina)}">${esc(d.pagina)}</a>` : '—'}</td><td class="num">${d.conteudos}</td><td class="num">${d.minutos}</td></tr>`).join('');
+    <td>${d.pagina ? `<a href="${esc(d.pagina)}">${esc(d.pagina)}</a>` : '—'}</td><td class="num">${d.conteudos}</td><td class="num">${d.minutos}</td>
+    <td style="white-space:nowrap"><button type="button" data-dedit="${d.id}">Editar</button> <button type="button" data-dcont="${d.id}">Conteúdos</button></td></tr>`).join('');
+  document.querySelectorAll('[data-dedit]').forEach(b => b.onclick = () => editarDisciplina(Number(b.dataset.dedit)));
+  document.querySelectorAll('[data-dcont]').forEach(b => b.onclick = () => abrirConteudos(Number(b.dataset.dcont)));
   const atual = $('#ct-disc').value;
   $('#ct-disc').innerHTML = disciplinas.map(d => `<option value="${d.id}">${esc(d.nome)} (${esc(d.codigo)})</option>`).join('');
   if (atual) $('#ct-disc').value = atual;
 }
 
+let listaDisc = [], discConteudos = null;
+function limparFormDisc() {
+  $('#f-disc').reset(); $('#dc-id').value = '';
+  $('#dc-titulo').textContent = 'Nova disciplina'; $('#dc-salvar').textContent = 'Salvar disciplina'; $('#dc-cancelar').hidden = true;
+}
+function editarDisciplina(id) {
+  const d = listaDisc.find(x => x.id === id); if (!d) return;
+  $('#dc-id').value = d.id; $('#dc-cod').value = d.codigo; $('#dc-nome').value = d.nome; $('#dc-pag').value = d.pagina || '';
+  $('#dc-titulo').textContent = `Editar disciplina: ${d.nome}`; $('#dc-salvar').textContent = 'Salvar alterações'; $('#dc-cancelar').hidden = false;
+  $('.msg', $('#f-disc')).textContent = '';
+  $('#f-disc').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#dc-nome').focus();
+}
+$('#dc-cancelar').onclick = () => { limparFormDisc(); $('.msg', $('#f-disc')).textContent = ''; };
+async function abrirConteudos(id) {
+  discConteudos = id;
+  const d = listaDisc.find(x => x.id === id);
+  $('#ct-lista-card').hidden = false; $('#ct-lista-titulo').textContent = `Conteúdos de ${d ? d.nome : ''}`; $('#ct-lista-msg').textContent = '';
+  $('#ct-disc').value = String(id);
+  const r = await chamar(`/api/prof/disciplinas/${id}/lista`);
+  if (!r.ok) { $('#ct-lista').innerHTML = '<tr><td colspan="4">Não foi possível carregar os conteúdos.</td></tr>'; return; }
+  const { conteudos } = await r.json();
+  $('#ct-lista').innerHTML = conteudos.map(c => `<tr data-cid="${c.id}">
+    <td><input data-c="caminho" value="${esc(c.caminho)}" style="min-width:14rem"></td>
+    <td><input data-c="titulo" value="${esc(c.titulo)}" style="min-width:16rem"></td>
+    <td class="num"><input data-c="minutos" type="number" min="5" max="300" value="${c.tempo_estimado_min}" style="width:5.5rem"></td>
+    <td><button type="button" data-csalvar="${c.id}">Salvar</button></td></tr>`).join('')
+    || '<tr><td colspan="4">Nenhum conteúdo cadastrado. Use o quadro abaixo para cadastrar.</td></tr>';
+  document.querySelectorAll('[data-csalvar]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), v = k => $(`[data-c="${k}"]`, tr).value, msg = $('#ct-lista-msg');
+    b.disabled = true; msg.className = 'msg'; msg.textContent = 'Salvando…';
+    const r2 = await postar(`/api/prof/conteudos/${b.dataset.csalvar}/editar`, { caminho: v('caminho'), titulo: v('titulo'), minutos: Number(v('minutos')) });
+    const j = await r2.json().catch(() => ({})); b.disabled = false;
+    if (!r2.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+    msg.className = 'msg ok'; msg.textContent = 'Conteúdo atualizado.'; carregarDisciplinas();
+  });
+  $('#ct-lista-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 $('#f-disc').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, msg = $('.msg', f);
+  const f = e.target, msg = $('.msg', f), id = $('#dc-id').value;
   msg.className = 'msg'; msg.textContent = '';
-  const r = await postar('/api/prof/disciplinas/salvar', Object.fromEntries(new FormData(f)));
+  const dados = { codigo: $('#dc-cod').value, nome: $('#dc-nome').value, pagina: $('#dc-pag').value };
+  const r = await postar(id ? `/api/prof/disciplinas/${id}/editar` : '/api/prof/disciplinas/salvar', dados);
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
-  msg.className = 'msg ok'; msg.textContent = j.nova ? 'Disciplina criada.' : 'Disciplina atualizada.'; f.reset();
+  msg.className = 'msg ok'; msg.textContent = id ? 'Disciplina atualizada.' : (j.nova ? 'Disciplina criada.' : 'Disciplina atualizada.'); limparFormDisc();
   await Promise.all([carregarDisciplinas(), carregarOpcoes()]);
 });
 
