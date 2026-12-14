@@ -76,7 +76,8 @@ async function alunoDaSessao(request) {
   const pool = await getPool();
   const r = await pool.request()
     .input('h', sql.Char(64), sha256(token))
-    .query(`SELECT a.id, a.nome, a.matricula, i.sigla AS instituicao
+    .query(`SELECT a.id, a.nome, a.matricula, i.sigla AS instituicao, a.nome_social, a.email,
+                   IIF(a.foto IS NULL, 0, 1) AS tem_foto
             FROM dbo.sessao s JOIN dbo.aluno a ON a.id = s.aluno_id
             JOIN dbo.instituicao i ON i.id = a.instituicao_id
             WHERE s.token_hash = @h AND s.expira_em > SYSUTCDATETIME() AND a.status = 'ativo'`);
