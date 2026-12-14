@@ -3,10 +3,11 @@
 //   origem 'visitante'  → formulário de contato (nome, e-mail, assunto, texto)
 //   origem 'aluno'      → mensagem do aluno ao professor, por disciplina (só o professor vê)
 //   origem 'professor'  → resposta; aluno_id = destinatário; assunto = 'resposta:<id da mensagem>'
-// Mensagens ficam só no painel do professor (sem e-mail, sem serviço externo).
+// Mensagens ficam no painel do professor; a chegada de cada uma gera aviso por e-mail (../aviso.js).
 const { app } = require('@azure/functions');
 const crypto = require('crypto');
 const { sql, getPool } = require('../db');
+const { avisarProfessor } = require('../aviso');
 
 const sha256 = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const lista = (v) => String(v || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
@@ -68,6 +69,7 @@ FROM dbo.mensagem WHERE origem = 'visitante' AND criado_em > DATEADD(HOUR, -1, S
         .input('n', sql.NVarChar(150), nome).input('e', sql.VarChar(254), email)
         .input('a', sql.NVarChar(200), assunto || null).input('t', sql.NVarChar(4000), texto)
         .query(`INSERT INTO dbo.mensagem (origem, nome, email, assunto, texto) VALUES ('visitante', @n, @e, @a, @t)`);
+      await avisarProfessor({ tipo: 'Nova mensagem pelo formulário de contato', de: `${nome} <${email}>`, assunto, texto }, context);
       return resposta(201, { ok: true });
     } catch (err) { return erro500(context, err); }
   },
@@ -97,10 +99,14 @@ SELECT
         const x = ok.recordset[0];
         if (!x.matriculado) return resposta(403, { erro: 'Você não está matriculado nesta disciplina.' });
         if (x.hoje >= 10) return resposta(429, { erro: 'Limite de 10 mensagens por dia atingido.' });
-        await pool.request()
+        const ins = await pool.request()
           .input('a', sql.Int, alunoId).input('d', sql.Int, disc)
           .input('s', sql.NVarChar(200), assunto || null).input('t', sql.NVarChar(4000), texto)
-          .query(`INSERT INTO dbo.mensagem (origem, aluno_id, disciplina_id, assunto, texto) VALUES ('aluno', @a, @d, @s, @t)`);
+          .query(`INSERT INTO dbo.mensagem (origem, aluno_id, disciplina_id, assunto, texto) VALUES ('aluno', @a, @d, @s, @t);
+SELECT a.nome, a.matricula, d.nome AS disciplina FROM dbo.aluno a, dbo.disciplina d WHERE a.id = @a AND d.id = @d;`);
+        const q = ins.recordset[0] || {};
+        await avisarProfessor({ tipo: `Nova mensagem de aluno — ${q.disciplina || 'disciplina'}`,
+          de: `${q.nome || 'aluno'} (matrícula ${q.matricula || '?'})`, assunto, texto }, context);
         return resposta(201, { ok: true });
       }
 

@@ -1,309 +1,54 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Calendário Acadêmico 2026.2 | Ibmec RJ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário acadêmico 2027.1 — Prof. Clayton J A Silva</title>
+<meta name="description" content="Calendário acadêmico 2027.1 do Ibmec RJ (versão preliminar): início das aulas, feriados, recessos e períodos de AP1, AP2 e AS.">
+<link rel="icon" href="/assets/identidade/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/identidade/identidade.css">
+<link rel="stylesheet" href="/assets/identidade/disciplina.css">
+<script src="/assets/identidade/tema.js"></script>
 <style>
-:root {
-  --bg:        #0a0e17;
-  --surface:   #111827;
-  --border:    #1e2d40;
-  --accent:    #00c2ff;
-  --accent2:   #7c3aed;
-  --text:      #e2e8f0;
-  --muted:     #64748b;
-  --tag-bg:    #0f172a;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-sans: 'IBM Plex Sans', sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.65;}
-a{color:var(--accent);text-decoration:none;}
-a:hover{text-decoration:underline;}
-.container{max-width:1080px;margin:0 auto;padding:0 2rem;}
-
-nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 0;}
-nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-.nav-brand{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);}
-.nav-links{display:flex;gap:1.2rem;list-style:none;flex-wrap:wrap;}
-.nav-links a{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);}
-.nav-links a:hover{color:var(--text);text-decoration:none;}
-
-.hero{padding:4rem 0 2.5rem;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
-.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--accent);}
-h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin-bottom:.6rem;}
-h1 strong{font-weight:600;color:var(--accent);}
-
-.section{padding:2.5rem 0;border-top:1px solid var(--border);}
-.section-label{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;}
-.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-h2{font-size:1.4rem;font-weight:600;letter-spacing:-.01em;margin-bottom:1rem;}
-h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 .8rem;}
-p{margin-bottom:1rem;color:#cbd5e1;}
-strong{color:var(--text);font-weight:600;}
-
-/* MONTH GRID */
-.months-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.3rem 0;}
-.month-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.4rem;}
-.month-name{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;}
-.event-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
-.event-item{font-size:.82rem;color:var(--muted);display:flex;gap:.6rem;}
-.event-date{font-family:var(--font-mono);font-weight:600;color:var(--text);min-width:60px;flex-shrink:0;}
-.event-item.highlight .event-date{color:var(--accent2);}
-.event-item.holiday .event-date{color:#ef4444;}
-
-/* KEY DATES TIMELINE */
-.timeline{display:flex;flex-direction:column;gap:0;margin:1.3rem 0;}
-.timeline-item{display:flex;gap:1.2rem;padding:.9rem 0;border-bottom:1px solid var(--border);}
-.timeline-item:last-child{border-bottom:none;}
-.timeline-date{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);min-width:120px;flex-shrink:0;font-weight:600;}
-.timeline-desc{font-size:.88rem;color:#cbd5e1;}
-.timeline-tag{font-family:var(--font-mono);font-size:.62rem;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);color:var(--accent2);border-radius:4px;padding:.1rem .5rem;margin-left:.5rem;}
-
-/* CLASS SCHEDULE TABLE */
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.2rem 0;}
-thead tr{background:var(--tag-bg);}
-thead th{padding:.6rem .9rem;text-align:left;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:400;border-bottom:1px solid var(--border);}
-tbody td{padding:.55rem .9rem;border-bottom:1px solid var(--border);color:var(--muted);}
-tbody tr:hover{background:rgba(255,255,255,.02);}
-tbody td:first-child{font-family:var(--font-mono);color:var(--accent);white-space:nowrap;}
-tr.ap td{color:var(--accent) !important;font-weight:600;}
-tr.as td{color:var(--accent2) !important;font-weight:600;}
-tr.feriado td{color:var(--muted) !important;font-style:italic;}
-
-.note{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0;font-size:.85rem;color:var(--muted);}
-.note strong{color:var(--accent);}
-
-.legend-row{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0;}
-.legend-item{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.78rem;color:var(--muted);}
-.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
-
-.chapter-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;}
-.chapter-nav a{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.3rem;font-size:.85rem;transition:.2s;}
-.chapter-nav a:hover{border-color:var(--accent);text-decoration:none;}
-.chapter-nav .dir{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.3rem;}
-
-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem;}
-footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-footer p{font-size:.8rem;color:var(--muted);font-family:var(--font-mono);}
-
-@media(max-width:640px){.nav-links{display:none;}.hero{padding:2.5rem 0 2rem;}}
+.pg-meses { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pg-eventos { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 8px; }
+.pg-eventos li { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.pg-eventos li .pc-mono { color: var(--ink); font-size: 13px; }
+.pg-eventos li.fer .pc-mono { color: var(--warning); }
+.pg-eventos li.av .pc-mono, .pg-eventos li.let .pc-mono { color: var(--danger); font-weight: 600; }
+.pg-eventos li.let .pc-mono { color: var(--link); }
 </style>
 </head>
-<body>
-
-<nav>
-  <div class="container">
-    <span class="nav-brand">claytonjasilva.github.io</span>
-    <ul class="nav-links">
-      <li><a href="#datas-chave">Datas-chave</a></li>
-      <li><a href="#meses">Meses</a></li>
-      <li><a href="https://claytonjasilva.github.io">← home</a></li>
-    </ul>
+<body class="pc-page pg-disc">
+<a class="pg-skip" href="#principal">Pular para o conteúdo</a>
+<header class="pc-header">
+  <div class="pc-header__in">
+    <a class="pc-brand" href="/"><svg class="pc-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12V3h9M36 3h9v9M45 36v9h-9M12 45H3v-9" stroke-width="2"/><path d="M21.5 17.2A7.6 7.6 0 1 0 21.5 30.8" stroke-linecap="round"/><path d="M36.2 18.6c-.9-1.5-2.5-2.4-4.4-2.4-2.5 0-4.3 1.5-4.3 3.6 0 4.9 9.1 3 9.1 8.3 0 2.2-2 3.8-4.7 3.8-2.1 0-3.9-1-4.8-2.6" stroke-linecap="round"/></svg>Prof. Clayton Silva</a>
+    <nav class="pc-nav" aria-label="Principal">
+      <a href="/#disciplinas">Disciplinas</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/#apoio">Apoio</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+    <a class="pc-btn pc-btn--sm" href="/aluno/">Área do aluno</a>
+    <button class="pc-theme" type="button" aria-label="Alternar tema"></button>
   </div>
-</nav>
-
-<section class="hero">
-  <div class="container">
-    <p class="hero-eyebrow">Ibmec RJ — Calendário institucional</p>
-    <h1>Calendário Acadêmico<br><strong>2026.2</strong></h1>
-    <p style="margin-top:1rem">Período letivo: <strong>03/08/2026</strong> (veteranos) a <strong>07/12/2026</strong>. Fonte: Calendário Acadêmico Ibmec RJ.</p>
+</header>
+<main class="pg-wrap" id="principal"><div class="pg-layout">
+<aside class="pg-side"><nav class="pc-toc" aria-label="Nesta página"><h4>Nesta página</h4><ol><li><a href="#datas-chave"><span>01</span><span>Datas-chave do semestre</span></a></li><li><a href="#meses"><span>02</span><span>Calendário por mês</span></a></li><li><a href="#turmas"><span>03</span><span>Disciplinas do professor em 2027.1</span></a></li></ol></nav></aside>
+<div class="pg-main">
+<span class="pg-crumb"><a href="/">Início</a> / Calendário acadêmico 2027.1</span>
+<dl class="pc-stamp"><div><dt>Documento</dt><dd>Calendário acadêmico</dd></div><div><dt>Instituição</dt><dd>Ibmec RJ</dd></div><div><dt>Período</dt><dd>2027.1 (versão preliminar)</dd></div><div><dt>Atualizado</dt><dd>14/12/2026</dd></div></dl>
+<div class="pg-intro"><h1 class="pg-h1">Calendário acadêmico 2027.1</h1><p class="pg-lead">Período letivo de 15/02/2027 (veteranos) e 22/02/2027 (calouros) a 02/07/2027. Fonte: Calendário Acadêmico 2027.1 do Ibmec RJ, versão preliminar; as datas podem ser ajustadas pela instituição.</p></div>
+<section class="pg-sec" id="datas-chave"><h2 class="pg-h2"><span class="pg-num">01</span>Datas-chave do semestre</h2><div class="pc-table-wrap"><table class="pc-table pg-agenda"><thead><tr><th scope="col">Data</th><th scope="col">Evento</th><th scope="col"></th></tr></thead><tbody><tr class=""><td class="pc-mono pg-data">01 a 05/02</td><td>Reuniões de início de semestre</td><td></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">08 a 10/02</td><td>Recesso de Carnaval</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Recesso</span></td></tr><tr class=""><td class="pc-mono pg-data">15/02</td><td>Início do período letivo 2027.1 para veteranos</td><td><span class="pc-tag pc-tag--scheduled">Início</span></td></tr><tr class=""><td class="pc-mono pg-data">22/02</td><td>Início do período letivo 2027.1 para calouros</td><td><span class="pc-tag pc-tag--scheduled">Início</span></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">25 e 26/03</td><td>Recesso da Semana Santa</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Recesso</span></td></tr><tr class="pg-av"><td class="pc-mono pg-data">08 a 14/04</td><td>Período de aplicação das Avaliações Parciais AP1</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP1</span></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">21/04</td><td>Feriado — Tiradentes</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Feriado</span></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">22 e 23/04</td><td>Recesso e feriado de São Jorge</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Feriado</span></td></tr><tr class=""><td class="pc-mono pg-data">29/04</td><td>Prazo final para lançamento e revisão de notas das AP1</td><td></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">01/05</td><td>Feriado — Dia do Trabalho</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Feriado</span></td></tr><tr class=""><td class="pc-mono pg-data">05/05</td><td>Aplicação do Teste de Progresso</td><td></td></tr><tr class="pg-feriado"><td class="pc-mono pg-data">27 e 28/05</td><td>Feriado e recesso de Corpus Christi</td><td><span class="pc-tag pc-tag--warning pc-tag--plain">Feriado</span></td></tr><tr class=""><td class="pc-mono pg-data">31/05</td><td>Prazo final para lançamento de notas da Avaliação Contínua (AC)</td><td></td></tr><tr class="pg-av"><td class="pc-mono pg-data">10 a 16/06</td><td>Período de aplicação das Avaliações Parciais AP2</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AP2</span></td></tr><tr class=""><td class="pc-mono pg-data">10 a 21/06</td><td>Apresentação de TCCs e monografias dos cursos de graduação</td><td></td></tr><tr class=""><td class="pc-mono pg-data">18/06</td><td>Prazo final para lançamento de notas das AP2</td><td></td></tr><tr class=""><td class="pc-mono pg-data">21/06</td><td>Prazo final para revisão de notas das AP2</td><td></td></tr><tr class="pg-av"><td class="pc-mono pg-data">22 a 29/06</td><td>Período de aplicação das Avaliações Substitutivas (AS)</td><td><span class="pc-tag pc-tag--danger pc-tag--plain">AS</span></td></tr><tr class=""><td class="pc-mono pg-data">25 e 26/06</td><td>Vestibular Ibmec 2027.2</td><td></td></tr><tr class=""><td class="pc-mono pg-data">30/06</td><td>Prazo final para lançamento de notas das AS</td><td></td></tr><tr class=""><td class="pc-mono pg-data">01/07</td><td>Prazo final para revisão de notas das AS · reuniões de encerramento · fechamento dos diários</td><td></td></tr><tr class=""><td class="pc-mono pg-data">02/07</td><td>Conclusão do período letivo 2027.1</td><td><span class="pc-tag pc-tag--scheduled">Fim</span></td></tr></tbody></table></div></section><section class="pg-sec" id="meses"><h2 class="pg-h2"><span class="pg-num">02</span>Calendário por mês</h2><div class="pg-cards pg-meses"><div class="pc-card pg-mes"><span class="pc-card__code">Janeiro</span><ul class="pg-eventos"><li class="fer"><span class="pc-mono">01</span><span>Confraternização Universal</span></li><li class=""><span class="pc-mono">06</span><span>Início da matrícula dirigida (veteranos)</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 1ª parcela da semestralidade</span></li><li class=""><span class="pc-mono">20</span><span>Início da renovação de matrícula on-line e dos pedidos de reabertura, readmissão, transferência interna, alteração de disciplinas, matrícula acima de 7 disciplinas, inclusão de disciplinas e trancamento sem cobrança</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Fevereiro</span><ul class="pg-eventos"><li class=""><span class="pc-mono">01 a 05</span><span>Reuniões de início de semestre</span></li><li class="fer"><span class="pc-mono">08 a 10</span><span>Recesso de Carnaval</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 2ª parcela</span></li><li class="let"><span class="pc-mono">15</span><span>Início do período letivo para veteranos</span></li><li class="let"><span class="pc-mono">22</span><span>Início do período letivo para calouros · fim do trancamento sem cobrança</span></li><li class=""><span class="pc-mono">23</span><span>Início do trancamento com cobrança</span></li><li class=""><span class="pc-mono">25</span><span>Início dos pedidos de lançamento de AAC</span></li><li class=""><span class="pc-mono">20 e 27</span><span>Sábados letivos</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Março</span><ul class="pg-eventos"><li class=""><span class="pc-mono">10</span><span>Vencimento da 3ª parcela</span></li><li class="fer"><span class="pc-mono">25 e 26</span><span>Recesso da Semana Santa</span></li><li class=""><span class="pc-mono">31</span><span>Fim da renovação de matrícula e dos pedidos de reabertura, readmissão, transferência interna, alteração de disciplinas, matrícula acima de 7 disciplinas e inclusão de disciplinas</span></li><li class=""><span class="pc-mono">06, 13 e 20</span><span>Sábados letivos</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Abril</span><ul class="pg-eventos"><li class="av"><span class="pc-mono">08 a 14</span><span>Período de aplicação da AP1</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 4ª parcela</span></li><li class="fer"><span class="pc-mono">21</span><span>Feriado — Tiradentes</span></li><li class="fer"><span class="pc-mono">22 e 23</span><span>Recesso e feriado de São Jorge</span></li><li class=""><span class="pc-mono">29</span><span>Prazo final para lançamento e revisão de notas das AP1</span></li><li class=""><span class="pc-mono">03, 10, 17 e 24</span><span>Sábados letivos</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Maio</span><ul class="pg-eventos"><li class="fer"><span class="pc-mono">01</span><span>Feriado — Dia do Trabalho</span></li><li class=""><span class="pc-mono">05</span><span>Aplicação do Teste de Progresso</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 5ª parcela</span></li><li class=""><span class="pc-mono">20</span><span>Fim do trancamento com cobrança</span></li><li class="fer"><span class="pc-mono">27 e 28</span><span>Feriado e recesso de Corpus Christi</span></li><li class=""><span class="pc-mono">31</span><span>Prazo final para lançamento de notas da AC</span></li><li class=""><span class="pc-mono">08, 15 e 22</span><span>Sábados letivos</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Junho</span><ul class="pg-eventos"><li class="av"><span class="pc-mono">10 a 16</span><span>Período de aplicação da AP2</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 6ª parcela</span></li><li class=""><span class="pc-mono">10 a 21</span><span>Apresentação de TCCs e monografias</span></li><li class=""><span class="pc-mono">18</span><span>Prazo final para lançamento de notas das AP2</span></li><li class=""><span class="pc-mono">21</span><span>Prazo final para revisão de notas das AP2</span></li><li class="av"><span class="pc-mono">22 a 29</span><span>Período de aplicação da AS</span></li><li class=""><span class="pc-mono">25 e 26</span><span>Vestibular Ibmec 2027.2</span></li><li class=""><span class="pc-mono">30</span><span>Prazo final para lançamento de notas das AS · fim dos pedidos de AAC</span></li><li class=""><span class="pc-mono">05, 12 e 19</span><span>Sábados letivos</span></li></ul></div><div class="pc-card pg-mes"><span class="pc-card__code">Julho</span><ul class="pg-eventos"><li class=""><span class="pc-mono">01</span><span>Revisão de notas das AS · reuniões de encerramento · notas do Teste de Progresso · fechamento dos diários</span></li><li class="let"><span class="pc-mono">02</span><span>Conclusão do período letivo 2027.1</span></li><li class=""><span class="pc-mono">10</span><span>Vencimento da 1ª parcela de 2027.2</span></li></ul></div></div></section><section class="pg-sec" id="turmas"><h2 class="pg-h2"><span class="pg-num">03</span>Disciplinas do professor em 2027.1</h2><p class="pg-txt">A agenda de cada disciplina, com as datas das aulas e das avaliações, está na seção 01 da página da disciplina.</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th scope="col">Disciplina</th><th scope="col">Turma</th><th scope="col">Dia e turno</th></tr></thead><tbody><tr><td><a href="/progLinear.html">Programação Linear Aplicada</a></td><td>8001</td><td>Terça-feira · manhã</td></tr><tr><td><a href="/gaal.html">Geometria Analítica e Álgebra Linear</a></td><td>Barra</td><td>Terça-feira · tarde</td></tr><tr><td><a href="/arq.html">Arquitetura de Computadores</a></td><td>Manhã</td><td>Quarta-feira · manhã</td></tr><tr><td><a href="/arq.html">Arquitetura de Computadores</a></td><td>Tarde</td><td>Quarta-feira · tarde</td></tr><tr><td><a href="/projeto_produto.html">Projeto de Produto</a></td><td>8001</td><td>Quinta-feira · tarde</td></tr><tr><td><a href="/gaal.html">Geometria Analítica e Álgebra Linear</a></td><td>Botafogo</td><td>Sexta-feira · manhã</td></tr><tr><td><a href="/sisdig.html">Sistemas Digitais</a></td><td>8001</td><td>Sexta-feira · tarde</td></tr></tbody></table></div></section>
+</div></div></main>
+<footer class="pc-footer">
+  <div class="pc-footer__in">
+    <div><b style="color: var(--ink); font-weight: 500">Prof. Clayton J A Silva</b><br>Engenheiro eletrônico e mestre em telecomunicações. Materiais de aula, notas e avaliação continuada.</div>
+    <div><h4>Credenciais</h4><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li></ul></div>
   </div>
-</section>
-
-<div class="container">
-
-  <!-- DATAS-CHAVE -->
-  <section class="section" id="datas-chave">
-    <p class="section-label">datas-chave do semestre</p>
-    <h2>Linha do tempo</h2>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <span class="timeline-date">03/08</span>
-        <span class="timeline-desc">Início do período letivo 2026.2 para veteranos</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">10/08</span>
-        <span class="timeline-desc">Início do período letivo 2026.2 para calouros</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">07/09</span>
-        <span class="timeline-desc">Feriado — Independência do Brasil</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">24/09 a 30/09</span>
-        <span class="timeline-desc">Período de aplicação das Avaliações Parciais <strong>AP1</strong><span class="timeline-tag">AP1</span></span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">12/10</span>
-        <span class="timeline-desc">Feriado — Nossa Senhora Aparecida</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">13/10</span>
-        <span class="timeline-desc">Prazo final para lançamento e revisão de notas das AP1</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">02/11</span>
-        <span class="timeline-desc">Feriado — Dia de Finados</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">12/11 a 18/11</span>
-        <span class="timeline-desc">Período de aplicação das Avaliações Parciais <strong>AP2</strong><span class="timeline-tag">AP2</span></span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">15/11</span>
-        <span class="timeline-desc">Feriado — Proclamação da República</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">20/11</span>
-        <span class="timeline-desc">Feriado e Recesso Nacional — Consciência Negra</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">23/11</span>
-        <span class="timeline-desc">Prazo final para lançamento e revisão de notas das AP2</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">25/11 a 03/12</span>
-        <span class="timeline-desc">Período de aplicação das Avaliações Substitutivas <strong>AS</strong><span class="timeline-tag">AS</span></span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">03/12</span>
-        <span class="timeline-desc">Prazo final para lançamento de notas das AS · Reuniões de encerramento</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">07/12</span>
-        <span class="timeline-desc">Conclusão do período letivo 2026.2 às 10h</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- MESES -->
-  <section class="section" id="meses">
-    <p class="section-label">calendário por mês</p>
-    <h2>Eventos institucionais</h2>
-
-    <div class="months-grid">
-
-      <div class="month-card">
-        <p class="month-name">Agosto</p>
-        <ul class="event-list">
-          <li class="event-item highlight"><span class="event-date">03</span> Início período letivo veteranos</li>
-          <li class="event-item"><span class="event-date">09</span> Fim trancamento sem cobrança (veterano)</li>
-          <li class="event-item highlight"><span class="event-date">10</span> Início período letivo calouros</li>
-          <li class="event-item"><span class="event-date">12</span> Início solicitação AAC</li>
-          <li class="event-item"><span class="event-date">17</span> Início trancamento com cobrança (calouro)</li>
-        </ul>
-      </div>
-
-      <div class="month-card">
-        <p class="month-name">Setembro</p>
-        <ul class="event-list">
-          <li class="event-item holiday"><span class="event-date">07</span> Feriado — Independência do Brasil</li>
-          <li class="event-item"><span class="event-date">10</span> Aplicação Teste de Progresso</li>
-          <li class="event-item"><span class="event-date">11</span> Fim de diversos prazos de matrícula 2026.2</li>
-          <li class="event-item highlight"><span class="event-date">24-30</span> Período de aplicação AP1</li>
-        </ul>
-      </div>
-
-      <div class="month-card">
-        <p class="month-name">Outubro</p>
-        <ul class="event-list">
-          <li class="event-item"><span class="event-date">05-09</span> Mostra de Iniciação Científica e Pesquisa</li>
-          <li class="event-item holiday"><span class="event-date">12</span> Feriado — Nossa Senhora Aparecida</li>
-          <li class="event-item"><span class="event-date">13</span> Prazo final notas AP1</li>
-          <li class="event-item"><span class="event-date">15</span> Dia do Professor</li>
-        </ul>
-      </div>
-
-      <div class="month-card">
-        <p class="month-name">Novembro</p>
-        <ul class="event-list">
-          <li class="event-item holiday"><span class="event-date">02</span> Feriado — Dia de Finados</li>
-          <li class="event-item highlight"><span class="event-date">12-18</span> Período de aplicação AP2</li>
-          <li class="event-item holiday"><span class="event-date">15</span> Feriado — Proclamação da República</li>
-          <li class="event-item holiday"><span class="event-date">20</span> Feriado — Consciência Negra</li>
-          <li class="event-item"><span class="event-date">23</span> Prazo final notas AP2</li>
-          <li class="event-item"><span class="event-date">23-28</span> Apresentação de TCCs e Monografias</li>
-          <li class="event-item highlight"><span class="event-date">25/11-03/12</span> Período de aplicação AS</li>
-        </ul>
-      </div>
-
-      <div class="month-card">
-        <p class="month-name">Dezembro</p>
-        <ul class="event-list">
-          <li class="event-item"><span class="event-date">03</span> Prazo final notas AS · Reuniões de encerramento</li>
-          <li class="event-item"><span class="event-date">04</span> Prazo final revisão de notas e fechamento de diários</li>
-          <li class="event-item"><span class="event-date">05</span> Sábado letivo</li>
-          <li class="event-item highlight"><span class="event-date">07</span> Conclusão do período letivo 2026.2</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- AGENDA SISDIG -->
-  <section class="section" id="agenda-sisdig">
-    <p class="section-label">aplicação — sistemas digitais (sextas, 7h30–11h40)</p>
-    <h2>Datas de aula da disciplina</h2>
-    <p>A disciplina de Sistemas Digitais é ministrada às <strong>sextas-feiras, das 7h30 às 11h40</strong>. Considerando os feriados do calendário institucional, a disciplina contará com <strong>16 encontros</strong> no semestre 2026.2.</p>
-
-    <div class="legend-row">
-      <span class="legend-item"><span class="legend-dot" style="background:#00c2ff"></span>AP1 / AP2</span>
-      <span class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span>AS</span>
-      <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>Feriado (sem aula)</span>
-    </div>
-
-    <table>
-      <thead><tr><th>Data</th><th>Observação</th></tr></thead>
-      <tbody>
-        <tr><td>07/08/2026</td><td>Aula 1</td></tr>
-        <tr><td>14/08/2026</td><td>Aula 2</td></tr>
-        <tr><td>21/08/2026</td><td>Aula 3</td></tr>
-        <tr><td>28/08/2026</td><td>Aula 4</td></tr>
-        <tr><td>04/09/2026</td><td>Aula 5</td></tr>
-        <tr><td>11/09/2026</td><td>Aula 6</td></tr>
-        <tr><td>18/09/2026</td><td>Aula 7 — Revisão para AP1</td></tr>
-        <tr class="ap"><td>25/09/2026</td><td>▶ Aplicação da AP1 (dentro do período 24–30/09)</td></tr>
-        <tr><td>02/10/2026</td><td>Aula 8 — Mostra dos resultados da AP1</td></tr>
-        <tr><td>09/10/2026</td><td>Aula 9</td></tr>
-        <tr><td>16/10/2026</td><td>Aula 10</td></tr>
-        <tr><td>23/10/2026</td><td>Aula 11</td></tr>
-        <tr><td>30/10/2026</td><td>Aula 12</td></tr>
-        <tr><td>06/11/2026</td><td>Aula 13 — Revisão para AP2</td></tr>
-        <tr class="ap"><td>13/11/2026</td><td>▶ Aplicação da AP2 (dentro do período 12–18/11)</td></tr>
-        <tr class="feriado"><td>20/11/2026</td><td>Feriado — Consciência Negra (sem aula)</td></tr>
-        <tr><td>27/11/2026</td><td>Aula 14</td></tr>
-        <tr class="as"><td>04/12/2026</td><td>▶ Aplicação da AS (dentro do período 25/11–03/12)</td></tr>
-      </tbody>
-    </table>
-
-    <div class="note">
-      <strong>Observação:</strong> as datas exatas de AP1, AP2 e AS dentro dos respectivos períodos institucionais podem ser ajustadas pela coordenação do curso. Consulte sempre a <a href="https://claytonjasilva.github.io/avaliacoes.html">página de avaliações</a> para confirmação.
-    </div>
-  </section>
-
-  <!-- CHAPTER NAV -->
-  <div class="chapter-nav">
-    <a href="index.html"><span class="dir">← voltar</span>Home — Prof. Clayton J A Silva</a>
-    <span class="dir">ver também →</span>Agenda detalhada de Sistemas Digitais
-  </div>
-
-</div>
-
-<footer>
-  <div class="container">
-    <p>© 2026 · Ibmec RJ</p>
-    <p><a href="https://claytonjasilva.github.io">claytonjasilva.github.io</a></p>
-  </div>
+  <div class="pc-footer__base"><span>© 2026 · professorclaytonsilva.com.br</span><span>Atualizado em 14/12/2026</span></div>
 </footer>
-
 </body>
 </html>

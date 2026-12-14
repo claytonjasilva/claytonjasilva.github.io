@@ -65,8 +65,8 @@ rota('profOpcoes', ['GET'], 'prof/opcoes', async () => {
 rota('profTurmas', ['GET'], 'prof/turmas', async () => {
   const pool = await getPool();
   const r = await pool.request().query(`
-SELECT t.id, t.semestre, t.nome, t.inicio, t.fim, t.ativa, t.bonus_maximo,
-       d.nome AS disciplina, i.sigla AS instituicao,
+SELECT t.id, t.semestre, t.nome, t.horario, t.inicio, t.fim, t.ativa, t.bonus_maximo,
+       t.disciplina_id, t.instituicao_id, d.nome AS disciplina, i.sigla AS instituicao,
        COUNT(mt.aluno_id) AS alunos,
        SUM(IIF(a.status = 'ativo', 1, 0)) AS ativos,
        SUM(IIF(a.status = 'pendente', 1, 0)) AS pendentes,
@@ -77,29 +77,135 @@ JOIN dbo.instituicao i ON i.id = t.instituicao_id
 LEFT JOIN dbo.matricula_turma mt ON mt.turma_id = t.id
 LEFT JOIN dbo.aluno a ON a.id = mt.aluno_id
 LEFT JOIN dbo.vw_indice_engajamento v ON v.turma_id = t.id AND v.aluno_id = mt.aluno_id
-GROUP BY t.id, t.semestre, t.nome, t.inicio, t.fim, t.ativa, t.bonus_maximo, d.nome, i.sigla
+GROUP BY t.id, t.semestre, t.nome, t.horario, t.inicio, t.fim, t.ativa, t.bonus_maximo, t.disciplina_id, t.instituicao_id, d.nome, i.sigla
 ORDER BY t.ativa DESC, t.semestre DESC, d.nome, t.nome`);
   return resposta(200, { turmas: r.recordset });
 });
 
-// POST /api/prof/turmas — cria turma
-rota('profNovaTurma', ['POST'], 'prof/turmas/nova', async (request) => {
-  const b = await request.json().catch(() => ({}));
+// Validação comum (criar e editar turma)
+function dadosTurma(b) {
   const semestre = String(b.semestre || '').trim();
   const nome = String(b.nome || '').trim();
-  if (!/^\d{4}\.[12]$/.test(semestre)) return resposta(400, { erro: 'Semestre no formato 2027.1.' });
-  if (!nome || nome.length > 80) return resposta(400, { erro: 'Informe o nome da turma (até 80 caracteres).' });
+  const horario = String(b.horario || '').trim();
+  if (!/^\d{4}\.[12]$/.test(semestre)) return { erro: 'Semestre no formato 2027.1.' };
+  if (!nome || nome.length > 80) return { erro: 'Informe o nome da turma (até 80 caracteres).' };
+  if (horario.length > 80) return { erro: 'Dia e turno com até 80 caracteres.' };
   const bonus = b.bonus_maximo === '' || b.bonus_maximo == null ? 0 : Number(b.bonus_maximo);
-  if (!(bonus >= 0 && bonus <= 10)) return resposta(400, { erro: 'Bônus máximo entre 0 e 10 pontos.' });
+  if (!(bonus >= 0 && bonus <= 10)) return { erro: 'Bônus máximo entre 0 e 10 pontos.' };
+  if (!Number(b.disciplina_id) || !Number(b.instituicao_id)) return { erro: 'Escolha a disciplina e a instituição.' };
+  return { semestre, nome, horario: horario || null, bonus, disciplina_id: Number(b.disciplina_id), instituicao_id: Number(b.instituicao_id),
+    inicio: b.inicio || null, fim: b.fim || null, ativa: b.ativa === false || b.ativa === 0 || b.ativa === '0' ? 0 : 1 };
+}
+const entradasTurma = (req, x) => req
+  .input('d', sql.Int, x.disciplina_id).input('i', sql.Int, x.instituicao_id)
+  .input('s', sql.Char(6), x.semestre).input('n', sql.NVarChar(80), x.nome).input('h', sql.NVarChar(80), x.horario)
+  .input('ini', sql.Date, x.inicio).input('fim', sql.Date, x.fim).input('b', sql.Decimal(4, 2), x.bonus).input('at', sql.Bit, x.ativa);
+
+// POST /api/prof/turmas/nova — cria turma
+rota('profNovaTurma', ['POST'], 'prof/turmas/nova', async (request) => {
+  const x = dadosTurma(await request.json().catch(() => ({})));
+  if (x.erro) return resposta(400, x);
   const pool = await getPool();
-  const r = await pool.request()
-    .input('d', sql.Int, Number(b.disciplina_id)).input('i', sql.Int, Number(b.instituicao_id))
-    .input('s', sql.Char(6), semestre).input('n', sql.NVarChar(80), nome)
-    .input('ini', sql.Date, b.inicio || null).input('fim', sql.Date, b.fim || null)
-    .input('b', sql.Decimal(4, 2), bonus)
-    .query(`INSERT INTO dbo.turma (disciplina_id, instituicao_id, semestre, nome, inicio, fim, bonus_maximo)
-            OUTPUT INSERTED.id VALUES (@d, @i, @s, @n, @ini, @fim, @b)`);
+  const r = await entradasTurma(pool.request(), x)
+    .query(`INSERT INTO dbo.turma (disciplina_id, instituicao_id, semestre, nome, horario, inicio, fim, bonus_maximo)
+            OUTPUT INSERTED.id VALUES (@d, @i, @s, @n, @h, @ini, @fim, @b)`);
   return resposta(201, { id: r.recordset[0].id });
+});
+
+// POST /api/prof/turmas/{id}/editar — altera a turma. A instituição só muda se a turma não tiver alunos
+// (o aluno pertence a uma instituição; trocar a da turma deixaria a matrícula incoerente).
+rota('profEditarTurma', ['POST'], 'prof/turmas/{id}/editar', async (request) => {
+  const id = Number(request.params.id);
+  const x = dadosTurma(await request.json().catch(() => ({})));
+  if (x.erro) return resposta(400, x);
+  const pool = await getPool();
+  const r = await entradasTurma(pool.request().input('t', sql.Int, id), x).query(`
+DECLARE @inst INT, @qtd INT;
+SELECT @inst = instituicao_id FROM dbo.turma WHERE id = @t;
+IF @inst IS NULL BEGIN SELECT 'nao_existe' AS r; RETURN; END
+SELECT @qtd = COUNT(*) FROM dbo.matricula_turma WHERE turma_id = @t;
+IF @inst <> @i AND @qtd > 0 BEGIN SELECT 'instituicao' AS r; RETURN; END
+UPDATE dbo.turma SET disciplina_id = @d, instituicao_id = @i, semestre = @s, nome = @n, horario = @h,
+       inicio = @ini, fim = @fim, bonus_maximo = @b, ativa = @at WHERE id = @t;
+SELECT 'ok' AS r;`);
+  const st = r.recordset[0].r;
+  if (st === 'nao_existe') return resposta(404, { erro: 'Turma não encontrada.' });
+  if (st === 'instituicao') return resposta(409, { erro: 'A turma já tem alunos: a instituição não pode ser trocada. Crie outra turma na nova instituição.' });
+  return resposta(200, { ok: true });
+});
+
+// POST /api/prof/turmas/{id}/remover  { aluno_id } — tira o aluno da turma (o cadastro do aluno continua)
+rota('profRemoverDaTurma', ['POST'], 'prof/turmas/{id}/remover', async (request) => {
+  const b = await request.json().catch(() => ({}));
+  const pool = await getPool();
+  await pool.request().input('t', sql.Int, Number(request.params.id)).input('a', sql.Int, Number(b.aluno_id))
+    .query('DELETE FROM dbo.matricula_turma WHERE turma_id = @t AND aluno_id = @a');
+  return resposta(200, { ok: true });
+});
+
+// POST /api/prof/alunos/{id}/editar  { nome, matricula, email } — corrige o cadastro do aluno
+rota('profEditarAluno', ['POST'], 'prof/alunos/{id}/editar', async (request) => {
+  const b = await request.json().catch(() => ({}));
+  const nome = String(b.nome || '').trim(), matricula = String(b.matricula || '').trim();
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!nome || nome.length > 150) return resposta(400, { erro: 'Nome vazio ou longo demais.' });
+  if (!matricula || matricula.length > 30) return resposta(400, { erro: 'Matrícula vazia ou longa demais.' });
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return resposta(400, { erro: 'E-mail inválido (pode ficar em branco).' });
+  const pool = await getPool();
+  const r = await pool.request().input('a', sql.Int, Number(request.params.id)).input('n', sql.NVarChar(150), nome)
+    .input('m', sql.VarChar(30), matricula).input('e', sql.VarChar(254), email || null).query(`
+IF EXISTS (SELECT 1 FROM dbo.aluno x JOIN dbo.aluno y ON y.instituicao_id = x.instituicao_id
+           WHERE x.id = @a AND y.matricula = @m AND y.id <> @a) BEGIN SELECT 'duplicada' AS r; RETURN; END
+UPDATE dbo.aluno SET nome = @n, matricula = @m, email = @e WHERE id = @a;
+SELECT IIF(@@ROWCOUNT = 1, 'ok', 'nao_existe') AS r;`);
+  const st = r.recordset[0].r;
+  if (st === 'duplicada') return resposta(409, { erro: 'Já existe outro aluno com essa matrícula na instituição.' });
+  if (st === 'nao_existe') return resposta(404, { erro: 'Aluno não encontrado.' });
+  return resposta(200, { ok: true });
+});
+
+// ---------- Instituições parceiras ----------
+// GET /api/prof/instituicoes — com contagens; a exclusão só é possível sem turmas e sem alunos
+rota('profInstituicoes', ['GET'], 'prof/instituicoes', async () => {
+  const pool = await getPool();
+  const r = await pool.request().query(`
+SELECT i.id, i.sigla, i.nome,
+       (SELECT COUNT(*) FROM dbo.turma t WHERE t.instituicao_id = i.id) AS turmas,
+       (SELECT COUNT(*) FROM dbo.aluno a WHERE a.instituicao_id = i.id) AS alunos
+FROM dbo.instituicao i ORDER BY i.nome`);
+  return resposta(200, { instituicoes: r.recordset });
+});
+
+// POST /api/prof/instituicoes/salvar  { id?, sigla, nome }
+rota('profInstituicaoSalvar', ['POST'], 'prof/instituicoes/salvar', async (request) => {
+  const b = await request.json().catch(() => ({}));
+  const sigla = String(b.sigla || '').trim();
+  const nome = String(b.nome || '').trim();
+  if (!/^[A-Za-z0-9À-ÿ .\-]{2,20}$/.test(sigla)) return resposta(400, { erro: 'Sigla de 2 a 20 caracteres (letras, números, espaço, ponto ou hífen).' });
+  if (!nome || nome.length > 150) return resposta(400, { erro: 'Informe o nome da instituição (até 150 caracteres).' });
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, Number(b.id) || null).input('s', sql.VarChar(20), sigla)
+    .input('n', sql.NVarChar(150), nome).query(`
+IF EXISTS (SELECT 1 FROM dbo.instituicao WHERE sigla = @s AND (@id IS NULL OR id <> @id)) BEGIN SELECT 'duplicada' AS r; RETURN; END
+IF @id IS NULL INSERT INTO dbo.instituicao (sigla, nome) VALUES (@s, @n);
+ELSE UPDATE dbo.instituicao SET sigla = @s, nome = @n WHERE id = @id;
+SELECT 'ok' AS r;`);
+  if (r.recordset[0].r === 'duplicada') return resposta(409, { erro: 'Já existe uma instituição com essa sigla.' });
+  return resposta(200, { ok: true });
+});
+
+// POST /api/prof/instituicoes/{id}/excluir — só sem turmas e sem alunos
+rota('profInstituicaoExcluir', ['POST'], 'prof/instituicoes/{id}/excluir', async (request) => {
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, Number(request.params.id)).query(`
+IF EXISTS (SELECT 1 FROM dbo.turma WHERE instituicao_id = @id) OR EXISTS (SELECT 1 FROM dbo.aluno WHERE instituicao_id = @id)
+  BEGIN SELECT 'em_uso' AS r; RETURN; END
+DELETE FROM dbo.instituicao WHERE id = @id;
+SELECT IIF(@@ROWCOUNT = 1, 'ok', 'nao_existe') AS r;`);
+  const st = r.recordset[0].r;
+  if (st === 'em_uso') return resposta(409, { erro: 'A instituição tem turmas ou alunos cadastrados. Exclua ou mova as turmas e os alunos antes.' });
+  if (st === 'nao_existe') return resposta(404, { erro: 'Instituição não encontrada.' });
+  return resposta(200, { ok: true });
 });
 
 // GET /api/prof/turmas/{id}/alunos — alunos da turma com engajamento
@@ -108,7 +214,7 @@ rota('profAlunos', ['GET'], 'prof/turmas/{id}/alunos', async (request) => {
   const pool = await getPool();
   const r = await pool.request().input('t', sql.Int, id).query(`
 DECLARE @dia DATE = CAST(DATEADD(HOUR, -3, SYSUTCDATETIME()) AS DATE);
-SELECT a.id, a.matricula, a.nome, a.email, a.status,
+SELECT a.id, a.matricula, a.nome, a.nome_social, a.email, a.status,
        IIF(a.bloqueado_ate > SYSUTCDATETIME(), 1, 0) AS bloqueado,
        ISNULL(v.indice, 0) AS indice,
        ISNULL(x.minutos_total, 0) AS minutos_total, ISNULL(x.minutos_7dias, 0) AS minutos_7dias,
@@ -152,7 +258,7 @@ WHERE mt.turma_id = @t ORDER BY a.nome`);
   };
 });
 
-// POST /api/prof/turmas/{id}/importar — linhas "matrícula;nome;e-mail" (também aceita vírgula ou tabulação)
+// POST /api/prof/turmas/{id}/importar — linhas "matrícula;nome" e, opcionalmente, ";e-mail" (aceita vírgula ou tabulação)
 rota('profImportar', ['POST'], 'prof/turmas/{id}/importar', async (request) => {
   const id = Number(request.params.id);
   const b = await request.json().catch(() => ({}));
@@ -173,10 +279,10 @@ rota('profImportar', ['POST'], 'prof/turmas/{id}/importar', async (request) => {
     if (n === 0 && /matr/i.test(matricula)) continue;           // cabeçalho
     if (!matricula || matricula.length > 30) { resultado.erros.push(`Linha ${n + 1}: matrícula vazia ou longa demais.`); continue; }
     if (!nome || nome.length > 150) { resultado.erros.push(`Linha ${n + 1}: nome vazio ou longo demais.`); continue; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { resultado.erros.push(`Linha ${n + 1}: e-mail inválido (${email || 'vazio'}).`); continue; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { resultado.erros.push(`Linha ${n + 1}: e-mail inválido (${email}). O e-mail é opcional.`); continue; }
     const r = await pool.request()
       .input('i', sql.Int, inst).input('m', sql.VarChar(30), matricula)
-      .input('n', sql.NVarChar(150), nome).input('e', sql.VarChar(254), email.toLowerCase())
+      .input('n', sql.NVarChar(150), nome).input('e', sql.VarChar(254), email ? email.toLowerCase() : null)
       .input('t', sql.Int, id)
       .query(`
 SET XACT_ABORT ON; BEGIN TRAN;
@@ -186,7 +292,7 @@ IF @a IS NULL BEGIN
   INSERT INTO dbo.aluno (instituicao_id, matricula, nome, email) VALUES (@i, @m, @n, @e);
   SET @a = SCOPE_IDENTITY(); SET @novo = 1;
 END ELSE
-  UPDATE dbo.aluno SET nome = @n, email = @e WHERE id = @a;
+  UPDATE dbo.aluno SET nome = @n, email = ISNULL(@e, email) WHERE id = @a;
 IF NOT EXISTS (SELECT 1 FROM dbo.matricula_turma WHERE aluno_id = @a AND turma_id = @t) BEGIN
   INSERT INTO dbo.matricula_turma (aluno_id, turma_id) VALUES (@a, @t); SET @mat = 1;
 END
@@ -207,7 +313,7 @@ rota('profAcaoAluno', ['POST'], 'prof/alunos/{id}/acao', async (request) => {
     inativar: `UPDATE dbo.aluno SET status = 'inativo' WHERE id = @a; DELETE FROM dbo.sessao WHERE aluno_id = @a;`,
     reativar: `UPDATE dbo.aluno SET status = IIF(senha_hash IS NULL, 'pendente', 'ativo'),
                  tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @a;`,
-    // Redefinir = o aluno volta ao "Primeiro acesso" e cria nova senha conferindo o e-mail da lista.
+    // Redefinir = o aluno volta ao "Primeiro acesso" e cria nova senha conferindo matrícula e nome da lista.
     redefinir: `UPDATE dbo.aluno SET status = 'pendente', senha_hash = NULL, senha_definida_em = NULL,
                   tentativas_falhas = 0, bloqueado_ate = NULL WHERE id = @a;
                 DELETE FROM dbo.sessao WHERE aluno_id = @a;`,
@@ -371,6 +477,62 @@ IF @id IS NULL BEGIN INSERT INTO dbo.disciplina (codigo, nome, pagina) VALUES (@
 ELSE BEGIN UPDATE dbo.disciplina SET nome = @n, pagina = @p WHERE id = @id; SELECT @id AS id, 0 AS nova; END
 COMMIT;`);
   return resposta(200, r.recordset[0]);
+});
+
+// POST /api/prof/disciplinas/{id}/editar  { codigo, nome, pagina } — edita a disciplina (inclusive o código)
+rota('profDisciplinaEditar', ['POST'], 'prof/disciplinas/{id}/editar', async (request) => {
+  const id = Number(request.params.id);
+  const b = await request.json().catch(() => ({}));
+  const codigo = String(b.codigo || '').trim().toUpperCase();
+  const nome = String(b.nome || '').trim();
+  const pagina = String(b.pagina || '').trim();
+  if (!/^[A-Z0-9_-]{2,30}$/.test(codigo)) return resposta(400, { erro: 'Código de 2 a 30 caracteres (letras, números, - ou _).' });
+  if (!nome || nome.length > 150) return resposta(400, { erro: 'Informe o nome da disciplina (até 150 caracteres).' });
+  if (pagina && !/^\/[^\s]{1,199}$/.test(pagina)) return resposta(400, { erro: 'A página deve começar com / (ex.: /gaal.html).' });
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, id).input('c', sql.VarChar(30), codigo).input('n', sql.NVarChar(150), nome)
+    .input('p', sql.VarChar(200), pagina || null).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+IF NOT EXISTS (SELECT 1 FROM dbo.disciplina WHERE id = @id) BEGIN ROLLBACK; SELECT 'nao' AS r; RETURN; END
+IF EXISTS (SELECT 1 FROM dbo.disciplina WITH (UPDLOCK, HOLDLOCK) WHERE codigo = @c AND id <> @id) BEGIN ROLLBACK; SELECT 'dup' AS r; RETURN; END
+UPDATE dbo.disciplina SET codigo = @c, nome = @n, pagina = @p WHERE id = @id;
+COMMIT; SELECT 'ok' AS r;`);
+  const x = r.recordset[0].r;
+  if (x === 'nao') return resposta(404, { erro: 'Disciplina não encontrada.' });
+  if (x === 'dup') return resposta(400, { erro: 'Já existe outra disciplina com esse código.' });
+  return resposta(200, { ok: true });
+});
+
+// GET /api/prof/disciplinas/{id}/conteudos — lista os conteúdos da disciplina
+rota('profConteudosListar', ['GET'], 'prof/disciplinas/{id}/lista', async (request) => {
+  const pool = await getPool();
+  const r = await pool.request().input('d', sql.Int, Number(request.params.id)).query(`
+SELECT id, caminho, titulo, tempo_estimado_min FROM dbo.conteudo WHERE disciplina_id = @d ORDER BY caminho`);
+  return resposta(200, { conteudos: r.recordset });
+});
+
+// POST /api/prof/conteudos/{id}/editar  { caminho, titulo, minutos } — edita um conteúdo cadastrado
+rota('profConteudoEditar', ['POST'], 'prof/conteudos/{id}/editar', async (request) => {
+  const id = Number(request.params.id);
+  const b = await request.json().catch(() => ({}));
+  const caminho = String(b.caminho || '').trim().replace(/^https?:\/\/[^/]+/i, '');
+  const titulo = String(b.titulo || '').trim();
+  const minutos = Number(b.minutos);
+  if (!/^\/[^\s?#]{1,299}$/.test(caminho)) return resposta(400, { erro: 'Caminho inválido (comece com /).' });
+  if (!titulo || titulo.length > 200) return resposta(400, { erro: 'Título vazio ou longo demais (até 200 caracteres).' });
+  if (!(minutos >= 5 && minutos <= 300)) return resposta(400, { erro: 'Tempo estimado entre 5 e 300 minutos.' });
+  const pool = await getPool();
+  const r = await pool.request().input('id', sql.Int, id).input('c', sql.VarChar(300), caminho)
+    .input('t', sql.NVarChar(200), titulo).input('m', sql.SmallInt, minutos).query(`
+SET XACT_ABORT ON; BEGIN TRAN;
+IF NOT EXISTS (SELECT 1 FROM dbo.conteudo WHERE id = @id) BEGIN ROLLBACK; SELECT 'nao' AS r; RETURN; END
+IF EXISTS (SELECT 1 FROM dbo.conteudo WITH (UPDLOCK, HOLDLOCK) WHERE caminho = @c AND id <> @id) BEGIN ROLLBACK; SELECT 'dup' AS r; RETURN; END
+UPDATE dbo.conteudo SET caminho = @c, titulo = @t, tempo_estimado_min = @m WHERE id = @id;
+COMMIT; SELECT 'ok' AS r;`);
+  const x = r.recordset[0].r;
+  if (x === 'nao') return resposta(404, { erro: 'Conteúdo não encontrado.' });
+  if (x === 'dup') return resposta(400, { erro: 'Esse caminho já está cadastrado em outro conteúdo.' });
+  return resposta(200, { ok: true });
 });
 
 // POST /api/prof/disciplinas/{id}/conteudos  { linhas: "caminho;título;minutos" } — cria ou atualiza pelo caminho
