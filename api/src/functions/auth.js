@@ -2,6 +2,7 @@
 const { app } = require('@azure/functions');
 const crypto = require('crypto');
 const { sql, getPool } = require('../db');
+const { avisarProfessor } = require('../aviso');
 
 const SESSAO_HORAS = 8;
 const MAX_FALHAS = 5;
@@ -194,11 +195,16 @@ WHERE origem = 'aluno' AND assunto = @s AND criado_em > DATEADD(HOUR, -1, SYSUTC
       const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
       const confere = aluno && aluno.status === 'ativo' && nomeConfere(b.nome, aluno.nome);
       if (!confere) return ok;
-      await pool.request().input('a', sql.Int, aluno.id).input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
-IF NOT EXISTS (SELECT 1 FROM dbo.mensagem WHERE origem = 'aluno' AND aluno_id = @a AND assunto = @s
-               AND status IN ('nova', 'lida') AND criado_em > DATEADD(DAY, -1, SYSUTCDATETIME()))
-  INSERT INTO dbo.mensagem (origem, aluno_id, assunto, texto)
-  VALUES ('aluno', @a, @s, N'Pedido feito na página de login; instituição, matrícula e nome conferem com a lista da turma.');`);
+      const r = await pool.request().input('a', sql.Int, aluno.id).input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
+INSERT INTO dbo.mensagem (origem, aluno_id, assunto, texto)
+SELECT 'aluno', @a, @s, N'Pedido feito na página de login; instituição, matrícula e nome conferem com a lista da turma.'
+WHERE NOT EXISTS (SELECT 1 FROM dbo.mensagem WHERE origem = 'aluno' AND aluno_id = @a AND assunto = @s
+                  AND status IN ('nova', 'lida') AND criado_em > DATEADD(DAY, -1, SYSUTCDATETIME()));
+SELECT @@ROWCOUNT AS novo;`);
+      if (r.recordset[0] && r.recordset[0].novo) {
+        await avisarProfessor({ tipo: 'Pedido de redefinição de senha', de: `${aluno.nome} (matrícula ${aluno.matricula})`,
+          assunto: '', texto: 'O aluno pediu nova senha na página de login. Libere em "Redefinir senha" no painel.' }, context);
+      }
       return ok;
     } catch (err) { return erroInterno(context, err); }
   },
