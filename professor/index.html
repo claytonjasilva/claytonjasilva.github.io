@@ -62,8 +62,8 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
   <p class="sub" id="estado">Carregando…</p>
 
   <section id="entrar" class="card" hidden>
-    <p style="margin-bottom:1rem">Acesso restrito ao professor, com a conta Microsoft já usada no Azure.</p>
-    <a class="btn principal" style="display:inline-block;background:var(--accent);color:var(--on-brand);font-weight:600" href="/.auth/login/aad?post_login_redirect_uri=/professor/">Entrar com conta Microsoft</a>
+    <p style="margin-bottom:1rem">Acesso restrito ao professor. Na tela da Microsoft, escolha a conta <b>clayton.j.a.silva@live.com</b> (se aparecer outra conta conectada, use “Usar outra conta”).</p>
+    <a class="btn principal" style="display:inline-block;background:var(--accent);color:var(--on-brand);font-weight:600" href="/.auth/logout?post_logout_redirect_uri=%2F.auth%2Flogin%2Faad%3Fpost_login_redirect_uri%3D%2Fprofessor%2F">Entrar com clayton.j.a.silva@live.com</a>
     <p class="msg erro" id="sem-acesso"></p>
   </section>
 
@@ -205,7 +205,7 @@ async function iniciar() {
     document.cookie = 'prof=; path=/; max-age=0; Secure';
     $('#estado').textContent = '';
     $('#entrar').hidden = false;
-    if (me.logado) $('#sem-acesso').textContent = `A conta ${me.usuario} não tem acesso a este painel. Use “Sair” e entre com a conta do professor.`;
+    if (me.logado) $('#sem-acesso').textContent = `Você entrou com ${me.usuario}, que não tem acesso a este painel. Clique no botão acima: a sessão é encerrada e a Microsoft pede para escolher a conta clayton.j.a.silva@live.com.`;
     return;
   }
   // Marcador para a trava de navegação: com ele o professor abre todo o material das disciplinas.
