@@ -1,0 +1,65 @@
+/* Moldura v2 das páginas internas (identidade visual v1.1, 16/12/2026). Inserida na publicação, sem alterar os arquivos.
+   Tudo é escopado em #mv2-topo e #mv2-rodape para não herdar o estilo antigo da página nem alterá-lo. */
+#mv2-topo, #mv2-rodape { all: initial; display: block; font-family: var(--font-sans, "IBM Plex Sans", system-ui, sans-serif); color: var(--ink); -webkit-font-smoothing: antialiased; position: relative; z-index: 5; }
+#mv2-topo *, #mv2-rodape * { box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: normal; text-transform: none; text-align: left; float: none; position: static; box-shadow: none; text-shadow: none; min-height: 0; width: auto; max-width: none; }
+#mv2-topo .mv2-in, #mv2-rodape .mv2-in { max-width: var(--container, 1120px); margin: 0 auto; padding: 0 var(--space-6, 24px); }
+#mv2-topo a, #mv2-rodape a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#mv2-topo a:focus-visible, #mv2-rodape a:focus-visible, #mv2-topo summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+/* A moldura v1 remapeia --accent para as cores antigas da página; aqui volta o acento da identidade (revisão). */
+[data-theme="dark"] #mv2-topo { --accent: #f2a33a; }
+[data-theme="light"] #mv2-topo { --accent: #a84b06; }
+/* Cabeçalho */
+#mv2-topo .mv2-barra { display: block; background: var(--surface); border-bottom: 1px solid var(--line); }
+#mv2-topo .mv2-barra .mv2-in { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap; }
+#mv2-topo .mv2-marca { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; line-height: 24px; white-space: nowrap; }
+#mv2-topo .mv2-mono { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 3px; font: 600 11px/1 var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .04em; }
+#mv2-topo .mv2-nav { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+#mv2-topo .mv2-nav a { color: var(--ink-muted); text-decoration: none; font-size: 15px; line-height: 22px; padding: 6px 10px; border-radius: var(--radius-md, 6px); }
+#mv2-topo .mv2-nav a:hover { color: var(--ink); background: var(--sunken); }
+#mv2-topo .mv2-nav a.mv2-aluno { color: var(--ink); border: 1px solid var(--line-strong); margin-left: 8px; }
+/* Identificação: trilha, carimbo e sumário */
+#mv2-topo .mv2-id { display: block; border-bottom: 1px solid var(--line); background: var(--page); }
+#mv2-topo .mv2-id .mv2-in { display: grid; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+#mv2-topo .mv2-trilha { font-size: 14px; line-height: 20px; color: var(--ink-subtle); }
+#mv2-topo .mv2-trilha a { color: var(--ink-muted); }
+#mv2-topo .mv2-carimbo { display: grid; grid-template-columns: repeat(4, auto); width: fit-content; max-width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm, 3px); background: var(--surface); }
+#mv2-topo .mv2-carimbo > div { padding: 6px 12px; border-left: 1px solid var(--line-strong); }
+#mv2-topo .mv2-carimbo > div:first-child { border-left: 0; }
+#mv2-topo .mv2-carimbo dt { display: block; font: 500 10px/14px var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-subtle); }
+#mv2-topo .mv2-carimbo dd { display: block; font: 500 13px/20px var(--font-mono, "IBM Plex Mono", monospace); color: var(--ink); white-space: nowrap; }
+#mv2-topo .mv2-carimbo dd.mv2-rev { color: var(--accent); }
+#mv2-topo .mv2-sumario { display: block; border: 1px solid var(--line); border-radius: var(--radius-md, 6px); background: var(--surface); }
+#mv2-topo .mv2-sumario summary { display: list-item; cursor: pointer; padding: 8px 12px; font: 500 12px/18px var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+#mv2-topo .mv2-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 4px 12px 12px; }
+#mv2-topo .mv2-grupo b { display: block; font: 500 11px/16px var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 6px; }
+#mv2-topo .mv2-grupo ol { display: block; list-style: none; border-left: 1px solid var(--line); }
+#mv2-topo .mv2-grupo li { display: block; }
+#mv2-topo .mv2-grupo a { display: block; padding: 4px 10px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 20px; }
+#mv2-topo .mv2-grupo a:hover { color: var(--ink); }
+#mv2-topo .mv2-grupo a[aria-current] { border-left-color: var(--brand); color: var(--ink); background: var(--brand-soft); font-weight: 500; }
+/* Navegação entre capítulos e rodapé */
+#mv2-rodape { margin-top: 48px; }
+#mv2-rodape .mv2-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 32px; }
+#mv2-rodape .mv2-pager a { display: grid; gap: 2px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg, 10px); background: var(--surface); text-decoration: none; color: var(--ink); }
+#mv2-rodape .mv2-pager a:hover { border-color: var(--line-strong); }
+#mv2-rodape .mv2-pager a.mv2-prox { grid-column: 2; text-align: right; }
+#mv2-rodape .mv2-pager small { display: block; font: 500 12px/16px var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-subtle); }
+#mv2-rodape .mv2-pager b { display: block; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--link); }
+#mv2-rodape .mv2-pe { display: block; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); }
+#mv2-rodape .mv2-pe .mv2-in { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; font: 400 13px/20px var(--font-mono, "IBM Plex Mono", monospace); }
+#mv2-rodape .mv2-pe b { color: var(--ink); font-weight: 500; font-family: var(--font-sans, "IBM Plex Sans", sans-serif); }
+#mv2-rodape .mv2-pe a { color: var(--ink-muted); }
+/* A barra antiga da página continua, mas sem ficar presa ao topo (o cabeçalho do site vem antes dela) */
+[data-mv2-barra] { position: relative !important; top: auto !important; }
+@media (max-width: 720px) {
+  #mv2-topo .mv2-in, #mv2-rodape .mv2-in { padding: 0 16px; }
+  #mv2-topo .mv2-nav { margin-left: 0; width: 100%; }
+  #mv2-topo .mv2-carimbo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+  #mv2-topo .mv2-carimbo dd { white-space: normal; overflow-wrap: anywhere; }
+  #mv2-topo .mv2-nav a.mv2-aluno { margin-left: auto; }
+  #mv2-topo .mv2-carimbo > div:nth-child(3) { border-left: 0; }
+  #mv2-topo .mv2-carimbo > div:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
+  #mv2-rodape .mv2-pager { grid-template-columns: 1fr; }
+  #mv2-rodape .mv2-pager a.mv2-prox { grid-column: 1; }
+}
+@media print { #mv2-topo .mv2-barra, #mv2-topo .mv2-sumario, #mv2-rodape .mv2-pager { display: none; } }
