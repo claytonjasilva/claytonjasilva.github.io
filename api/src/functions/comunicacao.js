@@ -116,7 +116,7 @@ SELECT m.id, m.assunto, m.texto, m.status, m.criado_em, d.nome AS disciplina,
          WHERE r.origem = 'professor' AND r.aluno_id = @a AND r.assunto = CONCAT('resposta:', m.id)
          ORDER BY r.criado_em FOR JSON PATH) AS respostas
 FROM dbo.mensagem m LEFT JOIN dbo.disciplina d ON d.id = m.disciplina_id
-WHERE m.origem = 'aluno' AND m.aluno_id = @a AND m.status <> 'arquivada'
+WHERE m.origem = 'aluno' AND m.aluno_id = @a
   AND ISNULL(m.assunto, '') <> N'Redefinição de senha'
 ORDER BY m.criado_em DESC`);
       return resposta(200, { mensagens: r.recordset.map((m) => ({ ...m, respostas: m.respostas ? JSON.parse(m.respostas) : [] })) });
@@ -135,13 +135,16 @@ function rotaProf(nome, metodos, caminho, fn) {
   });
 }
 
-// GET /api/prof/mensagens?filtro=novas|abertas|todas
+// GET /api/prof/mensagens?filtro=novas|abertas|todas&pagina=0 — 100 por página, com o total do filtro
+// ("Arquivar" vale só para o painel: o aluno continua vendo a conversa e a resposta.)
+const POR_PAGINA = 100;
 rotaProf('profMensagens', ['GET'], 'prof/mensagens', async (request) => {
   const filtro = request.query.get('filtro') || 'abertas';
   const cond = filtro === 'novas' ? "m.status = 'nova'" : filtro === 'todas' ? '1 = 1' : "m.status <> 'arquivada'";
+  const pagina = Math.max(0, Math.min(1000, parseInt(request.query.get('pagina'), 10) || 0));
   const pool = await getPool();
-  const r = await pool.request().query(`
-SELECT TOP 200 m.id, m.origem, m.aluno_id, m.nome, m.email, m.assunto, m.texto, m.status, m.criado_em,
+  const r = await pool.request().input('de', sql.Int, pagina * POR_PAGINA).input('qt', sql.Int, POR_PAGINA).query(`
+SELECT m.id, m.origem, m.aluno_id, m.nome, m.email, m.assunto, m.texto, m.status, m.criado_em,
        a.nome AS aluno, a.matricula, i.sigla AS instituicao, d.nome AS disciplina,
        (SELECT r.texto, r.criado_em FROM dbo.mensagem r
          WHERE r.origem = 'professor' AND r.assunto = CONCAT('resposta:', m.id)
@@ -151,10 +154,12 @@ LEFT JOIN dbo.aluno a ON a.id = m.aluno_id
 LEFT JOIN dbo.instituicao i ON i.id = a.instituicao_id
 LEFT JOIN dbo.disciplina d ON d.id = m.disciplina_id
 WHERE m.origem IN ('visitante', 'aluno') AND ${cond}
-ORDER BY IIF(m.status = 'nova', 0, 1), m.criado_em DESC`);
-  const n = await pool.request().query(`SELECT COUNT(*) AS novas FROM dbo.mensagem WHERE origem IN ('visitante','aluno') AND status = 'nova'`);
+ORDER BY IIF(m.status = 'nova', 0, 1), m.criado_em DESC, m.id DESC
+OFFSET @de ROWS FETCH NEXT @qt ROWS ONLY`);
+  const n = await pool.request().query(`SELECT SUM(IIF(m.status = 'nova', 1, 0)) AS novas, SUM(IIF(${cond}, 1, 0)) AS total
+FROM dbo.mensagem m WHERE m.origem IN ('visitante','aluno')`);
   return resposta(200, {
-    novas: n.recordset[0].novas,
+    novas: n.recordset[0].novas || 0, total: n.recordset[0].total || 0, pagina, por_pagina: POR_PAGINA,
     mensagens: r.recordset.map((m) => ({ ...m, respostas: m.respostas ? JSON.parse(m.respostas) : [] })),
   });
 });

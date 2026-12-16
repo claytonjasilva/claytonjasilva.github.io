@@ -18,17 +18,22 @@ function resposta(status, corpo, extras = {}) {
   };
 }
 
-function hashSenha(senha) {
+// scrypt assíncrono: o cálculo roda fora da linha principal, sem travar as outras requisições
+// quando muitos alunos entram ao mesmo tempo (hard test de 16/12/2026). Mesmo formato e custo de antes.
+const scrypt = (senha, sal, tam, opcoes) => new Promise((ok, erro) =>
+  crypto.scrypt(senha, sal, tam, opcoes, (e, h) => (e ? erro(e) : ok(h))));
+
+async function hashSenha(senha) {
   const sal = crypto.randomBytes(16);
-  const h = crypto.scryptSync(senha, sal, 64, { N: 16384, r: 8, p: 1 });
+  const h = await scrypt(senha, sal, 64, { N: 16384, r: 8, p: 1 });
   return `scrypt$16384$${sal.toString('base64')}$${h.toString('base64')}`;
 }
 
-function confereSenha(senha, armazenado) {
+async function confereSenha(senha, armazenado) {
   if (!armazenado || !armazenado.startsWith('scrypt$')) return false;
   const [, n, salB64, hB64] = armazenado.split('$');
   const esperado = Buffer.from(hB64, 'base64');
-  const h = crypto.scryptSync(senha, Buffer.from(salB64, 'base64'), esperado.length, { N: Number(n), r: 8, p: 1 });
+  const h = await scrypt(senha, Buffer.from(salB64, 'base64'), esperado.length, { N: Number(n), r: 8, p: 1 });
   return crypto.timingSafeEqual(h, esperado);
 }
 
@@ -63,7 +68,8 @@ async function criarSessao(pool, alunoId) {
     .input('h', sql.Char(64), sha256(token))
     .input('a', sql.Int, alunoId)
     .input('horas', sql.Int, SESSAO_HORAS)
-    .query('INSERT INTO dbo.sessao (token_hash, aluno_id, expira_em) VALUES (@h, @a, DATEADD(HOUR, @horas, SYSUTCDATETIME()))');
+    .query(`INSERT INTO dbo.sessao (token_hash, aluno_id, expira_em) VALUES (@h, @a, DATEADD(HOUR, @horas, SYSUTCDATETIME()));
+DELETE TOP (200) FROM dbo.sessao WHERE expira_em < DATEADD(DAY, -1, SYSUTCDATETIME());   -- limpeza das sessões vencidas`);
   return {
     name: 'sessao', value: token, path: '/', httpOnly: true, secure: true,
     sameSite: 'Lax', maxAge: SESSAO_HORAS * 3600,
@@ -129,7 +135,7 @@ app.http('primeiroAcesso', {
       }
       await pool.request()
         .input('id', sql.Int, aluno.id)
-        .input('h', sql.VarChar(255), hashSenha(senha))
+        .input('h', sql.VarChar(255), await hashSenha(senha))
         .input('e', sql.VarChar(254), email || null)
         .query(`UPDATE dbo.aluno SET senha_hash = @h, senha_definida_em = SYSUTCDATETIME(),
                 status = 'ativo', tentativas_falhas = 0, bloqueado_ate = NULL,
@@ -156,7 +162,7 @@ app.http('login', {
       if (aluno.bloqueado_ate && new Date(aluno.bloqueado_ate) > new Date()) {
         return resposta(429, { erro: `Muitas tentativas. Tente de novo em até ${BLOQUEIO_MIN} minutos.` });
       }
-      if (aluno.status !== 'ativo' || !confereSenha(String(b.senha || ''), aluno.senha_hash)) {
+      if (aluno.status !== 'ativo' || !(await confereSenha(String(b.senha || ''), aluno.senha_hash))) {
         const falhas = aluno.tentativas_falhas + 1;
         await pool.request()
           .input('id', sql.Int, aluno.id).input('f', sql.TinyInt, falhas >= MAX_FALHAS ? 0 : falhas)
@@ -177,6 +183,7 @@ app.http('login', {
 // ---------- POST /api/auth/esqueci ----------
 // O aluno pede nova senha; o pedido aparece no painel do professor, que libera com "Redefinir senha".
 // A resposta é sempre a mesma, para não revelar quais matrículas existem.
+// Cada aluno gera no máximo um pedido por dia; o teto geral (150/hora) só protege contra abuso.
 const ASSUNTO_SENHA = 'Redefinição de senha';
 app.http('esqueciSenha', {
   methods: ['POST'], authLevel: 'anonymous', route: 'auth/esqueci',
@@ -192,7 +199,7 @@ app.http('esqueciSenha', {
       const lim = await pool.request().input('s', sql.NVarChar(200), ASSUNTO_SENHA).query(`
 SELECT COUNT(*) AS n FROM dbo.mensagem
 WHERE origem = 'aluno' AND assunto = @s AND criado_em > DATEADD(HOUR, -1, SYSUTCDATETIME())`);
-      if (lim.recordset[0].n >= 20) return resposta(429, { erro: 'Muitos pedidos em pouco tempo. Tente novamente mais tarde.' });
+      if (lim.recordset[0].n >= 150) return resposta(429, { erro: 'Muitos pedidos em pouco tempo. Tente novamente mais tarde.' });
       const aluno = await buscarAluno(pool, b.instituicao, b.matricula);
       const confere = aluno && aluno.status === 'ativo' && nomeConfere(b.nome, aluno.nome);
       if (!confere) return ok;
@@ -271,6 +278,13 @@ app.http('alunoPerfil', {
 
 // GET /api/aluno/foto — foto do próprio aluno; POST envia { imagem: "data:image/jpeg;base64,..." }; DELETE remove
 const FOTO_MAX = 150 * 1024;
+// Confere os primeiros bytes do arquivo (assinatura) com o tipo declarado.
+function assinaturaConfere(buf, tipo) {
+  if (tipo === 'image/jpeg') return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  if (tipo === 'image/png') return buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (tipo === 'image/webp') return buf.length > 12 && buf.toString('latin1', 0, 4) === 'RIFF' && buf.toString('latin1', 8, 12) === 'WEBP';
+  return false;
+}
 app.http('alunoFoto', {
   methods: ['GET', 'POST', 'DELETE'], authLevel: 'anonymous', route: 'aluno/foto',
   handler: async (request, context) => {
@@ -292,6 +306,7 @@ app.http('alunoFoto', {
       const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.imagem || ''));
       if (!m) return resposta(400, { erro: 'Envie uma imagem JPEG, PNG ou WebP.' });
       const buf = Buffer.from(m[2], 'base64');
+      if (!assinaturaConfere(buf, m[1])) return resposta(400, { erro: 'O arquivo não é uma imagem JPEG, PNG ou WebP válida.' });
       if (buf.length > FOTO_MAX) return resposta(400, { erro: 'Imagem grande demais (máximo de 150 KB depois de reduzida).' });
       await pool.request().input('a', sql.Int, aluno.id).input('f', sql.VarBinary(sql.MAX), buf).input('t', sql.VarChar(20), m[1])
         .query('UPDATE dbo.aluno SET foto = @f, foto_tipo = @t WHERE id = @a');

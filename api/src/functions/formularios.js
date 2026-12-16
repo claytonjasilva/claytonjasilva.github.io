@@ -200,14 +200,39 @@ LEFT JOIN med m ON m.aluno_id = al.id
 LEFT JOIN dbo.nota_teste nt ON nt.turma_id = @t AND nt.aluno_id = al.id
 ORDER BY al.nome;`;
 
+// Notas de todas as turmas ativas de um aluno, numa consulta só (área do aluno).
+const SQL_NOTAS_ALUNO = `
+WITH tu AS (
+  SELECT mt.turma_id FROM dbo.matricula_turma mt JOIN dbo.turma t ON t.id = mt.turma_id
+  WHERE mt.aluno_id = @a AND t.ativa = 1
+),
+enc AS (
+  SELECT ft.turma_id, ft.formulario_id FROM dbo.formulario_turma ft JOIN tu ON tu.turma_id = ft.turma_id
+  WHERE ft.encerrado_em IS NOT NULL OR ft.fecha_em <= SYSUTCDATETIME()
+),
+med AS (
+  SELECT enc.turma_id, COUNT(*) AS encerrados, AVG(CAST(ISNULL(r.percentual, 0) AS DECIMAL(6,2))) AS media
+  FROM enc LEFT JOIN dbo.resposta_formulario r ON r.formulario_id = enc.formulario_id AND r.turma_id = enc.turma_id AND r.aluno_id = @a
+  GROUP BY enc.turma_id
+)
+SELECT tu.turma_id, ISNULL(v.indice, 0) AS indice,
+       CAST(m.media AS DECIMAL(5,1)) AS media_formularios, ISNULL(m.encerrados, 0) AS formularios_encerrados,
+       nt.nota AS teste
+FROM tu
+LEFT JOIN dbo.vw_indice_engajamento v ON v.turma_id = tu.turma_id AND v.aluno_id = @a
+LEFT JOIN med m ON m.turma_id = tu.turma_id
+LEFT JOIN dbo.nota_teste nt ON nt.turma_id = tu.turma_id AND nt.aluno_id = @a;`;
+
+// As parcelas são arredondadas a 2 casas e a nota é a soma delas: o que o aluno vê sempre fecha.
+const duas = (v) => Math.round(v * 100 + 1e-9) / 100;
 function calcularNota(x) {
   const indice = Number(x.indice) || 0;
   const media = x.media_formularios == null ? null : Number(x.media_formularios);
   const base = media == null ? indice : (indice + media) / 2;          // 0 a 100
-  const continua = Math.round(0.7 * base) / 10;                         // 0 a 7
+  const continua = duas(0.7 * base / 10);                               // 0 a 7
   const teste = x.teste == null ? null : Number(x.teste);
-  const final = teste == null ? null : Math.round((0.7 * base / 10 + 0.3 * teste) * 100) / 100;
-  return { ...x, parcela_continua: continua, parcela_teste: teste == null ? null : Math.round(3 * teste) / 10, nota: final };
+  const parcelaTeste = teste == null ? null : duas(0.3 * teste);        // 0 a 3
+  return { ...x, parcela_continua: continua, parcela_teste: parcelaTeste, nota: teste == null ? null : duas(continua + parcelaTeste) };
 }
 
 // ======================= PROFESSOR =======================
@@ -328,10 +353,17 @@ rotaProf('profFormularioLiberar', ['POST'], 'prof/formularios/{id:int}/liberar',
   const fecha = b.fecha_em ? new Date(b.fecha_em) : null;
   if (isNaN(abre) || (fecha && isNaN(fecha))) return resposta(400, { erro: 'Data inválida.' });
   if (fecha && fecha <= abre) return resposta(400, { erro: 'O prazo precisa ser depois da abertura.' });
+  if (!Number.isInteger(turma) || turma <= 0) return resposta(400, { erro: 'Escolha a turma.' });
   const pool = await getPool();
   const ok = await pool.request().input('f', sql.Int, id).input('t', sql.Int, turma).query(`
-SELECT 1 AS ok FROM dbo.formulario f JOIN dbo.turma t ON t.disciplina_id = f.disciplina_id WHERE f.id = @f AND t.id = @t`);
+SELECT 1 AS ok,
+       (SELECT ${SITUACAO} FROM dbo.formulario_turma ft WHERE ft.formulario_id = @f AND ft.turma_id = @t) AS situacao
+FROM dbo.formulario f JOIN dbo.turma t ON t.disciplina_id = f.disciplina_id WHERE f.id = @f AND t.id = @t`);
   if (!ok.recordset[0]) return resposta(400, { erro: 'A turma não é da disciplina deste formulário.' });
+  // Encerrado = gabarito e notas já visíveis aos alunos: reabrir permitiria reenviar com a resposta certa.
+  if (ok.recordset[0].situacao === 'encerrado') {
+    return resposta(409, { erro: 'Este formulário já foi encerrado para a turma e o gabarito já está visível aos alunos; não é possível reabrir. Para dar mais prazo, altere o prazo antes do encerramento, ou importe uma nova versão com outro número.' });
+  }
   await pool.request().input('f', sql.Int, id).input('t', sql.Int, turma)
     .input('ab', sql.DateTime2, abre).input('fe', sql.DateTime2, fecha).query(`
 MERGE dbo.formulario_turma AS d USING (SELECT @f AS formulario_id, @t AS turma_id) AS s
@@ -359,8 +391,10 @@ rotaProf('profFormularioCancelar', ['POST'], 'prof/formularios/{id:int}/cancelar
   const pool = await getPool();
   const r = await pool.request().input('f', sql.Int, id).input('t', sql.Int, Number(b.turma_id)).query(`
 IF EXISTS (SELECT 1 FROM dbo.resposta_formulario WHERE formulario_id = @f AND turma_id = @t) SELECT 0 AS ok;
+ELSE IF EXISTS (SELECT 1 FROM dbo.formulario_turma ft WHERE ft.formulario_id = @f AND ft.turma_id = @t AND ${SITUACAO} = 'encerrado') SELECT 2 AS ok;
 ELSE BEGIN DELETE FROM dbo.formulario_turma WHERE formulario_id = @f AND turma_id = @t; SELECT 1 AS ok; END`);
-  if (!r.recordset[0].ok) return resposta(400, { erro: 'Já há respostas nesta turma; use “Encerrar”.' });
+  if (r.recordset[0].ok === 0) return resposta(400, { erro: 'Já há respostas nesta turma; use “Encerrar”.' });
+  if (r.recordset[0].ok === 2) return resposta(409, { erro: 'O formulário já foi encerrado e o gabarito está visível aos alunos; a liberação não pode ser desfeita.' });
   return resposta(200, { ok: true });
 });
 
@@ -479,15 +513,10 @@ JOIN dbo.disciplina d ON d.id = t.disciplina_id
 JOIN dbo.formulario_turma ft ON ft.turma_id = t.id
 JOIN dbo.formulario f ON f.id = ft.formulario_id
 LEFT JOIN dbo.resposta_formulario r ON r.formulario_id = f.id AND r.turma_id = t.id AND r.aluno_id = @a
-WHERE mt.aluno_id = @a AND ft.abre_em <= SYSUTCDATETIME()
+WHERE mt.aluno_id = @a AND t.ativa = 1 AND ft.abre_em <= SYSUTCDATETIME()
 ORDER BY d.nome, f.ordem`);
-  const turmas = (await pool.request().input('a', sql.Int, alunoId)
-    .query('SELECT turma_id FROM dbo.matricula_turma WHERE aluno_id = @a')).recordset.map((x) => x.turma_id);
-  const notas = [];
-  for (const t of turmas) {
-    const n = await pool.request().input('t', sql.Int, t).input('a', sql.Int, alunoId).query(SQL_NOTAS);
-    if (n.recordset[0]) { const { id, matricula, nome, status, ...x } = calcularNota(n.recordset[0]); notas.push({ turma_id: t, ...x }); }
-  }
+  const n = await pool.request().input('a', sql.Int, alunoId).query(SQL_NOTAS_ALUNO);
+  const notas = n.recordset.map((x) => calcularNota(x));
   return resposta(200, { formularios: f.recordset, notas });
 });
 
