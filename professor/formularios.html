@@ -251,8 +251,7 @@ function desenharTurmas() {
     <td><div class="acoes">
       ${t.situacao === 'nao_liberado' ? `<button data-lib="${t.turma_id}">Liberar agora</button>` : ''}
       ${t.situacao === 'aberto' || t.situacao === 'agendado' ? `<button data-enc="${t.turma_id}">Encerrar</button>` : ''}
-      ${t.situacao === 'encerrado' ? `<button data-lib="${t.turma_id}">Reabrir</button>` : ''}
-      ${t.situacao !== 'nao_liberado' && !t.respostas ? `<button data-canc="${t.turma_id}">Cancelar liberação</button>` : ''}
+      ${(t.situacao === 'aberto' || t.situacao === 'agendado') && !t.respostas ? `<button data-canc="${t.turma_id}">Cancelar liberação</button>` : ''}
       ${t.respostas ? `<button data-resp="${t.turma_id}">Ver respostas</button>` : ''}
     </div></td></tr>`).join('') || '<tr><td colspan="7" style="color:var(--muted)">Nenhuma turma desta disciplina. Crie a turma no painel principal.</td></tr>';
   $('#lib-turma').innerHTML = atual.turmas.map(t => `<option value="${t.turma_id}">${esc(t.instituicao)} · ${esc(t.semestre)} · ${esc(t.nome)}</option>`).join('');
@@ -354,7 +353,7 @@ async function carregarNotas() {
   $('#n-corpo').innerHTML = alunos.map(a => `<tr><td>${esc(a.matricula)}</td><td>${esc(a.nome)}${a.status === 'ativo' ? '' : ` <span class="tag">${esc(a.status)}</span>`}</td>
     <td class="num">${num1(a.indice)}</td>
     ${fs.map(f => `<td class="num">${a.por_formulario[f.id] == null ? '—' : num1(a.por_formulario[f.id])}</td>`).join('')}
-    <td class="num">${num1(a.media_formularios)}</td><td class="num">${num2(a.teste)}</td><td class="num">${num1(a.parcela_continua)}</td>
+    <td class="num">${num1(a.media_formularios)}</td><td class="num">${num2(a.teste)}</td><td class="num">${num2(a.parcela_continua)}</td>
     <td class="num nota-final">${num2(a.nota)}</td></tr>`).join('')
     || `<tr><td colspan="${7 + fs.length}" style="color:var(--muted)">Nenhum aluno nesta turma.</td></tr>`;
   if (fs.some(f => f.situacao !== 'encerrado')) $('#n-corpo').insertAdjacentHTML('beforeend',
