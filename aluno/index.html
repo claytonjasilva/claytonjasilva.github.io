@@ -142,8 +142,9 @@ h1{font-size:1.6rem;font-weight:600}
         <small>${situacao(f)}</small></a>`).join('');
     const notas = !n ? '' : `<div class="notas">
         <div class="rot"><span>Média dos formulários encerrados</span><b>${n.media_formularios == null ? '—' : num(n.media_formularios) + '%'}</b></div>
-        <div class="rot"><span>Teste em sala</span><b>${num(n.teste, 2)}</b></div>
-        <div class="rot"><span>Parcela contínua (até 7)</span><b>${num(n.parcela_continua)}</b></div>
+        <div class="rot"><span>Teste em sala (0 a 10)</span><b>${num(n.teste, 2)}</b></div>
+        <div class="rot"><span>Parcela contínua (até 7)</span><b>${num(n.parcela_continua, 2)}</b></div>
+        <div class="rot"><span>Parcela do teste (até 3)</span><b>${num(n.parcela_teste, 2)}</b></div>
         <div class="rot final"><span>Avaliação continuada (0 a 10)</span><b>${n.nota == null ? 'aguarda teste' : num(n.nota, 2)}</b></div>
         <p class="of">Cálculo informativo. O registro oficial da nota é o do sistema acadêmico da instituição.</p></div>`;
     return (fs.length || n) ? `<div class="forms">${fs.length ? '<span class="tit">Formulários</span>' + lista : ''}${notas}</div>` : '';
