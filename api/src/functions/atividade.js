@@ -153,7 +153,7 @@ FROM dbo.matricula_turma mt
 JOIN dbo.turma t ON t.id = mt.turma_id
 JOIN dbo.disciplina d ON d.id = t.disciplina_id
 LEFT JOIN dbo.vw_indice_engajamento v ON v.turma_id = t.id AND v.aluno_id = @a
-WHERE mt.aluno_id = @a
+WHERE mt.aluno_id = @a AND t.ativa = 1
 ORDER BY d.nome;`);
       return resposta(200, { turmas: r.recordset });
     } catch (err) {

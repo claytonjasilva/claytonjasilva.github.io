@@ -68,11 +68,33 @@ textarea{font-family:var(--mono);font-size:.85rem;min-height:140px}
   </section>
 
   <section id="painel" hidden>
-    <p style="margin-bottom:1.5rem" class="acoes"><a class="btn" href="/professor/formularios.html">Formulários e notas da avaliação continuada →</a> <a class="btn" href="#disciplinas-sec">Material das disciplinas →</a></p>
+    <p style="margin-bottom:1.5rem" class="acoes"><a class="btn" href="/professor/formularios.html">Formulários e notas da avaliação continuada →</a> <a class="btn" href="#disciplinas-sec">Material das disciplinas →</a> <a class="btn" href="#assuntos-sec">Assuntos de interesse →</a></p>
     <p class="dica" style="margin:-1rem 0 1.5rem">Com este painel aberto, você navega por todo o material do site (disciplinas e capítulos) sem a trava dos alunos; o seu tempo não é registrado no engajamento.</p>
     <h2 style="margin-top:0">Mensagens <span class="tag" id="n-novas"></span></h2>
     <div class="filtros"><button data-filtro="abertas" class="on">Abertas</button><button data-filtro="novas">Novas</button><button data-filtro="todas">Todas</button></div>
     <div id="mensagens"></div>
+
+    <h2 id="assuntos-sec">Assuntos de interesse (página principal)</h2>
+    <p class="dica" style="margin-top:-.5rem">Links curados que aparecem na coluna lateral da página principal, do mais recente para o mais antigo. Itens ocultos ficam só aqui.</p>
+    <div class="card rolar">
+      <table>
+        <thead><tr><th>Data</th><th>Área</th><th>Título</th><th>Fonte</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="assuntos"></tbody>
+      </table>
+    </div>
+    <form id="f-assunto" class="card" style="margin-top:1rem">
+      <input type="hidden" name="id">
+      <div class="grade">
+        <div><label for="as-area">Área</label><select id="as-area" name="area" required></select></div>
+        <div><label for="as-data">Data da publicação</label><input id="as-data" name="publicado_em" type="date"></div>
+        <div><label for="as-fonte">Fonte</label><input id="as-fonte" name="fonte" maxlength="120" placeholder="PMI, IEEE Spectrum, Anatel…"></div>
+        <div style="grid-column:1/-1"><label for="as-titulo">Título</label><input id="as-titulo" name="titulo" maxlength="200" required></div>
+        <div style="grid-column:1/-1"><label for="as-url">Link (https://…)</label><input id="as-url" name="url" type="url" maxlength="500" required></div>
+        <div style="grid-column:1/-1"><label for="as-resumo">Resumo (até 2 linhas na página)</label><textarea id="as-resumo" name="resumo" maxlength="400" rows="2"></textarea></div>
+      </div>
+      <div class="linha"><button class="principal" type="submit" id="as-botao">Incluir assunto</button><button type="button" id="as-cancelar" hidden>Cancelar edição</button></div>
+      <p class="msg" role="status"></p>
+    </form>
 
     <h2>Turmas</h2>
     <div class="card rolar">
@@ -221,15 +243,23 @@ async function iniciar() {
   // Marcador para a trava de navegação: com ele o professor abre todo o material das disciplinas.
   document.cookie = 'prof=1; path=/; max-age=' + 8 * 3600 + '; Secure; SameSite=Lax';
   $('#painel').hidden = false;
-  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens(), carregarDisciplinas(), carregarInstituicoes()]);
+  await Promise.all([carregarOpcoes(), carregarTurmas(), carregarMensagens(), carregarDisciplinas(), carregarInstituicoes(), carregarAssuntos()]);
 }
 
 let filtroMsg = 'abertas';
-async function carregarMensagens() {
-  const r = await chamar(`/api/prof/mensagens?filtro=${filtroMsg}`);
-  if (!r.ok) { $('#mensagens').innerHTML = '<p class="dica">Não foi possível carregar as mensagens.</p>'; return; }
-  const { novas, mensagens } = await r.json();
+let paginasMsg = 1;   // 100 mensagens por página; "Carregar mais" acrescenta a próxima
+async function carregarMensagens(mais) {
+  paginasMsg = mais === true ? paginasMsg + 1 : 1;
+  let novas = 0, total = 0, mensagens = [];
+  for (let p = 0; p < paginasMsg; p++) {
+    const r = await chamar(`/api/prof/mensagens?filtro=${filtroMsg}&pagina=${p}`);
+    if (!r.ok) { $('#mensagens').innerHTML = '<p class="dica">Não foi possível carregar as mensagens.</p>'; return; }
+    const j = await r.json();
+    novas = j.novas; total = j.total ?? j.mensagens.length; mensagens = mensagens.concat(j.mensagens);
+    if (j.mensagens.length < (j.por_pagina || 100)) break;
+  }
   $('#n-novas').textContent = novas ? `${novas} nova(s)` : 'nenhuma nova';
+  const resto = total - mensagens.length;
   $('#mensagens').innerHTML = mensagens.map(m => {
     const senha = m.origem === 'aluno' && m.assunto === 'Redefinição de senha';
     const de = m.origem === 'aluno'
@@ -246,7 +276,9 @@ async function carregarMensagens() {
         ${m.status === 'nova' ? `<button data-st="lida" data-id="${m.id}">Marcar como lida</button>` : ''}
         ${m.status !== 'arquivada' ? `<button data-st="arquivada" data-id="${m.id}">Arquivar</button>` : `<button data-st="lida" data-id="${m.id}">Desarquivar</button>`}
       </div></div>`;
-  }).join('') || '<p class="dica">Nenhuma mensagem neste filtro.</p>';
+  }).join('') + (resto > 0 ? `<p class="linha"><button id="msg-mais">Carregar mais (${resto} restante${resto > 1 ? 's' : ''})</button></p>` : '')
+    || '<p class="dica">Nenhuma mensagem neste filtro.</p>';
+  if ($('#msg-mais')) $('#msg-mais').onclick = () => carregarMensagens(true);
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => {
     b.disabled = true; await postar(`/api/prof/mensagens/${b.dataset.id}/status`, { status: b.dataset.st }); carregarMensagens();
   });
@@ -514,6 +546,49 @@ async function carregarInstituicoes() {
     await Promise.all([carregarInstituicoes(), carregarOpcoes()]);
   });
 }
+// ---------- Assuntos de interesse (coluna lateral da página principal) ----------
+let areasAssunto = {};
+const dataBR = d => d ? String(d).slice(0, 10).split('-').reverse().join('/') : '—';
+async function carregarAssuntos() {
+  const r = await chamar('/api/prof/destaques');
+  if (!r.ok) { $('#assuntos').innerHTML = '<tr><td colspan="6">Não foi possível carregar.</td></tr>'; return; }
+  const { areas, destaques } = await r.json();
+  areasAssunto = areas;
+  const sel = $('#as-area'), atual = sel.value;
+  sel.innerHTML = '<option value="">Escolha…</option>' + Object.entries(areas).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  sel.value = atual;
+  $('#assuntos').innerHTML = destaques.map(d => `<tr><td>${dataBR(d.publicado_em)}</td><td>${esc(areas[d.area] || d.area)}</td>
+    <td><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.titulo)}</a></td><td>${esc(d.fonte || '')}</td>
+    <td><span class="tag ${d.visivel ? '' : 'pendente'}">${d.visivel ? 'visível' : 'oculto'}</span></td>
+    <td><div class="acoes"><button data-as-ed='${esc(JSON.stringify(d))}'>Editar</button>
+    <button data-as-vis="${d.id}" data-v="${d.visivel ? 0 : 1}">${d.visivel ? 'Ocultar' : 'Mostrar'}</button></div></td></tr>`).join('')
+    || '<tr><td colspan="6" style="color:var(--muted)">Nenhum assunto cadastrado. Sem itens, a coluna não aparece na página principal.</td></tr>';
+  document.querySelectorAll('[data-as-ed]').forEach(b => b.onclick = () => {
+    const d = JSON.parse(b.dataset.asEd), f = $('#f-assunto');
+    f.id.value = d.id; f.area.value = d.area; f.publicado_em.value = d.publicado_em ? String(d.publicado_em).slice(0, 10) : '';
+    f.fonte.value = d.fonte || ''; f.titulo.value = d.titulo; f.url.value = d.url; f.resumo.value = d.resumo || '';
+    $('#as-botao').textContent = 'Salvar assunto'; $('#as-cancelar').hidden = false; f.titulo.focus();
+  });
+  document.querySelectorAll('[data-as-vis]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const r = await postar(`/api/prof/destaques/${b.dataset.asVis}/visivel`, { visivel: b.dataset.v === '1' });
+    if (!r.ok) { alert('Não foi possível alterar.'); b.disabled = false; return; }
+    carregarAssuntos();
+  });
+}
+function limparAssunto() { const f = $('#f-assunto'); f.reset(); f.id.value = ''; $('#as-botao').textContent = 'Incluir assunto'; $('#as-cancelar').hidden = true; }
+$('#as-cancelar').onclick = limparAssunto;
+$('#f-assunto').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('.msg', f);
+  msg.className = 'msg'; msg.textContent = '';
+  const r = await postar('/api/prof/destaques/salvar', Object.fromEntries(new FormData(f)));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { msg.className = 'msg erro'; msg.textContent = j.erro || 'Não foi possível salvar.'; return; }
+  msg.className = 'msg ok'; msg.textContent = f.id.value ? 'Assunto atualizado.' : 'Assunto incluído.'; limparAssunto();
+  carregarAssuntos();
+});
+
 function limparInst() { const f = $('#f-inst'); f.reset(); f.id.value = ''; $('#in-botao').textContent = 'Incluir instituição'; $('#in-cancelar').hidden = true; }
 $('#in-cancelar').onclick = limparInst;
 $('#f-inst').addEventListener('submit', async e => {

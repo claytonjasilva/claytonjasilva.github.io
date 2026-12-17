@@ -229,3 +229,17 @@ header.pc-app .pc-theme svg { width: 18px; height: 18px; }
 .pg-portfolio td:first-child, .pg-portfolio td a { color: var(--ink); }
 .pg-nota { margin: var(--space-3) 0 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
 .pg-portfolio td:last-child a { white-space: nowrap; }
+
+/* Coluna lateral "Assuntos de interesse" na página principal (identidade v1.1, 16/12/2026) */
+.pg-com-lateral.tem-lateral { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-8); align-items: start; }
+.pc-lateral { display: grid; gap: var(--space-3); align-content: start; margin-top: var(--space-12); padding: var(--space-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.pc-lateral[hidden], #assuntos-mais[hidden] { display: none; }
+.pc-lateral h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.pc-lateral__intro, .pc-lateral__nota { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+.pc-lateral__filtro { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.pc-lateral__lista { list-style: none; margin: 0; padding: 0; }
+.pc-lateral__lista li { display: grid; gap: 4px; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.pc-lateral__area, .pc-lateral__fonte { font: 500 11px/16px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-subtle); }
+.pc-lateral__lista a { font-weight: 500; font-size: 15px; line-height: 22px; color: var(--link); }
+.pc-lateral__lista p { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 960px) { .pg-com-lateral.tem-lateral { grid-template-columns: 1fr; gap: 0; } .pc-lateral { margin: 0 0 var(--space-12); } }
