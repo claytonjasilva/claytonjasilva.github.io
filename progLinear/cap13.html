@@ -1,196 +1,103 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cap. 13 — PLI — Custos Fixos e Descontos | Programação Linear Aplicada</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pc-modelo" content="capitulo">
+<title>PLI — Custos Fixos e Descontos — Programação Linear Aplicada | Prof. Clayton Silva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/identidade/capitulo.css">
 <style>
-:root {
-  --bg:        #0a0e17;
-  --surface:   #111827;
-  --surface2:  #161f2e;
-  --border:    #1e2d40;
-  --accent:    #00c2ff;
-  --accent2:   #7c3aed;
-  --text:      #e2e8f0;
-  --muted:     #64748b;
-  --tag-bg:    #0f172a;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-sans: 'IBM Plex Sans', sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.65;}
-a{color:var(--accent);text-decoration:none;}
-a:hover{text-decoration:underline;}
-.container{max-width:980px;margin:0 auto;padding:0 2rem;}
-
-nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 0;}
-nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-.nav-brand{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);}
-.nav-links{display:flex;gap:1rem;list-style:none;flex-wrap:wrap;}
-.nav-links a{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);}
-.nav-links a:hover{color:var(--text);text-decoration:none;}
-
-.progress-track{height:3px;background:var(--border);position:sticky;top:53px;z-index:99;}
-.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .1s;}
-
-.hero{padding:4rem 0 2.5rem;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
-.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--accent);}
-h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin-bottom:.6rem;}
-h1 strong{font-weight:600;color:var(--accent);}
-.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.2rem;}
-.meta-item{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
-.meta-item svg{flex-shrink:0;}
-
-.objectives{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem 1.6rem;margin-top:1.6rem;}
-.objectives p.label{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;}
-.objectives ul{list-style:none;display:grid;gap:.5rem;}
-.objectives li{font-size:.88rem;color:var(--muted);display:flex;gap:.6rem;}
-.objectives li::before{content:'→';color:var(--accent);flex-shrink:0;}
-
-.toc{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-.toc a{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);border:1px solid var(--border);padding:.35rem .75rem;border-radius:20px;transition:.2s;}
-.toc a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
-
-.section{padding:3rem 0;border-top:1px solid var(--border);}
-.section-label{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;}
-.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin-bottom:1rem;}
-h3{font-size:1.1rem;font-weight:600;margin:1.6rem 0 .8rem;color:var(--text);}
-h4{font-size:.95rem;font-weight:600;margin:1.2rem 0 .6rem;color:var(--accent);}
-p{margin-bottom:1rem;color:#cbd5e1;}
-strong{color:var(--text);font-weight:600;}
-em{color:var(--accent);font-style:normal;}
-ul.plain{margin:0 0 1rem 1.2rem;color:#cbd5e1;}
-ul.plain li{margin-bottom:.4rem;}
-ol.plain{margin:0 0 1rem 1.2rem;color:#cbd5e1;}
-ol.plain li{margin-bottom:.5rem;}
-
-.codeline{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;font-family:var(--font-mono);font-size:1rem;color:var(--accent);text-align:center;margin:1rem 0;}
-.codeblock{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.9rem 1.1rem;font-family:var(--font-mono);font-size:.78rem;color:#a8d8ef;margin:1rem 0;overflow-x:auto;white-space:pre;line-height:1.6;}
-.codeblock .cmt{color:var(--muted);}
-
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;margin:1.5rem 0;}
-.concept-text{display:flex;flex-direction:column;justify-content:center;}
-.concept-fig{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;}
-.concept-fig img,.concept-fig svg{width:100%;display:block;}
-.fig-caption{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);text-align:center;margin-top:.6rem;}
-@media (max-width:760px){.concept-grid{grid-template-columns:1fr;}}
-
-.fig-full{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin:1.5rem 0;}
-.fig-full img,.fig-full svg{width:100%;display:block;}
-
-.definition{background:var(--surface);border:1px solid var(--accent2);border-left:3px solid var(--accent2);border-radius:0 8px 8px 0;padding:1.2rem 1.5rem;margin:1.2rem 0;}
-.definition .dtitle{font-family:var(--font-mono);font-size:.7rem;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
-
-.note{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0;font-size:.85rem;color:var(--muted);}
-.note strong{color:var(--accent);}
-
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.2rem 0;}
-thead tr{background:var(--tag-bg);}
-thead th{padding:.5rem .7rem;text-align:center;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:400;border-bottom:1px solid var(--border);}
-tbody td{padding:.45rem .7rem;border-bottom:1px solid var(--border);color:var(--muted);text-align:center;}
-tbody tr:hover{background:rgba(255,255,255,.02);}
-td.tleft, th.tleft{text-align:left;}
-
-.method-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.6rem;margin:1.2rem 0;position:relative;overflow:hidden;}
-.method-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-.method-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.25);border-radius:4px;padding:.2rem .6rem;display:inline-block;margin-bottom:.7rem;}
-.method-card h4{margin:0 0 .8rem;color:var(--text);font-size:1rem;}
-.steps{list-style:none;counter-reset:step;}
-.steps li{counter-increment:step;display:flex;gap:.7rem;margin-bottom:.6rem;font-size:.88rem;color:#cbd5e1;}
-.steps li::before{content:counter(step);font-family:var(--font-mono);font-size:.72rem;color:var(--accent);background:var(--tag-bg);border:1px solid var(--border);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-
-.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin:1rem 0;}
-.ds-item{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;display:flex;gap:.6rem;align-items:center;transition:.2s;}
-.ds-item:hover{border-color:var(--accent);}
-.ds-item a{font-size:.8rem;color:var(--text);font-family:var(--font-mono);}
-.ds-item a:hover{color:var(--accent);text-decoration:none;}
-
-.quiz{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.6rem;margin:1.5rem 0;}
-.quiz-header{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;}
-.quiz-header svg{flex-shrink:0;}
-.quiz-title{font-family:var(--font-mono);font-size:.8rem;color:var(--accent2);letter-spacing:.05em;}
-.quiz-q{font-size:.95rem;margin-bottom:.9rem;color:var(--text);}
-.quiz-options{display:flex;flex-direction:column;gap:.55rem;}
-.quiz-opt{background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;font-size:.85rem;color:var(--muted);cursor:pointer;transition:.15s;text-align:left;width:100%;font-family:var(--font-sans);}
-.quiz-opt:hover{border-color:var(--accent);color:var(--text);}
-.quiz-opt.correct{border-color:#22c55e;background:rgba(34,197,94,.08);color:#86efac;}
-.quiz-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.08);color:#fca5a5;}
-.quiz-feedback{margin-top:.9rem;font-size:.85rem;padding:.8rem 1rem;border-radius:6px;display:none;}
-.quiz-feedback.show{display:block;}
-.quiz-feedback.correct-fb{background:rgba(34,197,94,.08);border:1px solid #22c55e;color:#86efac;}
-.quiz-feedback.wrong-fb{background:rgba(239,68,68,.08);border:1px solid #ef4444;color:#fca5a5;}
-
-.refs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;}
-.ref-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;transition:.2s;}
-.ref-card:hover{border-color:var(--accent);}
-.ref-card svg{flex-shrink:0;margin-top:.15rem;}
-.ref-card h4{font-size:.88rem;font-weight:600;margin:0 0 .2rem;color:var(--text);}
-.ref-card p{font-size:.76rem;color:var(--muted);margin:0;}
-.ref-type{font-family:var(--font-mono);font-size:.62rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;}
-
-.chapter-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;}
-.chapter-nav a{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.3rem;font-size:.85rem;transition:.2s;}
-.chapter-nav a:hover{border-color:var(--accent);text-decoration:none;}
-.chapter-nav .dir{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.3rem;}
-.chapter-nav .next{text-align:right;}
-
-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem;}
-footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-footer p{font-size:.8rem;color:var(--muted);font-family:var(--font-mono);}
-
-@media(max-width:640px){.nav-links{display:none;}.hero{padding:2.5rem 0 2rem;}}
-
-.katex{color:var(--accent);font-size:1.05em;}
-
-/* SVG diagram helpers */
-.dwire{stroke:#3b4a5e;stroke-width:1.6;fill:none;}
-.dbox{stroke:#00c2ff;stroke-width:1.6;fill:none;}
-.dbox2{stroke:#7c3aed;stroke-width:1.6;fill:none;}
-.dlbl{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:#cbd5e1;}
-.dlbl2{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#64748b;}
-.dfill{fill:#111827;}
-
-.formula-card{background:var(--tag-bg);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0;font-family:var(--font-mono);color:#a8d8ef;overflow-x:auto;white-space:pre-wrap}
-.exercise-card{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:1.2rem 1.4rem;margin:1.2rem 0}
-.key-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.2rem 0}
-.key-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem}
-.key-card strong{display:block;color:var(--accent);font-family:var(--font-mono);font-size:.78rem;margin-bottom:.3rem}
-.key-card p{font-size:.86rem;color:var(--muted);margin:0}
+/* Estilos próprios do conteúdo deste capítulo, nas cores da identidade visual */
+.pg-prose h1 strong{font-weight:600;color:var(--brand);}
+.pg-prose .meta-item{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
+.pg-prose .meta-item svg{flex-shrink:0;}
+.pg-prose .section-label{font-family:var(--mono);font-size:.7rem;color:var(--brand);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;}
+.pg-prose .section-label::after{content:'';flex:1;height:1px;background:var(--line);}
+.pg-prose h4{font-size:.95rem;font-weight:600;margin:1.2rem 0 .6rem;color:var(--brand);}
+.pg-prose ul.plain{margin:0 0 1rem 1.2rem;color:var(--ink);}
+.pg-prose ul.plain li{margin-bottom:.4rem;}
+.pg-prose ol.plain{margin:0 0 1rem 1.2rem;color:var(--ink);}
+.pg-prose ol.plain li{margin-bottom:.5rem;}
+.pg-prose .codeline{background:var(--sunken);border:1px solid var(--line);padding:.7rem 1rem;font-family:var(--mono);font-size:1rem;color:var(--brand);text-align:center;margin:1rem 0;}
+.pg-prose .codeblock{background:var(--sunken);border:1px solid var(--line);padding:.9rem 1.1rem;font-family:var(--mono);font-size:.78rem;color:var(--brand);margin:1rem 0;overflow-x:auto;white-space:pre;line-height:1.6;}
+.pg-prose .codeblock .cmt{color:var(--muted);}
+.pg-prose .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;margin:1.5rem 0;}
+.pg-prose .concept-text{display:flex;flex-direction:column;justify-content:center;}
+.pg-prose .concept-fig{background:var(--surface);border:1px solid var(--line);padding:1rem;}
+.pg-prose .concept-fig img,.pg-prose .concept-fig svg{width:100%;display:block;}
+.pg-prose .fig-caption{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:center;margin-top:.6rem;}
+@media (max-width:760px){.pg-prose .concept-grid{grid-template-columns:1fr;}}
+.pg-prose .fig-full{background:var(--surface);border:1px solid var(--line);padding:1.2rem;margin:1.5rem 0;}
+.pg-prose .fig-full img,.pg-prose .fig-full svg{width:100%;display:block;}
+.pg-prose .definition{background:var(--surface);border:1px solid var(--rev);border-left:3px solid var(--rev);padding:1.2rem 1.5rem;margin:1.2rem 0;}
+.pg-prose .definition .dtitle{font-family:var(--mono);font-size:.7rem;color:var(--rev);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.pg-prose .note{background:var(--sunken);border:1px solid var(--line);padding:.9rem 1.1rem;margin:1rem 0;font-size:.85rem;color:var(--muted);}
+.pg-prose .note strong{color:var(--brand);}
+.pg-prose td.tleft,.pg-prose th.tleft{text-align:left;}
+.pg-prose .method-card{background:var(--surface);border:1px solid var(--line);padding:1.4rem 1.6rem;margin:1.2rem 0;position:relative;overflow:hidden;}
+.pg-prose .method-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--rev));}
+.pg-prose .method-num{font-family:var(--mono);font-size:.7rem;color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);padding:.2rem .6rem;display:inline-block;margin-bottom:.7rem;}
+.pg-prose .method-card h4{margin:0 0 .8rem;color:var(--ink);font-size:1rem;}
+.pg-prose .steps{list-style:none;counter-reset:step;}
+.pg-prose .steps li{counter-increment:step;display:flex;gap:.7rem;margin-bottom:.6rem;font-size:.88rem;color:var(--ink);}
+.pg-prose .steps li::before{content:counter(step);font-family:var(--mono);font-size:.72rem;color:var(--brand);background:var(--sunken);border:1px solid var(--line);width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pg-prose .ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin:1rem 0;}
+.pg-prose .ds-item{background:var(--sunken);border:1px solid var(--line);padding:.7rem 1rem;display:flex;gap:.6rem;align-items:center;transition:.2s;}
+.pg-prose .ds-item:hover{border-color:var(--brand);}
+.pg-prose .ds-item a{font-size:.8rem;color:var(--ink);font-family:var(--mono);}
+.pg-prose .ds-item a:hover{color:var(--brand);text-decoration:none;}
+.pg-prose .quiz{background:var(--surface);border:1px solid var(--line);padding:1.6rem;margin:1.5rem 0;}
+.pg-prose .quiz-header{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;}
+.pg-prose .quiz-header svg{flex-shrink:0;}
+.pg-prose .quiz-title{font-family:var(--mono);font-size:.8rem;color:var(--rev);letter-spacing:.05em;}
+.pg-prose .quiz-q{font-size:.95rem;margin-bottom:.9rem;color:var(--ink);}
+.pg-prose .quiz-options{display:flex;flex-direction:column;gap:.55rem;}
+.pg-prose .quiz-opt{background:var(--sunken);border:1px solid var(--line);padding:.7rem 1rem;font-size:.85rem;color:var(--muted);cursor:pointer;transition:.15s;text-align:left;width:100%;font-family:var(--sans);}
+.pg-prose .quiz-opt:hover{border-color:var(--brand);color:var(--ink);}
+.pg-prose .quiz-opt.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);color:var(--green);}
+.pg-prose .quiz-opt.wrong{border-color:var(--rev);background:color-mix(in srgb,var(--rev) 8%,transparent);color:var(--rev);}
+.pg-prose .quiz-feedback{margin-top:.9rem;font-size:.85rem;padding:.8rem 1rem;display:none;}
+.pg-prose .quiz-feedback.show{display:block;}
+.pg-prose .quiz-feedback.correct-fb{background:color-mix(in srgb,var(--green) 8%,transparent);border:1px solid var(--green);color:var(--green);}
+.pg-prose .quiz-feedback.wrong-fb{background:color-mix(in srgb,var(--rev) 8%,transparent);border:1px solid var(--rev);color:var(--rev);}
+.pg-prose .refs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;}
+.pg-prose .ref-card{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;transition:.2s;}
+.pg-prose .ref-card:hover{border-color:var(--brand);}
+.pg-prose .ref-card svg{flex-shrink:0;margin-top:.15rem;}
+.pg-prose .ref-card h4{font-size:.88rem;font-weight:600;margin:0 0 .2rem;color:var(--ink);}
+.pg-prose .ref-card p{font-size:.76rem;color:var(--muted);margin:0;}
+.pg-prose .ref-type{font-family:var(--mono);font-size:.62rem;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;}
+.pg-prose .katex{color:var(--brand);font-size:1.05em;}
+.pg-prose .dwire{stroke:var(--line);stroke-width:1.6;fill:none;}
+.pg-prose .dbox{stroke:var(--brand);stroke-width:1.6;fill:none;}
+.pg-prose .dbox2{stroke:var(--rev);stroke-width:1.6;fill:none;}
+.pg-prose .dlbl{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:var(--ink);}
+.pg-prose .dlbl2{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--muted);}
+.pg-prose .dfill{fill:var(--surface);}
+.pg-prose .formula-card{background:var(--sunken);border:1px solid var(--line);padding:1rem 1.2rem;margin:1rem 0;font-family:var(--mono);color:var(--brand);overflow-x:auto;white-space:pre-wrap}
+.pg-prose .exercise-card{background:var(--surface);border:1px solid var(--brand);padding:1.2rem 1.4rem;margin:1.2rem 0}
+.pg-prose .key-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.2rem 0}
+.pg-prose .key-card{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem}
+.pg-prose .key-card strong{display:block;color:var(--brand);font-family:var(--mono);font-size:.78rem;margin-bottom:.3rem}
+.pg-prose .key-card p{font-size:.86rem;color:var(--muted);margin:0}
 </style>
-</head>
-<body>
-<nav>
-  <div class="container">
-    <span class="nav-brand">proglinear · cap. 13</span>
-    <ul class="nav-links">
-      <li><a href="#s1">conceitos</a></li>
-      <li><a href="#s2">formulação</a></li>
-      <li><a href="#s3">aplicação</a></li>
-      <li><a href="#exemplo">exemplo</a></li>
-      <li><a href="#quiz">quiz</a></li>
-      <li><a href="../progLinear.html">← disciplina</a></li>
-    </ul>
-  </div>
-</nav>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-<section class="hero">
-  <div class="container">
-    <p class="hero-eyebrow">Programação Linear Aplicada · Capítulo 13</p>
-    <h1>Cap. 13<br><strong>PLI — Custos Fixos e Descontos</strong></h1>
-    <div class="hero-meta">
-      <span class="meta-item">leitura ~50 min</span>
-      <span class="meta-item">Prof. Clayton J A Silva</span>
-      <span class="meta-item">IBM0803</span>
-    </div>
-    <div class="objectives">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pc-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="pc-header"><div class="header-inner"><a class="mark" href="/" aria-label="Prof. Clayton Silva — Início"><span class="monogram">CS</span><span>Prof. Clayton Silva</span></a><nav class="header-nav" aria-label="Menu principal"><a href="/#disciplinas">Disciplinas</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a></nav><div class="actions"><a class="student" href="/aluno/">Área do aluno</a><button type="button" class="theme" id="theme" aria-label="Alternar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M19 5L17 7M7 17L5 19"/></svg><span>Tema</span></button></div></div></header>
+<div class="progress-track" hidden><div class="progress-fill" id="progressFill"></div></div>
+<main class="pg-wrap"><svg class="paper-grid" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1"><defs><pattern id="grid8" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8"/></pattern></defs><rect x="0" y="0" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.850"/><rect x="0" y="8" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.826"/><rect x="0" y="16" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.801"/><rect x="0" y="24" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.777"/><rect x="0" y="32" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.753"/><rect x="0" y="40" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.729"/><rect x="0" y="48" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.704"/><rect x="0" y="56" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.680"/><rect x="0" y="64" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.656"/><rect x="0" y="72" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.631"/><rect x="0" y="80" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.607"/><rect x="0" y="88" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.583"/><rect x="0" y="96" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.559"/><rect x="0" y="104" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.534"/><rect x="0" y="112" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.510"/><rect x="0" y="120" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.486"/><rect x="0" y="128" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.461"/><rect x="0" y="136" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.437"/><rect x="0" y="144" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.413"/><rect x="0" y="152" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.389"/><rect x="0" y="160" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.364"/><rect x="0" y="168" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.340"/><rect x="0" y="176" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.316"/><rect x="0" y="184" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.291"/><rect x="0" y="192" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.267"/><rect x="0" y="200" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.243"/><rect x="0" y="208" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.219"/><rect x="0" y="216" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.194"/><rect x="0" y="224" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.170"/><rect x="0" y="232" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.146"/><rect x="0" y="240" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.121"/><rect x="0" y="248" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.097"/><rect x="0" y="256" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.073"/><rect x="0" y="264" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.049"/><rect x="0" y="272" width="100%" height="8" fill="url(#grid8)" stroke="none" opacity="0.024"/></svg><div class="pg-layout"><aside class="pg-side"><nav class="pc-toc" aria-label="Capítulos"><h4>Capítulos</h4><button type="button" class="toc-toggle" aria-expanded="false" aria-controls="chapters">Capítulos · expandir</button><ol id="chapters"><li><a href="cap1.html"><span>01</span><span>Apoio à Decisão e Modelos</span><span class="done" data-cap="1"></span></a></li>
+<li><a href="cap2.html"><span>02</span><span>Modelo Matemático para Programação Linear</span><span class="done" data-cap="2"></span></a></li>
+<li><a href="cap3.html"><span>03</span><span>Modelo matemático para PL e o método Simplex</span><span class="done" data-cap="3"></span></a></li>
+<li><a href="cap4.html"><span>04</span><span>Dualidade em Programação Linear</span><span class="done" data-cap="4"></span></a></li>
+<li><a href="cap5.html"><span>05</span><span>Problema de Transporte</span><span class="done" data-cap="5"></span></a></li>
+<li><a href="cap6.html"><span>06</span><span>Programação Inteira</span><span class="done" data-cap="6"></span></a></li>
+<li><a href="cap7.html"><span>07</span><span>Problema de Transporte</span><span class="done" data-cap="7"></span></a></li>
+<li><a href="cap8.html"><span>08</span><span>Variações do Problema de Transporte</span><span class="done" data-cap="8"></span></a></li>
+<li><a href="cap9.html"><span>09</span><span>Transporte com Transbordo</span><span class="done" data-cap="9"></span></a></li>
+<li><a href="cap10.html"><span>10</span><span>Problema da Designação</span><span class="done" data-cap="10"></span></a></li>
+<li><a href="cap11.html"><span>11</span><span>Introdução à Programação Linear Inteira</span><span class="done" data-cap="11"></span></a></li>
+<li><a href="cap12.html"><span>12</span><span>PLI — Escala de Trabalho</span><span class="done" data-cap="12"></span></a></li>
+<li><a href="cap13.html" aria-current="page"><span>13</span><span>PLI — Custos Fixos e Descontos</span><span class="done" data-cap="13"></span></a></li>
+<li><a href="cap14.html"><span>14</span><span>PLI — Concessão de Contratos</span><span class="done" data-cap="14"></span></a></li></ol></nav><div class="study"><button type="button" id="studied">Marcar capítulo como estudado</button><p id="study-status" aria-live="polite">Progresso local neste navegador.</p></div></aside><article class="pg-main" id="conteudo"><span class="pg-crumb"><a href="/">Início</a> / <a href="../progLinear.html">Programação Linear Aplicada</a> / Cap. 13</span><dl class="pc-stamp"><div><dt>Disciplina</dt><dd>Programação Linear Aplicada</dd></div><div><dt>Documento</dt><dd>Cap. 13</dd></div><div><dt>Revisão</dt><dd class="rev">2026.2</dd></div><div><dt>Atualizado</dt><dd>26/08/2026</dd></div></dl><span class="pc-eyebrow">Capítulo 13 · leitura de cerca de 50 min</span><h1 class="pg-h1">PLI — Custos Fixos e Descontos</h1><div class="pg-prose">
+<div class="objectives">
       <p class="label">Objetivos de aprendizagem</p>
       <ul><li>Modelar custos fixos.</li><li>Representar encomenda mínima.</li><li>Modelar descontos por quantidade.</li><li>Evitar formulações inconsistentes.</li></ul>
     </div>
@@ -202,9 +109,7 @@ footer p{font-size:.8rem;color:var(--muted);font-family:var(--font-mono);}
       <a href="#pratica">Prática sugerida</a>
       <a href="#quiz">Quiz</a>
     </div>
-  </div>
-</section>
-<div class="container">
+
 
   <section class="section" id="s1">
     <p class="section-label">13.1 / desenvolvimento</p>
@@ -285,20 +190,24 @@ y em {0,1}</div>
       <div class="quiz-feedback" id="qfb"></div>
     </div>
   </section>
-  <div class="chapter-nav">
-    <a href="cap12.html"><span class="dir">← anterior</span>Cap. 12</a>
-    <a class="next" href="cap14.html"><span class="dir">próximo →</span>Cap. 14</a>
-  </div>
-</div>
-<footer>
-  <div class="container">
-    <p>© 2026 · Prof. Clayton J A Silva</p>
-    <p><a href="../progLinear.html">Programação Linear Aplicada</a></p>
-  </div>
-</footer>
+  
+
+</div><nav class="pc-pager" aria-label="Navegação entre capítulos"><a href="cap12.html"><small>← Anterior · Cap. 12</small><b>PLI — Escala de Trabalho</b></a><a href="cap14.html"><small>Próximo · Cap. 14 →</small><b>PLI — Concessão de Contratos</b></a></nav></article></div></main>
+
+<footer class="pc-footer"><div class="footer-inner"><div><strong>Prof. Clayton Silva</strong><p>Ensino de engenharia e computação.<br>Materiais didáticos e aplicações.</p></div><div><strong>Credenciais</strong><ul><li><a href="https://lattes.cnpq.br/1076393689198701" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li><li><a href="https://www.linkedin.com/in/clayton-jones-alves-da-silva-4323b933/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/sobre/">Trajetória</a></li></ul></div><div><strong>Site</strong><ul><li><a href="/contato/">Contato</a></li><li><a href="/aluno/">Área do aluno</a></li><li><a href="/privacidade/">Privacidade</a></li></ul></div><p class="footer-date">Atualizado em 26/08/2026<br>© Prof. Clayton J A Silva</p></div></footer>
+<script>
+// Tema persistente, sumário responsivo e progresso local (modelo de capítulo da identidade visual).
+(function(){const root=document.documentElement,theme=document.getElementById('theme'),toc=document.querySelector('.toc-toggle'),chapters=document.getElementById('chapters'),mobile=matchMedia('(max-width:700px)');
+function updateTheme(){const dark=root.dataset.theme==='dark';theme.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');theme.setAttribute('aria-pressed',String(dark))}
+theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('pc-theme',root.dataset.theme)}catch(e){}updateTheme()});updateTheme();
+function syncToc(){chapters.hidden=mobile.matches;toc.setAttribute('aria-expanded',String(!chapters.hidden));toc.textContent=chapters.hidden?'Capítulos · expandir':'Capítulos · recolher'}
+toc.addEventListener('click',()=>{chapters.hidden=!chapters.hidden;toc.setAttribute('aria-expanded',String(!chapters.hidden));toc.textContent=chapters.hidden?'Capítulos · expandir':'Capítulos · recolher'});mobile.addEventListener('change',syncToc);syncToc();
+let completed=[];try{const raw=JSON.parse(localStorage.getItem('pc-proglinear-completed')||'[]');if(Array.isArray(raw))completed=raw.map(Number)}catch(e){}
+const studied=document.getElementById('studied'),status=document.getElementById('study-status');function showProgress(){document.querySelectorAll('[data-cap]').forEach(el=>{const done=completed.includes(Number(el.dataset.cap));el.textContent=done?'✓':'';el.setAttribute('aria-label',done?'Estudado':'')});const done=completed.includes(13);studied.textContent=done?'Desmarcar capítulo estudado':'Marcar capítulo como estudado';studied.setAttribute('aria-pressed',String(done))}
+studied.addEventListener('click',()=>{completed=completed.includes(13)?completed.filter(x=>x!==13):[...completed,13];try{localStorage.setItem('pc-proglinear-completed',JSON.stringify(completed));status.textContent='Progresso salvo neste navegador.'}catch(e){status.textContent='Progresso salvo somente nesta sessão.'}showProgress()});showProgress();})();
+</script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressFill').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
 function checkAnswer(btn,isCorrect,fbId){const group=btn.parentElement;const buttons=group.querySelectorAll('.quiz-opt');buttons.forEach(b=>b.disabled=true);btn.classList.add(isCorrect?'correct':'wrong');const fb=document.getElementById(fbId);fb.classList.add('show');if(!isCorrect) buttons.forEach(b=>{if(b.getAttribute('onclick').includes(', true,')) b.classList.add('correct');});fb.classList.add(isCorrect?'correct-fb':'wrong-fb');fb.textContent=isCorrect?'✓ Correto. Modelar, resolver e interpretar são etapas inseparáveis.':'✗ Revise os objetivos e a síntese do capítulo.';}
 </script>
-</body>
-</html>
+</body></html>
