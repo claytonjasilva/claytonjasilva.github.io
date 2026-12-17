@@ -48,16 +48,17 @@
     </section>
 
     <div class="pg-wrap">
+      <div class="pg-com-lateral" id="topo-lateral">
       <section class="pg-sec" id="disciplinas">
         <div class="pg-sec__head">
-          <div style="display: grid; gap: 4px"><span class="pc-eyebrow">2027.1</span><h2 class="pg-h2">Disciplinas ativas — 2027.1</h2></div>
+          <h2 class="pg-h2">Disciplinas ativas</h2>
         </div>
         <div class="pg-cards">
-          <a class="pc-card" href="arq.html"><div class="pc-card__top"><span class="pc-card__code">ARQ</span><span class="pc-tag pc-tag--rev pc-tag--plain">2027.1</span></div><h3>Arquitetura de Computadores</h3><p>Organização interna de processadores, memória, barramentos e sistemas embarcados com ATmega2560 e linguagem de montagem.</p><span class="pc-card__more">Ver disciplina →</span></a>
-          <a class="pc-card" href="gaal.html"><div class="pc-card__top"><span class="pc-card__code">GAAL</span><span class="pc-tag pc-tag--rev pc-tag--plain">2027.1</span></div><h3>Geometria Analítica e Álgebra Linear</h3><p>Vetores, retas e planos, cônicas e quádricas, matrizes, sistemas lineares, espaços vetoriais, transformações lineares e autovalores.</p><span class="pc-card__more">Ver disciplina →</span></a>
-          <a class="pc-card" href="progLinear.html"><div class="pc-card__top"><span class="pc-card__code">PL</span><span class="pc-tag pc-tag--rev pc-tag--plain">2027.1</span></div><h3>Programação Linear Aplicada</h3><p>Modelagem para apoio à decisão, método Simplex, dualidade e sensibilidade, problema do transporte e programação inteira.</p><span class="pc-card__more">Ver disciplina →</span></a>
-          <a class="pc-card" href="projeto_produto.html"><div class="pc-card__top"><span class="pc-card__code">PP</span><span class="pc-tag pc-tag--rev pc-tag--plain">2027.1</span></div><h3>Projeto de Produto</h3><p>Desenvolvimento integrado de produtos: das necessidades e do planejamento às especificações, concepções, modelos e decisões de continuidade.</p><span class="pc-card__more">Ver disciplina →</span></a>
-          <a class="pc-card" href="sisdig.html"><div class="pc-card__top"><span class="pc-card__code">SD</span><span class="pc-tag pc-tag--rev pc-tag--plain">2027.1</span></div><h3>Sistemas Digitais</h3><p>Álgebra booleana, circuitos combinacionais e sequenciais, flip-flops, máquinas de estado, registradores e contadores.</p><span class="pc-card__more">Ver disciplina →</span></a>
+          <a class="pc-card" href="arq.html"><h3>Arquitetura de Computadores</h3><p>Organização interna de processadores, memória, barramentos e sistemas embarcados com ATmega2560 e linguagem de montagem.</p></a>
+          <a class="pc-card" href="gaal.html"><h3>Geometria Analítica e Álgebra Linear</h3><p>Vetores, retas e planos, cônicas e quádricas, matrizes, sistemas lineares, espaços vetoriais, transformações lineares e autovalores.</p></a>
+          <a class="pc-card" href="progLinear.html"><h3>Programação Linear Aplicada</h3><p>Modelagem para apoio à decisão, método Simplex, dualidade e sensibilidade, problema do transporte e programação inteira.</p></a>
+          <a class="pc-card" href="projeto_produto.html"><h3>Projeto de Produto</h3><p>Desenvolvimento integrado de produtos: das necessidades e do planejamento às especificações, concepções, modelos e decisões de continuidade.</p></a>
+          <a class="pc-card" href="sisdig.html"><h3>Sistemas Digitais</h3><p>Álgebra booleana, circuitos combinacionais e sequenciais, flip-flops, máquinas de estado, registradores e contadores.</p></a>
         </div>
 
         <h3 class="pg-h3" style="margin-top: 32px">Outras disciplinas do portfólio</h3>
@@ -76,6 +77,18 @@
         </div>
         <p class="pg-nota">Para saber mais sobre alguma disciplina do portfólio, envie uma mensagem pela página de <a href="/contato/">contato</a>.</p>
       </section>
+
+      <aside class="pc-lateral" id="assuntos" aria-labelledby="assuntos-titulo" hidden>
+        <span class="pc-eyebrow">Curadoria</span>
+        <h2 id="assuntos-titulo">Assuntos de interesse</h2>
+        <p class="pc-lateral__intro">Notícias e estudos selecionados sobre os temas das disciplinas.</p>
+        <label class="pc-lateral__filtro" for="assuntos-area">Área
+          <select class="pc-select" id="assuntos-area"><option value="">Todas</option></select></label>
+        <ol class="pc-lateral__lista" id="assuntos-lista"></ol>
+        <button class="pc-btn pc-btn--sm" type="button" id="assuntos-mais" hidden>Ver mais</button>
+        <p class="pc-lateral__nota">Os links abrem os sites de origem.</p>
+      </aside>
+      </div>
 
       <section class="pg-sec" id="sobre" style="border-top: 1px solid var(--line)">
         <div class="pg-sec__head">
@@ -151,6 +164,31 @@
   </footer>
 
   <script>
+  // Coluna "Assuntos de interesse": links curados no painel do professor. Sem itens, a coluna não aparece.
+  (async () => {
+    let dados;
+    try { const r = await fetch('/api/destaques'); if (!r.ok) return; dados = await r.json(); } catch (_) { return; }
+    const itens = (dados && dados.destaques) || [];
+    if (!itens.length) return;
+    const areas = dados.areas || {};
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const dataBR = d => d ? String(d).slice(0, 10).split('-').reverse().join('/') : '';
+    const sel = document.getElementById('assuntos-area'), lista = document.getElementById('assuntos-lista'), mais = document.getElementById('assuntos-mais');
+    [...new Set(itens.map(i => i.area))].forEach(a => { const o = document.createElement('option'); o.value = a; o.textContent = areas[a] || a; sel.appendChild(o); });
+    let mostrar = 6;
+    const desenhar = () => {
+      const fil = itens.filter(i => !sel.value || i.area === sel.value);
+      lista.innerHTML = fil.slice(0, mostrar).map(i => `<li><span class="pc-lateral__area">${esc(areas[i.area] || i.area)}</span>
+        <a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.titulo)}</a>${i.resumo ? `<p>${esc(i.resumo)}</p>` : ''}
+        <span class="pc-lateral__fonte">${esc([i.fonte, dataBR(i.publicado_em)].filter(Boolean).join(' · '))}</span></li>`).join('');
+      mais.hidden = fil.length <= mostrar;
+    };
+    sel.addEventListener('change', () => { mostrar = 6; desenhar(); });
+    mais.addEventListener('click', () => { mostrar += 6; desenhar(); });
+    desenhar();
+    document.getElementById('assuntos').hidden = false;
+    document.getElementById('topo-lateral').classList.add('tem-lateral');
+  })();
   // Aluno logado (marcador do login): mostra "Sair" no menu.
   (() => {
     if (!/(?:^|;\s*)aluno=1/.test(document.cookie)) return;
