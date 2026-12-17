@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).parent))
 import moldura_v2  # noqa: E402
+import modelo_capitulo  # noqa: E402
 
 # Leave space below the Azure Free quota for future updates.
 target_bytes = 230 * 1024**2
@@ -79,6 +80,8 @@ emolduradas = 0
 molduras_v2 = 0
 barras = 0
 datadas = 0
+capitulos_ajustados = 0
+figuras_embutidas = 0
 datas = moldura_v2.datas_git()
 sumarios = moldura_v2.sumarios(files)
 from datetime import datetime, timedelta, timezone  # noqa: E402
@@ -107,7 +110,15 @@ for path in files.keys() - redirects.keys():
         if not nome.startswith(publicas):
             novo, n = abre_head.subn(lambda m: m.group(0) + insercao, novo, count=1)
             marcadas += n
-            if not nome.startswith(com_identidade_propria) and 'name="pc-modelo"' not in novo:
+            pasta = nome.split("/")[0]
+            modelo = "/" in nome and pasta in moldura_v2.PASTAS and modelo_capitulo.e_modelo(novo)
+            if modelo:
+                # Capítulos no modelo da identidade: links do site, tema padrão e figuras SVG de SD embutidas.
+                novo, n = modelo_capitulo.normalizar(novo)
+                capitulos_ajustados += 1 if n else 0
+                novo, n = modelo_capitulo.embutir_svgs(nome, novo)
+                figuras_embutidas += n
+            if not nome.startswith(com_identidade_propria) and not modelo:
                 novo, n = fecha_head.subn(lambda m: moldura + m.group(0), novo, count=1)
                 emolduradas += n
             pasta = nome.split("/")[0]
@@ -128,3 +139,4 @@ print(f"Links para claytonjasilva.github.io trocados pelo site oficial: {links_c
 print(f"Páginas com a moldura da identidade visual: {emolduradas}")
 print(f"Moldura v2 (cabeçalho, carimbo, sumário, navegação e rodapé): {molduras_v2} páginas; barra antiga mantida sem fixar: {barras}")
 print(f"Páginas com data de atualização por documento: {datadas}")
+print(f"Capítulos no modelo com links/tema ajustados: {capitulos_ajustados}; figuras SVG de SD embutidas: {figuras_embutidas}")

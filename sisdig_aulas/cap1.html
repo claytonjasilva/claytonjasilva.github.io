@@ -323,6 +323,7 @@ function checkAnswer(btn, isCorrect, fbId) {
     buttons.forEach(b => { if (b.getAttribute('onclick').includes(', true,')) b.classList.add('correct'); });
     fb.textContent = '✗ Não foi essa. Revise a seção correspondente acima.';
   }
+}
 </script>
 <script>
 renderMathInElement(document.body, {
