@@ -196,3 +196,32 @@
 .pg-prose svg [stroke="rgba(124,58,237,.09)" i],.pg-prose svg[stroke="rgba(124,58,237,.09)" i]{stroke:color-mix(in srgb,var(--rev) 9%,transparent)}
 .pg-prose svg [stop-color="rgba(124,58,237,.09)" i],.pg-prose svg[stop-color="rgba(124,58,237,.09)" i]{stop-color:color-mix(in srgb,var(--rev) 9%,transparent)}
 .pg-prose svg text[fill="rgba(124,58,237,.09)" i],.pg-prose svg tspan[fill="rgba(124,58,237,.09)" i]{fill:color-mix(in srgb,var(--rev) 9%,transparent)}
+
+/* Figuras SVG de Sistemas Digitais embutidas na publicação e links de abertura dos capítulos de GAAL */
+.pg-prose svg.pc-svg-figura{width:100%;height:auto;display:block}
+.pg-prose .pg-links{font:13px/1.6 var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 24px}
+.pg-prose .pg-links a{text-decoration:none}
+.pg-prose svg [fill="#0a0e17" i],.pg-prose svg[fill="#0a0e17" i]{fill:var(--bg)}
+.pg-prose svg [stroke="#0a0e17" i],.pg-prose svg[stroke="#0a0e17" i]{stroke:var(--bg)}
+.pg-prose svg [stop-color="#0a0e17" i],.pg-prose svg[stop-color="#0a0e17" i]{stop-color:var(--bg)}
+.pg-prose svg text[fill="#0a0e17" i],.pg-prose svg tspan[fill="#0a0e17" i]{fill:var(--ink)}
+.pg-prose svg [fill="#334155" i],.pg-prose svg[fill="#334155" i]{fill:var(--line)}
+.pg-prose svg [stroke="#334155" i],.pg-prose svg[stroke="#334155" i]{stroke:var(--line)}
+.pg-prose svg [stop-color="#334155" i],.pg-prose svg[stop-color="#334155" i]{stop-color:var(--line)}
+.pg-prose svg text[fill="#334155" i],.pg-prose svg tspan[fill="#334155" i]{fill:var(--ink)}
+.pg-prose svg [fill="#67d8ff" i],.pg-prose svg[fill="#67d8ff" i]{fill:var(--brand)}
+.pg-prose svg [stroke="#67d8ff" i],.pg-prose svg[stroke="#67d8ff" i]{stroke:var(--brand)}
+.pg-prose svg [stop-color="#67d8ff" i],.pg-prose svg[stop-color="#67d8ff" i]{stop-color:var(--brand)}
+.pg-prose svg text[fill="#67d8ff" i],.pg-prose svg tspan[fill="#67d8ff" i]{fill:var(--brand)}
+.pg-prose svg [fill="#c4b5fd" i],.pg-prose svg[fill="#c4b5fd" i]{fill:var(--rev)}
+.pg-prose svg [stroke="#c4b5fd" i],.pg-prose svg[stroke="#c4b5fd" i]{stroke:var(--rev)}
+.pg-prose svg [stop-color="#c4b5fd" i],.pg-prose svg[stop-color="#c4b5fd" i]{stop-color:var(--rev)}
+.pg-prose svg text[fill="#c4b5fd" i],.pg-prose svg tspan[fill="#c4b5fd" i]{fill:var(--rev)}
+.pg-prose svg [fill="#fbbf24" i],.pg-prose svg[fill="#fbbf24" i]{fill:var(--rev)}
+.pg-prose svg [stroke="#fbbf24" i],.pg-prose svg[stroke="#fbbf24" i]{stroke:var(--rev)}
+.pg-prose svg [stop-color="#fbbf24" i],.pg-prose svg[stop-color="#fbbf24" i]{stop-color:var(--rev)}
+.pg-prose svg text[fill="#fbbf24" i],.pg-prose svg tspan[fill="#fbbf24" i]{fill:var(--rev)}
+.pg-prose svg [fill="rgba(0,194,255,0.06)" i],.pg-prose svg[fill="rgba(0,194,255,0.06)" i]{fill:color-mix(in srgb,var(--brand) 6%,transparent)}
+.pg-prose svg [stroke="rgba(0,194,255,0.06)" i],.pg-prose svg[stroke="rgba(0,194,255,0.06)" i]{stroke:color-mix(in srgb,var(--brand) 6%,transparent)}
+.pg-prose svg [stop-color="rgba(0,194,255,0.06)" i],.pg-prose svg[stop-color="rgba(0,194,255,0.06)" i]{stop-color:color-mix(in srgb,var(--brand) 6%,transparent)}
+.pg-prose svg text[fill="rgba(0,194,255,0.06)" i],.pg-prose svg tspan[fill="rgba(0,194,255,0.06)" i]{fill:color-mix(in srgb,var(--brand) 6%,transparent)}
