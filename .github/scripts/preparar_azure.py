@@ -69,6 +69,7 @@ insercao = ('<script src="/aluno/trava.js"></script>' if trava else "") + \
 abre_head = re.compile(r"<head[^>]*>", re.IGNORECASE)
 # Identidade visual v1: as páginas de disciplina e capítulos recebem a folha da identidade e a
 # moldura (mapa das cores antigas para os tokens), no tema escuro, sem alterar os arquivos.
+# Páginas já no modelo de capítulo da identidade (meta pc-modelo) não recebem essa moldura antiga.
 fecha_head = re.compile(r"</head>", re.IGNORECASE)
 com_identidade_propria = ("professor/", "contato/", "sobre/", "privacidade/", "termos/", "arq.html", "sisdig.html", "gestao_projetos.html", "progLinear.html", "gaal.html", "aspectosregulatorios.html", "gestao_processos.html", "projeto_produto.html")
 moldura = ('<link rel="stylesheet" href="/assets/identidade/identidade.css">'
@@ -106,7 +107,7 @@ for path in files.keys() - redirects.keys():
         if not nome.startswith(publicas):
             novo, n = abre_head.subn(lambda m: m.group(0) + insercao, novo, count=1)
             marcadas += n
-            if not nome.startswith(com_identidade_propria):
+            if not nome.startswith(com_identidade_propria) and 'name="pc-modelo"' not in novo:
                 novo, n = fecha_head.subn(lambda m: moldura + m.group(0), novo, count=1)
                 emolduradas += n
             pasta = nome.split("/")[0]
