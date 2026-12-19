@@ -164,10 +164,12 @@
   </footer>
 
   <script>
-  // Coluna "Assuntos de interesse": lida de um arquivo fixo publicado com o site (não acorda o banco). Sem itens, a coluna não aparece.
+  // Coluna "Assuntos de interesse": links curados no painel do professor. Se o banco não responder,
+  // usa a cópia fixa publicada com o site. Sem itens, a coluna não aparece.
   (async () => {
-    let dados;
-    try { const r = await fetch('/assets/dados/destaques.json'); if (!r.ok) return; dados = await r.json(); } catch (_) { return; }
+    const ler = async u => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (_) { return null; } };
+    const dados = (await ler('/api/destaques')) || (await ler('/assets/dados/destaques.json'));
+    if (!dados) return;
     const itens = (dados && dados.destaques) || [];
     if (!itens.length) return;
     const areas = dados.areas || {};
