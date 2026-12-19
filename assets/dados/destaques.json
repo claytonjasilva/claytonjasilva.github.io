@@ -1,0 +1,77 @@
+{
+ "atualizado_em": "2026-12-19",
+ "areas": {
+  "projetos": "Gestão de projetos",
+  "processos": "Gestão de processos",
+  "arquitetura": "Arquitetura de computadores",
+  "sistemas-digitais": "Sistemas digitais",
+  "telecom": "Telecomunicações",
+  "eletronica": "Eletrônica",
+  "automacao": "Automação e robótica"
+ },
+ "destaques": [
+  {
+   "area": "telecom",
+   "titulo": "Anatel prorroga até janeiro a consulta pública sobre o edital do leilão de 6 GHz",
+   "resumo": "O Conselho Diretor concedeu mais 45 dias para contribuições à Consulta Pública nº 37, que trata da licitação de 700 MHz na faixa de 6 GHz para redes móveis e 6G.",
+   "url": "https://teletime.com.br/03/12/2026/6-ghz-janeiro-consulta/",
+   "fonte": "Teletime",
+   "publicado_em": "2026-12-03",
+   "id": 1
+  },
+  {
+   "area": "sistemas-digitais",
+   "titulo": "Oito destaques de FPGA na electronica 2026",
+   "resumo": "Demonstrações com FPGAs em controle de robôs, visão de máquina, fusível eletrônico controlado por FPGA e kits de desenvolvimento para IA na borda.",
+   "url": "https://www.electronicdesign.com/technologies/embedded/digital-ics/fpga/article/55420416/electronic-design-electronica-2026-fpga-roundup-eight-demos-boards-and-technologies",
+   "fonte": "Electronic Design",
+   "publicado_em": "2026-11-19",
+   "id": 2
+  },
+  {
+   "area": "automacao",
+   "titulo": "World Robotics 2026: 5 milhões de robôs industriais em operação no mundo",
+   "resumo": "Relatório anual da IFR: o estoque de robôs nas fábricas cresceu 9% em 2025 e as instalações anuais passaram de 600 mil unidades.",
+   "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+   "fonte": "IFR",
+   "publicado_em": "2026-09-24",
+   "id": 3
+  },
+  {
+   "area": "eletronica",
+   "titulo": "Cinco novidades de hardware Raspberry Pi em 2026",
+   "resumo": "Panorama das placas e acessórios recentes: AI HAT+ 2 para IA generativa local no Raspberry Pi 5, Compute Module 5, Raspberry Pi 500+ e versões de menor memória.",
+   "url": "https://www.electronicdesign.com/technologies/embedded/product/55403971/electronic-design-5-new-raspberry-pi-hardware-releases-in-2026",
+   "fonte": "Electronic Design",
+   "publicado_em": "2026-09-09",
+   "id": 4
+  },
+  {
+   "area": "arquitetura",
+   "titulo": "RISC-V Summit Europe 2026: a arquitetura aberta vai além dos sistemas embarcados",
+   "resumo": "Cobertura do encontro de Bolonha: perfil RVA23, especificação de plataforma para servidores e aplicações em data centers, IA na borda e espaço.",
+   "url": "https://www.design-reuse.com/news/202530861-risc-v-europe-summit-2026-beyond-embedded-electronics/",
+   "fonte": "EE Times (via Design & Reuse)",
+   "publicado_em": "2026-07-23",
+   "id": 5
+  },
+  {
+   "area": "processos",
+   "titulo": "Benefícios e desafios da adoção de BPM nas organizações (SBSI 2026)",
+   "resumo": "Pesquisa com 62 profissionais aponta o valor estratégico do BPM e obstáculos como baixa maturidade, resistência cultural e falta de indicadores.",
+   "url": "https://sol.sbc.org.br/index.php/sbsi/article/view/41314",
+   "fonte": "SBSI 2026 / SBC",
+   "publicado_em": "2026-05-25",
+   "id": 6
+  },
+  {
+   "area": "projetos",
+   "titulo": "Pulse of the Profession 2026: o sucesso em projetos complexos",
+   "resumo": "Estudo do PMI mostra que cerca de um terço dos projetos complexos não entrega os benefícios previstos e descreve as práticas de quem lida melhor com a complexidade.",
+   "url": "https://www.pmi.org/learning/thought-leadership/driving-success-in-complex-projects",
+   "fonte": "PMI",
+   "publicado_em": "2026-05-12",
+   "id": 7
+  }
+ ]
+}

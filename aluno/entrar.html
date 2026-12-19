@@ -183,7 +183,22 @@ $('#f-esqueci').addEventListener('submit', async e => {
   } catch { msg.className = 'msg erro'; msg.textContent = 'Falha de conexão. Tente novamente.'; }
   finally { btn.disabled = false; }
 });
-carregarInstituicoes();
+// Robôs de busca também chegam a esta página (a trava redireciona para cá), mas não interagem com ela.
+// Por isso a consulta ao servidor, que acorda o banco, só sai no primeiro toque, clique ou tecla do visitante.
+(() => {
+  const eventos = ['pointerdown', 'touchstart', 'keydown', 'focusin'];
+  let feito = false;
+  const iniciar = () => {
+    if (feito) return; feito = true;
+    eventos.forEach(t => removeEventListener(t, iniciar, true));
+    carregarInstituicoes();
+  };
+  let cache = [];
+  try { cache = JSON.parse(localStorage.getItem('instituicoes') || '[]'); } catch (_) {}
+  if (cache.length) preencherInstituicoes(cache);
+  else ['#e-inst', '#p-inst', '#x-inst'].forEach(x => $(x).innerHTML = '<option value="">Toque para carregar…</option>');
+  eventos.forEach(t => addEventListener(t, iniciar, true));
+})();
 </script>
 </body>
 </html>
